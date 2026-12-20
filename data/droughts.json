@@ -556,7 +556,8 @@
           "blurb": "The White Sox ended an 88-year championship drought by winning the World Series in 2005. They continue to pursue a return to postseason success after one of the most memorable title runs in franchise history.",
           "lastChampionship": "2005-10-27T04:01:02Z",
           "lastSeriesWin": "2026-09-30T21:05:11Z",
-          "lastAppearance": "2026-10-11T02:36:48Z"
+          "lastAppearance": "2026-10-11T02:36:48Z",
+          "espn": "chw"
         },
         {
           "id": "mlb-cle",
@@ -685,7 +686,7 @@
           "established": 1876,
           "blurb": "The Braves are one of baseball's most historic franchises, with a long tradition of success across multiple cities and eras. Their recent championship run in 2021 reinforced their status as a modern National League powerhouse.",
           "lastChampionship": "2021-11-03T03:31:28Z",
-          "lastSeriesWin": "2021-11-03T03:31:28Z",
+          "lastSeriesWin": "2026-10-02T02:46:44Z",
           "lastAppearance": "2026-10-08T00:54:19Z"
         },
         {
@@ -1465,7 +1466,8 @@
           "blurb": "The Devils have won multiple Stanley Cups and were one of the NHL's dominant teams in the 1990s and early 2000s. They remain a franchise with strong playoff history as they work toward returning to championship form.",
           "lastChampionship": "2003-06-10T02:54:36Z",
           "lastSeriesWin": "2023-05-02T02:36:43Z",
-          "lastAppearance": "2025-04-30T03:14:10Z"
+          "lastAppearance": "2025-04-30T03:14:10Z",
+          "espn": "nj"
         },
         {
           "id": "nhl-nyi",
@@ -1621,7 +1623,8 @@
           "blurb": "The Mammoth are a newly established NHL franchise, debuting in 2024–25 after relocating from Arizona. Early playoff qualification in 2025–26 marks a strong start to the franchise's new era in Utah.",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": "2026-05-02T03:28:29Z"
+          "lastAppearance": "2026-05-02T03:28:29Z",
+          "espn": "uta"
         },
         {
           "id": "nhl-wpg",

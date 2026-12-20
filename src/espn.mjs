@@ -3,6 +3,7 @@
 import { LEAGUES, ESPN_BASE } from './config.mjs';
 
 export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}&limit=300`;
+export const teamsUrl = league => `${ESPN_BASE}/${LEAGUES[league].espn}/teams?limit=100`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
 function inferBestOf(text) {
@@ -25,6 +26,7 @@ export function normalizeEvent(league, ev) {
   const teams = comp.competitors.map(c => ({
     id: String(c.team?.id ?? ''),
     abbr: String(c.team?.abbreviation || '').toLowerCase(),
+    name: String(c.team?.displayName || c.team?.name || ''),
     score: Number(c.score),
     winner: c.winner === true,
   }));
@@ -91,4 +93,11 @@ export async function lookupEndTime(fetchJson, game, nowMs) {
   } catch {
     return null;
   }
+}
+
+// Every team ESPN lists for a league: [{ abbr, name }]. Used by the audit to catch name/abbreviation mismatches early.
+export async function fetchTeamList(fetchJson, league) {
+  const json = await fetchJson(teamsUrl(league));
+  const teams = json?.sports?.[0]?.leagues?.[0]?.teams || [];
+  return teams.map(t => ({ abbr: String(t.team?.abbreviation || '').toLowerCase(), name: String(t.team?.displayName || '') })).filter(t => t.abbr);
 }

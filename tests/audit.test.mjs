@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runAudit, renderReport } from '../src/audit.mjs';
-import { scoreboardUrl } from '../src/espn.mjs';
+import { scoreboardUrl, summaryUrl } from '../src/espn.mjs';
 
 const team = (abbr, extra = {}) => ({ id: `nba-${abbr}`, abbr, name: abbr.toUpperCase(), lastChampionship: null, lastSeriesWin: null, lastAppearance: null, ...extra });
 const ev = (id, start, headline, a, b, w, wins, completed) => ({
@@ -30,11 +30,37 @@ test('audit flags a wrong site date, accepts a right one, and notes ESPN teams i
   assert.match(renderReport(out, { nowMs: Date.parse('2026-12-19T00:00:00Z'), years: [2026] }), /BOS/);
 });
 
-test('audit --apply fixes a wrong date but never deletes one', async () => {
+test('audit --apply fixes a wrong date using ESPN\'s game clock, and refuses to guess when there is none', async () => {
   const games = [ev('a1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
-  const db = { leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:30:00Z' }), team('bos', { lastAppearance: '2025-01-01T00:00:00Z' })] } } };
-  const fetchJson = async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : { events: [] };
-  await runAudit({ db, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
-  assert.ok(db.leagues.nba.teams[1].lastAppearance.startsWith('2026-05-1'));      // BOS corrected to 2026
-  assert.equal(db.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:30:00Z');   // NY untouched
+  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:30:00Z' }), team('bos', { lastAppearance: '2025-01-01T00:00:00Z' })] } } });
+  const clock = { [summaryUrl('nba', 'a1')]: { plays: [{ wallclock: '2026-05-11T02:41:09Z' }] } };
+  const fetchWith = withClock => async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : (withClock && clock[url]) || { events: [] };
+
+  const withClock = mk();
+  const out = await runAudit({ db: withClock, fetchJson: fetchWith(true), years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
+  assert.ok(withClock.leagues.nba.teams[1].lastAppearance.startsWith('2026-05-11T02:41:'));   // BOS minute comes from the clock
+  assert.equal(withClock.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:30:00Z');        // NY is within 20 min of the clock: untouched
+  assert.equal(out.report.clockFound, 1);
+
+  const noClock = mk();
+  const out2 = await runAudit({ db: noClock, fetchJson: fetchWith(false), years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
+  assert.equal(noClock.leagues.nba.teams[1].lastAppearance, '2025-01-01T00:00:00Z');          // not changed: no way to know the minute
+  assert.equal(out2.report.skippedApply.length, 1);
+});
+
+test('audit minute check: a value 2 hours off is caught when ESPN has the game clock', async () => {
+  const games = [ev('b1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
+  const db = { leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T04:45:00Z' }), team('bos', { lastAppearance: '2026-05-11T02:41:00Z' })] } } };
+  const fetchJson = async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : url === summaryUrl('nba', 'b1') ? { plays: [{ wallclock: '2026-05-11T02:41:09Z' }] } : { events: [] };
+  const out = await runAudit({ db, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z') });
+  assert.ok(out.report.mismatches.some(r => r.team === 'NY' && /later than ESPN/.test(r.note)));   // 04:45 vs real 02:41
+  assert.equal(out.report.okVerified, 1);                                                          // BOS verified to the minute
+});
+
+test('team list check reports ESPN teams that do not match yours', async () => {
+  const db = { leagues: { nba: { teams: [team('ny'), team('bos')] } } };
+  const fetchJson = async url => url.includes('/teams') ? { sports: [{ leagues: [{ teams: [{ team: { abbreviation: 'NY', displayName: 'NY' } }, { team: { abbreviation: 'XYZ', displayName: 'Mystery Team' } }] }] }] } : { events: [] };
+  const out = await runAudit({ db, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z') });
+  assert.ok(out.report.teamCheck.some(x => x.includes('Mystery Team')));
+  assert.ok(out.report.teamCheck.some(x => x.includes('"BOS"')));      // yours, missing from ESPN
 });

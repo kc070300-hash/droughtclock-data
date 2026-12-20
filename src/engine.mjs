@@ -2,10 +2,22 @@ import { LEAGUES, SAME_GAME_WINDOW_MIN } from './config.mjs';
 import { RULES } from './rules.mjs';
 import { MIN, stampWithSeconds } from './time.mjs';
 
+export const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Teams can be found by their abbreviation, by an optional "espn" alias in droughts.json (for when ESPN's
+// abbreviation differs from the one in your data), or by team name.
 export function indexTeams(db) {
   const m = new Map();
-  for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams) m.set(`${lk}:${t.abbr}`, t);
+  for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams) {
+    m.set(`${lk}:${t.abbr}`, t);
+    if (t.espn) m.set(`${lk}:${t.espn}`, t);
+    m.set(`${lk}:name:${norm(t.name)}`, t);
+  }
   return m;
+}
+
+export function resolveTeam(idx, league, gameTeam) {
+  return idx.get(`${league}:${gameTeam.abbr}`) || (gameTeam.name ? idx.get(`${league}:name:${norm(gameTeam.name)}`) : undefined);
 }
 
 // Work out what a finished playoff game means: who won, did it end a series, did it win the title.
@@ -45,7 +57,7 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
   const unknown = [];
   for (const rule of RULES) {
     for (const abbr of rule.teams(result)) {
-      const team = teamIdx.get(`${game.league}:${abbr}`);
+      const team = resolveTeam(teamIdx, game.league, game.teams.find(t => t.abbr === abbr) || { abbr });
       if (!team) { unknown.push(abbr); continue; }
       const cur = team[rule.field] ? Date.parse(team[rule.field]) : null;
       if (cur !== null && Date.parse(at) - cur < SAME_GAME_WINDOW_MIN * MIN) continue; // not newer (or same game)

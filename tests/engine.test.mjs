@@ -204,3 +204,18 @@ test('Safety brake: refuses an unexpectedly large batch of changes', async () =>
   const events = Array.from({ length: 40 }, (_, i) => ev({ id: `x${i}`, start: '2026-05-19T18:00Z', headline: 'Wild Card Round', a: `t${2 * i}`, b: `t${2 * i + 1}`, winner: `t${2 * i}` }));
   await assert.rejects(() => run(db, makeState(), { [scoreboardUrl('nfl', TODAY)]: { events } }), /Refusing to apply/);
 });
+
+test('Teams are matched by alias or by name when ESPN uses a different abbreviation', async () => {
+  const db = makeDb();
+  db.leagues.mlb.teams.push(team('mlb', 'cws', { name: 'Chicago White Sox', espn: 'chw' }), team('mlb', 'njx', { name: 'Name Match Club' }));
+  const mkEv = (id, a, aName, b, bName) => {
+    const e = ev({ id, start: '2026-05-19T20:00Z', headline: 'AL Wild Card Series - Game 2', a, b, winner: a, seriesWins: [2, 0], bestOf: 3, completed: true });
+    e.competitions[0].competitors[0].team.displayName = aName; e.competitions[0].competitors[1].team.displayName = bName; return e;
+  };
+  const e1 = mkEv('al1', 'chw', 'Chicago White Sox', 'tb', 'Tampa Bay Rays');          // alias: espn "chw" vs our "cws"
+  const e2 = mkEv('al2', 'zzq', 'Name Match Club', 'phi', 'Philadelphia Phillies');    // matched by name only
+  const { warnings } = await run(db, makeState(), { [scoreboardUrl('mlb', TODAY)]: { events: [e1, e2] } });
+  assert.notEqual(find(db, 'mlb', 'cws').lastSeriesWin, null);
+  assert.notEqual(find(db, 'mlb', 'njx').lastSeriesWin, null);
+  assert.equal(warnings.filter(w => w.includes('not found')).length, 0);
+});
