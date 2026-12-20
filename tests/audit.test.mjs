@@ -64,3 +64,35 @@ test('team list check reports ESPN teams that do not match yours', async () => {
   assert.ok(out.report.teamCheck.some(x => x.includes('Mystery Team')));
   assert.ok(out.report.teamCheck.some(x => x.includes('"BOS"')));      // yours, missing from ESPN
 });
+
+test('end time prefers the "End of Game" entry and ignores stray late timestamps', async () => {
+  const { lookupEndDetail } = await import('../src/espn.mjs');
+  const game = { id: 'z1', league: 'nfl', startsAt: '2026-01-10T01:00:00Z' };       // NFL: longest plausible game is 300 min
+  const summary = { plays: [
+    { text: 'Touchdown', wallclock: '2026-01-10T03:50:00Z' },
+    { text: 'END GAME', wallclock: '2026-01-10T04:15:30Z' },
+    { text: 'Post-game stat note', wallclock: '2026-01-10T04:40:00Z' },              // after the end: must not win
+    { text: 'Late data fix', wallclock: '2026-01-10T09:00:00Z' },                    // 8 hours in: ignored as implausible
+  ] };
+  const d = await lookupEndDetail(async () => summary, game, Date.parse('2026-01-11T00:00:00Z'));
+  assert.equal(new Date(d.endMs).toISOString(), '2026-01-10T04:15:30.000Z');
+  assert.equal(d.method, 'end-of-game play');
+  assert.ok(d.tail.length > 0);
+  // with no "End of Game" entry it falls back to the latest plausible play
+  const d2 = await lookupEndDetail(async () => ({ plays: [{ text: 'Final out', wallclock: '2026-01-10T03:00:00Z' }] }), game, Date.parse('2026-01-11T00:00:00Z'));
+  assert.equal(d2.method, 'latest play');
+});
+
+test('audit --apply leaves small gaps alone by default, fixes them with minGapMin 0', async () => {
+  const games = [ev('c1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
+  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:10:00Z' }), team('bos', { lastAppearance: '2026-05-11T01:00:00Z' })] } } });
+  const fetchJson = async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : url === summaryUrl('nba', 'c1') ? { plays: [{ text: 'End of Game', wallclock: '2026-05-11T02:41:00Z' }] } : { events: [] };
+  const a = mk();   // NY is 31 min off (small), BOS is 101 min off (large)
+  const out = await runAudit({ db: a, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
+  assert.equal(a.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:10:00Z');      // small gap: untouched
+  assert.ok(a.leagues.nba.teams[1].lastAppearance.startsWith('2026-05-11T02:41'));  // large gap: fixed
+  assert.equal(out.report.leftForReview.length, 1);
+  const b = mk();
+  await runAudit({ db: b, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true, minGapMin: 0 });
+  assert.ok(b.leagues.nba.teams[0].lastAppearance.startsWith('2026-05-11T02:41'));
+});

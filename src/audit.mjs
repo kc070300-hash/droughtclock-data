@@ -3,7 +3,7 @@
 // When the clock isn't available it falls back to an estimate (start + typical game length) with a wide tolerance.
 // With apply=true it only fixes values where ESPN's real end time is known.
 import { LEAGUES } from './config.mjs';
-import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndTime, fetchTeamList } from './espn.mjs';
+import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList } from './espn.mjs';
 import { evaluateGame, applyResult, indexTeams, resolveTeam, norm } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
@@ -21,9 +21,9 @@ async function pool(items, n, fn) {
   return out;
 }
 
-export async function runAudit({ db, fetchJson, years, nowMs, apply = false, log = () => {} }) {
+export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 45, log = () => {} }) {
   const report = { mismatches: [], missing: [], newerOnSite: [], ok: 0, okVerified: 0, unknownTeams: new Set(), unreachable: [], games: 0,
-                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [] };
+                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [] };
   const replayed = {};
   const gameByTeamField = {};
   const windowStart = {};
@@ -65,8 +65,8 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, log
   const ends = new Map();
   await pool([...needed.entries()], 6, async ([k, g]) => {
     report.clockTried++;
-    const end = await lookupEndTime(fetchJson, g, nowMs);
-    if (end) { report.clockFound++; ends.set(k, end); }
+    const d = await lookupEndDetail(fetchJson, g, nowMs);
+    if (d) { report.clockFound++; ends.set(k, d); }
   });
 
   // 3) Compare
@@ -79,11 +79,12 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, log
         const cur = team[f] ? Date.parse(team[f]) : null;
         const est = exp[f] ? Date.parse(exp[f]) : null;
         const g = gameByTeamField[`${exp.id}:${f}`];
-        const preciseMs = g ? ends.get(`${g.league}:${g.id}`) ?? null : null;
+        const detail = g ? ends.get(`${g.league}:${g.id}`) ?? null : null;
+        const preciseMs = detail ? detail.endMs : null;
         const ref = preciseMs ?? est;
         const tol = (preciseMs ? PRECISE_TOLERANCE_MIN : ESTIMATE_TOLERANCE_MIN) * MIN;
         const row = { league, team: team.name, teamId: team.id, field: f, site: team[f], feed: est ? toIso(est) : null,
-                      precise: preciseMs ? toIso(preciseMs) : null, game: g ? `${g.headline} (${g.startsAt.slice(0, 10)})` : null };
+                      precise: preciseMs ? toIso(preciseMs) : null, method: detail?.method || null, tail: detail?.tail || null, game: g ? `${g.headline} (${g.startsAt.slice(0, 10)})` : null };
         if (ref && cur && Math.abs(ref - cur) <= tol) { report.ok++; if (preciseMs) report.okVerified++; continue; }
         if (ref && cur && cur > ref) {
           if (preciseMs) report.mismatches.push({ ...row, note: 'site is later than ESPN\'s end time' });
@@ -119,6 +120,8 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, log
   if (apply) {
     for (const row of [...report.mismatches, ...report.missing]) {
       if (!row.precise) { report.skippedApply.push(row); continue; }   // never guess a minute
+      const gapMin = row.site ? Math.abs(Date.parse(row.precise) - Date.parse(row.site)) / MIN : Infinity;
+      if (gapMin < minGapMin) { report.leftForReview.push({ ...row, gapMin: Math.round(gapMin) }); continue; }  // small gaps: could be either source
       const team = teamById.get(row.teamId);
       const at = stampWithSeconds(Date.parse(row.precise), () => Math.floor(Math.random() * 60), nowMs);
       applied.push({ ...row, newValue: at });
@@ -145,7 +148,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 ## Summary
 - Matching values: ${report.ok} (${report.okVerified} of them verified to the minute against ESPN's game clock)
 - ESPN game clock found for ${report.clockFound} of ${report.clockTried} games (${clockPct}%). This is also how precisely the live updater will time game endings.
-- Site disagrees with the feed: ${report.mismatches.length}
+- Site disagrees with the feed: ${report.mismatches.length} (${report.mismatches.filter(r => r.precise && r.site && Math.abs(Date.parse(r.precise) - Date.parse(r.site)) < 45 * MIN).length} of them by under 45 minutes)
 - Site is missing a value the feed has: ${report.missing.length}
 - Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): ${report.newerOnSite.length}
 - ESPN teams that could not be matched to your teams during replay: ${report.unknownTeams.size}
@@ -160,6 +163,9 @@ ${table(report.missing)}
 ## Newer on your site than the estimate (could not verify the minute)
 ${table(report.newerOnSite)}
 
+## Diagnostics: what ESPN's clock showed for each disagreement
+${report.mismatches.filter(r => r.tail).map(r => `- **${r.team} ${r.field}**, ${r.game}. Used: ${r.method}. Last entries: ${r.tail.map(p => `${p.text || '?'} @ ${formatET(new Date(p.t).toISOString()).replace(/^.*, /, '')}`).join(' | ')}`).join('\n') || '_None._'}
+
 ## Team list check
 ${report.teamCheck.length ? report.teamCheck.map(x => '- ' + x).join('\n') : '_ESPN\'s team list matches yours._'}
 
@@ -169,5 +175,5 @@ ${report.unknownTeams.size ? [...report.unknownTeams].map(x => '- ' + x).join('\
 ## Fetch problems
 ${report.unreachable.length ? report.unreachable.slice(0, 40).map(x => '- ' + x).join('\n') : '_None._'}
 
-${applied.length ? '## Changes applied (minute taken from ESPN\'s game clock)\n' + applied.map(a => `- ${a.team} ${a.field}: ${formatET(a.site)} -> ${formatET(a.newValue)}`).join('\n') + '\n' : ''}${report.skippedApply.length ? '\n## Not changed because ESPN has no game clock for them (fix these by hand)\n' + report.skippedApply.map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)}; estimate ${formatET(a.feed)}`).join('\n') + '\n' : ''}`;
+${applied.length ? '## Changes applied (minute taken from ESPN\'s game clock)\n' + applied.map(a => `- ${a.team} ${a.field}: ${formatET(a.site)} -> ${formatET(a.newValue)}`).join('\n') + '\n' : ''}${report.leftForReview.length ? '\n## Left alone because the gap is small (could be either source)\n' + report.leftForReview.map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)} vs ESPN ${formatET(a.precise)} (${a.gapMin} min apart)`).join('\n') + '\n' : ''}${report.skippedApply.length ? '\n## Not changed because ESPN has no game clock for them (fix these by hand)\n' + report.skippedApply.map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)}; estimate ${formatET(a.feed)}`).join('\n') + '\n' : ''}`;
 }

@@ -5,11 +5,12 @@
 //   finalRound:  text that appears in the game's headline only for the championship round
 //   exclude:     games that look like playoffs but must not count (e.g. the Pro Bowl)
 //   typicalMinutes / windows: only used by the audit (rough game length, and when playoffs happen)
+//   maxMinutes:  longest plausible game; any ESPN timestamp later than start + this is ignored
 export const LEAGUES = {
-  nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, windows: [['01-01', '02-28']] },
-  mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, windows: [['09-25', '11-10']] },
-  nba: { name: 'NBA', espn: 'basketball/nba', format: 'series', defaultBestOf: 7,    finalRound: /nba finals/i,         exclude: /all-star/i, typicalMinutes: 150, windows: [['04-10', '06-30']] },
-  nhl: { name: 'NHL', espn: 'hockey/nhl',     format: 'series', defaultBestOf: 7,    finalRound: /stanley cup final/i,  exclude: null,        typicalMinutes: 155, windows: [['04-10', '07-05']] },
+  nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, maxMinutes: 300, windows: [['01-01', '02-28']] },
+  mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, maxMinutes: 480, windows: [['09-25', '11-10']] },
+  nba: { name: 'NBA', espn: 'basketball/nba', format: 'series', defaultBestOf: 7,    finalRound: /nba finals/i,         exclude: /all-star/i, typicalMinutes: 150, maxMinutes: 240, windows: [['04-10', '06-30']] },
+  nhl: { name: 'NHL', espn: 'hockey/nhl',     format: 'series', defaultBestOf: 7,    finalRound: /stanley cup final/i,  exclude: null,        typicalMinutes: 155, maxMinutes: 270, windows: [['04-10', '07-05']] },
 };
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';

@@ -72,27 +72,41 @@ export function normalizeScoreboard(league, json) {
 // A game counts only if it is a finished, real playoff game (NBA play-in and exhibitions never count).
 export const countsAsPlayoffGame = g => g.final && g.postseason && !g.playIn && !g.excluded;
 
-// ESPN's game summary often stamps every play with a real-world clock time ("wallclock").
-// The latest one is the best estimate of when the game really ended. Returns ms, or null.
-export async function lookupEndTime(fetchJson, game, nowMs) {
+// ESPN's game summary stamps plays with a real-world clock time ("wallclock").
+// We prefer the "End of Game" entry; if there is none we use the latest play. Timestamps that are implausibly
+// late (more than the league's longest realistic game after the start) are ignored.
+// Returns { endMs, method, tail } or null. `tail` = the last few plays we saw (shown in the audit for diagnosis).
+const END_OF_GAME = /end of game|end game|game end|game over|^final$/i;
+
+export async function lookupEndDetail(fetchJson, game, nowMs) {
   try {
     const json = await fetchJson(summaryUrl(game.league, game.id));
-    const stamps = [];
+    const plays = [];
     (function walk(x) {
       if (Array.isArray(x)) x.forEach(walk);
       else if (x && typeof x === 'object') {
-        for (const [k, v] of Object.entries(x)) {
-          if (k === 'wallclock' && typeof v === 'string') { const t = Date.parse(v); if (!Number.isNaN(t)) stamps.push(t); }
-          else walk(v);
+        if (typeof x.wallclock === 'string') {
+          const t = Date.parse(x.wallclock);
+          if (!Number.isNaN(t)) plays.push({ t, text: String(x.text || x.shortText || x.description || ''), type: String(x.type?.text || '') });
         }
+        for (const v of Object.values(x)) walk(v);
       }
     })(json);
     const start = Date.parse(game.startsAt);
-    const ok = stamps.filter(t => t > start + 20 * 60000 && t <= nowMs + 60000 && t < start + 8 * 3600000);
-    return ok.length ? Math.max(...ok) : null;
+    const max = LEAGUES[game.league].maxMinutes || 360;
+    const ok = plays.filter(p => p.t > start + 20 * 60000 && p.t <= nowMs + 60000 && p.t < start + max * 60000);
+    if (!ok.length) return null;
+    const enders = ok.filter(p => END_OF_GAME.test(p.text) || END_OF_GAME.test(p.type));
+    const pick = (enders.length ? enders : ok).reduce((a, b) => (b.t > a.t ? b : a));
+    const tail = [...ok].sort((a, b) => b.t - a.t).slice(0, 4).map(p => ({ t: p.t, text: p.text || p.type }));
+    return { endMs: pick.t, method: enders.length ? 'end-of-game play' : 'latest play', tail };
   } catch {
     return null;
   }
+}
+
+export async function lookupEndTime(fetchJson, game, nowMs) {
+  return (await lookupEndDetail(fetchJson, game, nowMs))?.endMs ?? null;
 }
 
 // Every team ESPN lists for a league: [{ abbr, name }]. Used by the audit to catch name/abbreviation mismatches early.
