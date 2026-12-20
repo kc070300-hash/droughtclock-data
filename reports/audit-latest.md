@@ -1,6 +1,6 @@
 # Audit report
 
-Generated Dec 20, 2026, 12:22:53 AM ET. Seasons replayed: 2025, 2026. Playoff games found: 450.
+Generated Dec 20, 2026, 12:27:05 AM ET. Seasons replayed: 2025, 2026. Playoff games found: 450.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 6 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
@@ -221,3 +221,97 @@ _None._
 ## Fetch problems
 _None._
 
+## Changes applied (minute taken from ESPN's game clock)
+- Baltimore Ravens lastSeriesWin: Jan 11, 2025, 11:28:22 PM ET -> Jan 11, 2025, 10:59:44 PM ET
+- Baltimore Ravens lastAppearance: Jan 19, 2025, 9:24:33 PM ET -> Jan 19, 2025, 9:34:59 PM ET
+- Kansas City Chiefs lastSeriesWin: Jan 26, 2025, 8:48:11 PM ET -> Jan 26, 2025, 9:50:41 PM ET
+- Los Angeles Chargers lastAppearance: Jan 11, 2026, 4:30:33 PM ET -> Jan 11, 2026, 11:04:57 PM ET
+- Washington Commanders lastAppearance: Jan 26, 2025, 6:21:06 PM ET -> Jan 26, 2025, 6:27:50 PM ET
+- Los Angeles Rams lastSeriesWin: Jan 18, 2026, 10:14:36 PM ET -> Jan 18, 2026, 10:02:24 PM ET
+- Chicago Bears lastAppearance: Jan 18, 2026, 10:14:36 PM ET -> Jan 18, 2026, 10:02:24 PM ET
+- Minnesota Vikings lastAppearance: Jan 13, 2025, 11:10:33 PM ET -> Jan 13, 2025, 11:17:05 PM ET
+- Carolina Panthers lastAppearance: Jan 10, 2026, 4:38:21 PM ET -> Jan 10, 2026, 7:48:31 PM ET
+- Tampa Bay Buccaneers lastAppearance: Jan 12, 2025, 11:20:05 PM ET -> Jan 12, 2025, 11:05:37 PM ET
+- San Francisco 49ers lastAppearance: Jan 17, 2026, 10:59:08 PM ET -> Jan 17, 2026, 11:13:10 PM ET
+- Boston Red Sox lastAppearance: Sep 30, 2026, 10:59:20 PM ET -> Sep 30, 2026, 11:14:36 PM ET
+- New York Yankees lastSeriesWin: Sep 30, 2026, 10:59:20 PM ET -> Sep 30, 2026, 11:14:36 PM ET
+- New York Yankees lastAppearance: Oct 07, 2026, 11:04:15 PM ET -> Oct 07, 2026, 11:13:03 PM ET
+- Cleveland Guardians lastAppearance: Oct 19, 2026, 11:11:23 PM ET -> Oct 19, 2026, 11:03:11 PM ET
+- Tampa Bay Rays lastSeriesWin: Oct 19, 2026, 11:11:23 PM ET -> Oct 19, 2026, 11:03:11 PM ET
+- Milwaukee Brewers lastAppearance: Oct 28, 2026, 11:05:44 PM ET -> Oct 28, 2026, 11:13:11 PM ET
+- Milwaukee Brewers lastSeriesWin: Oct 28, 2026, 11:05:44 PM ET -> Oct 28, 2026, 11:13:11 PM ET
+- Tampa Bay Rays lastAppearance: Oct 28, 2026, 11:05:44 PM ET -> Oct 28, 2026, 11:13:11 PM ET
+- Milwaukee Brewers lastChampionship: Oct 28, 2026, 11:05:44 PM ET -> Oct 28, 2026, 11:13:11 PM ET
+- Toronto Blue Jays lastAppearance: Nov 02, 2025, 12:07:16 AM ET -> Nov 02, 2025, 12:17:51 AM ET
+- Los Angeles Dodgers lastChampionship: Nov 02, 2025, 12:07:16 AM ET -> Nov 02, 2025, 12:17:51 AM ET
+- Houston Astros lastAppearance: Sep 30, 2026, 5:05:11 PM ET -> Sep 30, 2026, 8:16:10 PM ET
+- Chicago White Sox lastSeriesWin: Sep 30, 2026, 5:05:11 PM ET -> Sep 30, 2026, 8:16:10 PM ET
+- Chicago White Sox lastAppearance: Oct 10, 2026, 10:36:48 PM ET -> Oct 10, 2026, 10:44:00 PM ET
+- Cleveland Guardians lastSeriesWin: Oct 10, 2026, 10:36:48 PM ET -> Oct 10, 2026, 10:44:00 PM ET
+- Philadelphia Phillies lastAppearance: Oct 01, 2026, 10:46:44 PM ET -> Oct 01, 2026, 11:01:54 PM ET
+- Atlanta Braves lastSeriesWin: Oct 01, 2026, 10:46:44 PM ET -> Oct 01, 2026, 11:01:54 PM ET
+- Los Angeles Dodgers lastSeriesWin: Oct 07, 2026, 8:54:19 PM ET -> Oct 07, 2026, 9:03:58 PM ET
+- Atlanta Braves lastAppearance: Oct 07, 2026, 8:54:19 PM ET -> Oct 07, 2026, 9:03:58 PM ET
+- Chicago Cubs lastAppearance: Oct 01, 2026, 12:50:23 AM ET -> Oct 01, 2026, 1:00:33 AM ET
+- San Diego Padres lastSeriesWin: Oct 01, 2026, 12:50:23 AM ET -> Oct 01, 2026, 1:00:33 AM ET
+- Los Angeles Dodgers lastAppearance: Oct 15, 2026, 11:00:16 PM ET -> Oct 15, 2026, 11:07:31 PM ET
+- San Diego Padres lastAppearance: Oct 08, 2026, 1:00:01 AM ET -> Oct 08, 2026, 1:08:23 AM ET
+- Boston Celtics lastSeriesWin: Apr 29, 2025, 10:48:00 PM ET -> Apr 29, 2025, 11:11:54 PM ET
+- Boston Celtics lastAppearance: May 02, 2026, 10:14:22 PM ET -> May 02, 2026, 10:03:40 PM ET
+- Philadelphia 76ers lastSeriesWin: May 02, 2026, 10:14:22 PM ET -> May 02, 2026, 10:03:40 PM ET
+- Philadelphia 76ers lastAppearance: May 10, 2026, 5:51:37 PM ET -> May 10, 2026, 6:11:18 PM ET
+- Toronto Raptors lastAppearance: May 03, 2026, 10:08:24 PM ET -> May 03, 2026, 10:26:50 PM ET
+- Detroit Pistons lastAppearance: May 17, 2026, 10:16:09 PM ET -> May 17, 2026, 10:47:16 PM ET
+- Cleveland Cavaliers lastSeriesWin: May 17, 2026, 10:16:09 PM ET -> May 17, 2026, 10:47:16 PM ET
+- Cleveland Cavaliers lastAppearance: May 25, 2026, 10:16:11 PM ET -> May 25, 2026, 10:31:43 PM ET
+- Orlando Magic lastAppearance: May 03, 2026, 5:46:33 PM ET -> May 03, 2026, 6:12:56 PM ET
+- Detroit Pistons lastSeriesWin: May 03, 2026, 5:46:33 PM ET -> May 03, 2026, 6:12:56 PM ET
+- Indiana Pacers lastSeriesWin: May 31, 2025, 10:16:04 PM ET -> May 31, 2025, 10:35:13 PM ET
+- Indiana Pacers lastAppearance: Jun 22, 2025, 10:31:32 PM ET -> Jun 22, 2025, 10:49:43 PM ET
+- Oklahoma City Thunder lastChampionship: Jun 22, 2025, 10:31:32 PM ET -> Jun 22, 2025, 10:49:43 PM ET
+- Milwaukee Bucks lastAppearance: Apr 29, 2025, 8:38:33 PM ET -> Apr 29, 2025, 8:54:11 PM ET
+- Atlanta Hawks lastAppearance: Apr 20, 2026, 9:16:14 PM ET -> Apr 30, 2026, 9:42:50 PM ET
+- Miami Heat lastAppearance: Apr 28, 2025, 9:44:36 PM ET -> Apr 28, 2025, 9:54:13 PM ET
+- Denver Nuggets lastAppearance: Apr 30, 2026, 11:44:42 PM ET -> May 01, 2026, 12:22:37 AM ET
+- Minnesota Timberwolves lastSeriesWin: Apr 30, 2026, 11:44:42 PM ET -> May 01, 2026, 12:22:37 AM ET
+- Minnesota Timberwolves lastAppearance: May 15, 2026, 11:46:33 PM ET -> May 16, 2026, 12:15:15 AM ET
+- Los Angeles Lakers lastAppearance: May 12, 2026, 12:56:19 AM ET -> May 12, 2026, 1:25:23 AM ET
+- Oklahoma City Thunder lastSeriesWin: May 12, 2026, 12:56:19 AM ET -> May 12, 2026, 1:25:23 AM ET
+- Portland Trail Blazers lastAppearance: Apr 28, 2026, 10:46:54 PM ET -> Apr 29, 2026, 12:24:55 AM ET
+- Golden State Warriors lastAppearance: May 14, 2025, 11:49:50 PM ET -> May 15, 2025, 12:13:58 AM ET
+- Houston Rockets lastAppearance: May 01, 2026, 10:44:32 PM ET -> May 02, 2026, 12:14:40 AM ET
+- Los Angeles Lakers lastSeriesWin: May 01, 2026, 10:44:32 PM ET -> May 02, 2026, 12:14:40 AM ET
+- Phoenix Suns lastAppearance: Apr 28, 2026, 12:02:53 AM ET -> Apr 28, 2026, 12:14:43 AM ET
+- Memphis Grizzlies lastAppearance: Apr 26, 2025, 6:08:04 PM ET -> Apr 26, 2025, 6:17:18 PM ET
+- Boston Bruins lastAppearance: May 01, 2026, 10:04:22 PM ET -> May 01, 2026, 10:14:14 PM ET
+- Buffalo Sabres lastSeriesWin: May 01, 2026, 10:04:22 PM ET -> May 01, 2026, 10:14:14 PM ET
+- Buffalo Sabres lastAppearance: May 18, 2026, 10:19:59 PM ET -> May 18, 2026, 10:49:37 PM ET
+- Montreal Canadiens lastSeriesWin: May 18, 2026, 10:19:59 PM ET -> May 18, 2026, 10:49:37 PM ET
+- Florida Panthers lastAppearance: Jun 17, 2025, 10:39:32 PM ET -> Jun 17, 2025, 10:48:10 PM ET
+- Florida Panthers lastSeriesWin: Jun 17, 2025, 10:39:32 PM ET -> Jun 17, 2025, 10:48:10 PM ET
+- Florida Panthers lastChampionship: Jun 17, 2025, 10:39:32 PM ET -> Jun 17, 2025, 10:48:10 PM ET
+- Ottawa Senators lastAppearance: Apr 25, 2026, 5:32:44 PM ET -> Apr 25, 2026, 5:57:04 PM ET
+- Tampa Bay Lightning lastAppearance: May 03, 2026, 8:31:30 PM ET -> May 03, 2026, 8:48:46 PM ET
+- Toronto Maple Leafs lastSeriesWin: May 01, 2025, 9:58:33 PM ET -> May 01, 2025, 9:32:00 PM ET
+- Toronto Maple Leafs lastAppearance: May 18, 2025, 10:02:25 PM ET -> May 18, 2025, 10:16:01 PM ET
+- New Jersey Devils lastAppearance: Apr 29, 2025, 11:14:10 PM ET -> Apr 29, 2025, 11:24:39 PM ET
+- Pittsburgh Penguins lastAppearance: Apr 29, 2026, 10:14:19 PM ET -> Apr 29, 2026, 10:47:01 PM ET
+- Philadelphia Flyers lastSeriesWin: Apr 29, 2026, 10:14:19 PM ET -> Apr 29, 2026, 10:47:01 PM ET
+- Philadelphia Flyers lastAppearance: May 09, 2026, 8:44:18 PM ET -> May 09, 2026, 9:13:38 PM ET
+- Washington Capitals lastSeriesWin: Apr 30, 2025, 9:36:32 PM ET -> Apr 30, 2025, 9:48:38 PM ET
+- Washington Capitals lastAppearance: May 15, 2025, 9:54:29 PM ET -> May 15, 2025, 9:43:56 PM ET
+- Minnesota Wild lastAppearance: May 14, 2026, 12:14:55 AM ET -> May 13, 2026, 11:06:13 PM ET
+- Colorado Avalanche lastSeriesWin: May 14, 2026, 12:14:55 AM ET -> May 13, 2026, 11:06:13 PM ET
+- Colorado Avalanche lastAppearance: May 26, 2026, 11:31:33 PM ET -> May 26, 2026, 11:44:49 PM ET
+- Vegas Golden Knights lastSeriesWin: May 26, 2026, 11:31:33 PM ET -> May 26, 2026, 11:44:49 PM ET
+- Winnipeg Jets lastAppearance: May 17, 2025, 10:42:03 PM ET -> May 17, 2025, 11:02:31 PM ET
+- Dallas Stars lastSeriesWin: May 03, 2025, 10:36:32 PM ET -> May 17, 2025, 11:02:31 PM ET
+- Dallas Stars lastAppearance: Apr 30, 2026, 10:31:04 PM ET -> Apr 30, 2026, 10:13:59 PM ET
+- Minnesota Wild lastSeriesWin: Apr 30, 2026, 10:31:04 PM ET -> Apr 30, 2026, 10:13:59 PM ET
+- St. Louis Blues lastAppearance: May 04, 2025, 11:36:53 PM ET -> May 04, 2025, 11:05:02 PM ET
+- Winnipeg Jets lastSeriesWin: May 04, 2025, 11:36:53 PM ET -> May 04, 2025, 11:05:02 PM ET
+- Utah Mammoth lastAppearance: May 01, 2026, 11:28:29 PM ET -> May 02, 2026, 1:01:20 AM ET
+- Edmonton Oilers lastAppearance: May 01, 2026, 12:34:14 AM ET -> May 01, 2026, 12:49:07 AM ET
+- Anaheim Ducks lastSeriesWin: May 01, 2026, 12:34:14 AM ET -> May 01, 2026, 12:49:07 AM ET
+- Anaheim Ducks lastAppearance: May 15, 2026, 12:06:51 AM ET -> May 15, 2026, 12:32:32 AM ET
+- Los Angeles Kings lastAppearance: Apr 26, 2026, 7:08:32 PM ET -> Apr 26, 2026, 7:28:34 PM ET

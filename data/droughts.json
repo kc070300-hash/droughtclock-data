@@ -94,8 +94,8 @@
           "established": 1996,
           "blurb": "The Ravens have been one of the NFL's most successful expansion-era franchises, winning two Super Bowls since entering the league in 1996. Their championship drought dates to the team's victory following the 2012 season.",
           "lastChampionship": "2013-02-04T03:45:19Z",
-          "lastSeriesWin": "2025-01-12T04:28:22Z",
-          "lastAppearance": "2025-01-20T02:24:33Z"
+          "lastSeriesWin": "2025-01-12T03:59:44Z",
+          "lastAppearance": "2025-01-20T02:34:59Z"
         },
         {
           "id": "nfl-cin",
@@ -211,7 +211,7 @@
           "established": 1960,
           "blurb": "The Chiefs have been the NFL's most successful franchise of the 2020s, appearing in multiple Super Bowls and winning several championships. Their recent dominance has kept all three drought clocks among the league's shortest.",
           "lastChampionship": "2024-02-12T03:45:54Z",
-          "lastSeriesWin": "2025-01-27T01:48:11Z",
+          "lastSeriesWin": "2025-01-27T02:50:41Z",
           "lastAppearance": "2025-02-10T03:22:24Z"
         },
         {
@@ -238,7 +238,7 @@
           "blurb": "The Chargers have reached one Super Bowl but are still seeking their first championship. Despite producing many standout players and high-powered offenses, the franchise continues its pursuit of a title.",
           "lastChampionship": null,
           "lastSeriesWin": "2019-01-07T04:12:27Z",
-          "lastAppearance": "2026-01-11T21:30:33Z"
+          "lastAppearance": "2026-01-12T04:04:57Z"
         },
         {
           "id": "nfl-dal",
@@ -290,7 +290,7 @@
           "blurb": "Washington won three Super Bowls between the 1982 and 1991 seasons but has not returned to the championship game since. A recent resurgence has renewed hopes of ending one of the NFC's longest title droughts.",
           "lastChampionship": "1992-01-27T02:58:19Z",
           "lastSeriesWin": "2025-01-19T04:22:12Z",
-          "lastAppearance": "2025-01-26T23:21:06Z"
+          "lastAppearance": "2025-01-26T23:27:50Z"
         },
         {
           "id": "nfl-chi",
@@ -303,7 +303,7 @@
           "blurb": "The Bears are one of the NFL's oldest and most decorated franchises, with nine championships overall. However, they have not won a Super Bowl since the 1985 season, creating one of the longest title droughts among historic NFL teams.",
           "lastChampionship": "1986-01-27T01:12:46Z",
           "lastSeriesWin": "2026-01-11T04:36:33Z",
-          "lastAppearance": "2026-01-19T03:14:36Z"
+          "lastAppearance": "2026-01-19T03:02:24Z"
         },
         {
           "id": "nfl-det",
@@ -342,7 +342,7 @@
           "blurb": "The Vikings have reached four Super Bowls but are still searching for their first championship. Their title drought spans the entire history of the franchise, making them one of the NFL's most accomplished teams without a Super Bowl victory.",
           "lastChampionship": null,
           "lastSeriesWin": "2020-01-05T22:30:26Z",
-          "lastAppearance": "2025-01-14T04:10:33Z"
+          "lastAppearance": "2025-01-14T04:17:05Z"
         },
         {
           "id": "nfl-atl",
@@ -368,7 +368,7 @@
           "blurb": "The Panthers have appeared in two Super Bowls since joining the NFL in 1995 but have yet to capture their first championship. Despite periods of success, the franchise continues its pursuit of a title.",
           "lastChampionship": null,
           "lastSeriesWin": "2016-01-25T02:58:30Z",
-          "lastAppearance": "2026-01-10T21:38:21Z"
+          "lastAppearance": "2026-01-11T00:48:31Z"
         },
         {
           "id": "nfl-no",
@@ -394,7 +394,7 @@
           "blurb": "The Buccaneers have won two Super Bowls and are one of only a few franchises with multiple championships. Their most recent title came following the 2020 season, ending an 18-year championship drought.",
           "lastChampionship": "2021-02-08T03:00:14Z",
           "lastSeriesWin": "2024-01-16T04:17:09Z",
-          "lastAppearance": "2025-01-13T04:20:05Z"
+          "lastAppearance": "2025-01-13T04:05:37Z"
         },
         {
           "id": "nfl-ari",
@@ -419,7 +419,7 @@
           "established": 1936,
           "blurb": "The Rams have won Super Bowls in both St. Louis and Los Angeles, making them one of the league's most successful modern franchises. Their most recent championship came following the 2021 season.",
           "lastChampionship": "2022-02-14T03:00:51Z",
-          "lastSeriesWin": "2026-01-19T03:14:36Z",
+          "lastSeriesWin": "2026-01-19T03:02:24Z",
           "lastAppearance": "2026-01-26T02:54:18Z"
         },
         {
@@ -433,7 +433,7 @@
           "blurb": "The 49ers have won five Super Bowls and remain one of the NFL's most storied franchises. Despite multiple recent appearances in conference championship games and Super Bowls, they are still seeking their first title since the 1994 season.",
           "lastChampionship": "1995-01-30T02:37:39Z",
           "lastSeriesWin": "2026-01-12T00:43:22Z",
-          "lastAppearance": "2026-01-18T03:59:08Z"
+          "lastAppearance": "2026-01-18T04:13:10Z"
         },
         {
           "id": "nfl-sea",
@@ -504,7 +504,7 @@
           "blurb": "The Red Sox transformed their fortunes in the 21st century, winning multiple World Series championships after ending the famous Curse of the Bambino. Their success has made them one of baseball's premier modern franchises.",
           "lastChampionship": "2018-10-29T03:17:17Z",
           "lastSeriesWin": "2021-10-12T02:32:33Z",
-          "lastAppearance": "2026-10-01T02:59:20Z"
+          "lastAppearance": "2026-10-01T03:14:36Z"
         },
         {
           "id": "mlb-nyy",
@@ -516,8 +516,8 @@
           "established": 1901,
           "blurb": "The Yankees have won more World Series championships than any franchise in North American professional sports. Although they remain frequent contenders, they continue to pursue their first title since 2009.",
           "lastChampionship": "2009-11-05T03:50:02Z",
-          "lastSeriesWin": "2026-10-01T02:59:20Z",
-          "lastAppearance": "2026-10-08T03:04:15Z"
+          "lastSeriesWin": "2026-10-01T03:14:36Z",
+          "lastAppearance": "2026-10-08T03:13:03Z"
         },
         {
           "id": "mlb-tb",
@@ -529,8 +529,8 @@
           "established": 1998,
           "blurb": "The Rays have become one of baseball's most consistently competitive franchises despite never winning a World Series championship. Multiple postseason runs and two World Series appearances have brought them close to their first title.",
           "lastChampionship": null,
-          "lastSeriesWin": "2026-10-20T03:11:23Z",
-          "lastAppearance": "2026-10-29T03:05:44Z"
+          "lastSeriesWin": "2026-10-20T03:03:11Z",
+          "lastAppearance": "2026-10-29T03:13:11Z"
         },
         {
           "id": "mlb-tor",
@@ -543,7 +543,7 @@
           "blurb": "The Blue Jays won back-to-back World Series championships in 1992 and 1993, becoming the first team outside the United States to claim baseball's highest prize. Their return to the World Series in 2025 marked the franchise's deepest postseason run in more than three decades.",
           "lastChampionship": "1993-10-24T03:37:50Z",
           "lastSeriesWin": "2025-10-21T03:00:12Z",
-          "lastAppearance": "2025-11-02T04:07:16Z"
+          "lastAppearance": "2025-11-02T04:17:51Z"
         },
         {
           "id": "mlb-cws",
@@ -555,8 +555,8 @@
           "established": 1900,
           "blurb": "The White Sox ended an 88-year championship drought by winning the World Series in 2005. They continue to pursue a return to postseason success after one of the most memorable title runs in franchise history.",
           "lastChampionship": "2005-10-27T04:01:02Z",
-          "lastSeriesWin": "2026-09-30T21:05:11Z",
-          "lastAppearance": "2026-10-11T02:36:48Z",
+          "lastSeriesWin": "2026-10-01T00:16:10Z",
+          "lastAppearance": "2026-10-11T02:44:00Z",
           "espn": "chw"
         },
         {
@@ -569,8 +569,8 @@
           "established": 1901,
           "blurb": "The Guardians have won multiple American League pennants but are still seeking their first World Series championship since 1948. Their title drought is among the longest in Major League Baseball despite several deep postseason runs.",
           "lastChampionship": "1948-10-11T20:16:25Z",
-          "lastSeriesWin": "2026-10-11T02:36:48Z",
-          "lastAppearance": "2026-10-20T03:11:23Z"
+          "lastSeriesWin": "2026-10-11T02:44:00Z",
+          "lastAppearance": "2026-10-20T03:03:11Z"
         },
         {
           "id": "mlb-det",
@@ -622,7 +622,7 @@
           "blurb": "The Astros became one of baseball's dominant franchises during the late 2010s and early 2020s, winning multiple American League pennants and World Series championships. Their sustained run of success ranks among the most impressive in modern MLB history.",
           "lastChampionship": "2022-11-06T03:16:35Z",
           "lastSeriesWin": "2023-10-12T01:45:31Z",
-          "lastAppearance": "2026-09-30T21:05:11Z"
+          "lastAppearance": "2026-10-01T00:16:10Z"
         },
         {
           "id": "mlb-laa",
@@ -686,8 +686,8 @@
           "established": 1876,
           "blurb": "The Braves are one of baseball's most historic franchises, with a long tradition of success across multiple cities and eras. Their recent championship run in 2021 reinforced their status as a modern National League powerhouse.",
           "lastChampionship": "2021-11-03T03:31:28Z",
-          "lastSeriesWin": "2026-10-02T02:46:44Z",
-          "lastAppearance": "2026-10-08T00:54:19Z"
+          "lastSeriesWin": "2026-10-02T03:01:54Z",
+          "lastAppearance": "2026-10-08T01:03:58Z"
         },
         {
           "id": "mlb-mia",
@@ -726,7 +726,7 @@
           "blurb": "The Phillies have won two World Series championships, including a modern title in 2008 and deep playoff runs in 2009 and 2022. They continue to be a consistent contender in the National League.",
           "lastChampionship": "2008-10-28T03:58:04Z",
           "lastSeriesWin": "2023-10-13T03:15:28Z",
-          "lastAppearance": "2026-10-02T02:46:44Z"
+          "lastAppearance": "2026-10-02T03:01:54Z"
         },
         {
           "id": "mlb-wsh",
@@ -752,7 +752,7 @@
           "blurb": "The Cubs famously ended a 108-year championship drought by winning the World Series in 2016. That breakthrough remains one of the most significant title runs in modern sports history.",
           "lastChampionship": "2016-11-03T04:30:30Z",
           "lastSeriesWin": "2025-10-03T00:08:01Z",
-          "lastAppearance": "2026-10-01T04:50:23Z"
+          "lastAppearance": "2026-10-01T05:00:33Z"
         },
         {
           "id": "mlb-cin",
@@ -776,9 +776,9 @@
           "division": "NL Central",
           "established": 1969,
           "blurb": "The Brewers are one of baseball's most storied franchises, and their 2026 championship ended decades of waiting to deliver Milwaukee its first-ever World Series title.",
-          "lastChampionship": "2026-10-29T03:05:44Z",
-          "lastSeriesWin": "2026-10-29T03:05:44Z",
-          "lastAppearance": "2026-10-29T03:05:44Z"
+          "lastChampionship": "2026-10-29T03:13:11Z",
+          "lastSeriesWin": "2026-10-29T03:13:11Z",
+          "lastAppearance": "2026-10-29T03:13:11Z"
         },
         {
           "id": "mlb-pit",
@@ -841,9 +841,9 @@
           "division": "NL West",
           "established": 1883,
           "blurb": "The Dodgers have become one of baseball's defining modern dynasties, winning back-to-back World Series championships in 2024 and 2025. Their sustained excellence across multiple eras has made them one of MLB's premier franchises.",
-          "lastChampionship": "2025-11-02T04:07:16Z",
-          "lastSeriesWin": "2026-10-08T00:54:19Z",
-          "lastAppearance": "2026-10-16T03:00:16Z"
+          "lastChampionship": "2025-11-02T04:17:51Z",
+          "lastSeriesWin": "2026-10-08T01:03:58Z",
+          "lastAppearance": "2026-10-16T03:07:31Z"
         },
         {
           "id": "mlb-sd",
@@ -855,8 +855,8 @@
           "established": 1969,
           "blurb": "The Padres are still seeking their first World Series championship despite multiple deep playoff runs and a National League pennant appearance. They remain a competitive franchise built around strong recent cores.",
           "lastChampionship": null,
-          "lastSeriesWin": "2026-10-01T04:50:23Z",
-          "lastAppearance": "2026-10-08T05:00:01Z"
+          "lastSeriesWin": "2026-10-01T05:00:33Z",
+          "lastAppearance": "2026-10-08T05:08:23Z"
         },
         {
           "id": "mlb-sf",
@@ -913,8 +913,8 @@
           "established": 1946,
           "blurb": "The Celtics are one of the most successful franchises in professional sports history, with a record number of NBA championships. Their tradition of success has continued across multiple eras, from the Bill Russell dynasty to modern title contenders.",
           "lastChampionship": "2024-06-18T03:00:11Z",
-          "lastSeriesWin": "2025-04-30T02:48:00Z",
-          "lastAppearance": "2026-05-03T02:14:22Z"
+          "lastSeriesWin": "2025-04-30T03:11:54Z",
+          "lastAppearance": "2026-05-03T02:03:40Z"
         },
         {
           "id": "nba-bkn",
@@ -952,8 +952,8 @@
           "established": 1946,
           "blurb": "The 76ers have captured multiple NBA championships and featured some of the sport's greatest players. Despite frequent playoff appearances, they continue to search for their first trip to the NBA Finals since the early 2000s.",
           "lastChampionship": "1983-06-01T03:18:30Z",
-          "lastSeriesWin": "2026-05-03T02:14:22Z",
-          "lastAppearance": "2026-05-10T21:51:37Z"
+          "lastSeriesWin": "2026-05-03T02:03:40Z",
+          "lastAppearance": "2026-05-10T22:11:18Z"
         },
         {
           "id": "nba-tor",
@@ -966,7 +966,7 @@
           "blurb": "The Raptors earned their first NBA championship in 2019, becoming the first team outside the United States to win the title. That championship remains the defining achievement in franchise history.",
           "lastChampionship": "2019-06-14T03:42:08Z",
           "lastSeriesWin": "2020-08-24T00:44:15Z",
-          "lastAppearance": "2026-05-04T02:08:24Z"
+          "lastAppearance": "2026-05-04T02:26:50Z"
         },
         {
           "id": "nba-chi",
@@ -991,8 +991,8 @@
           "established": 1970,
           "blurb": "The Cavaliers captured their first NBA championship in 2016, completing one of the most memorable Finals comebacks in league history. Since then, the franchise has worked to build a new era of contention.",
           "lastChampionship": "2016-06-20T02:39:18Z",
-          "lastSeriesWin": "2026-05-18T02:16:09Z",
-          "lastAppearance": "2026-05-26T02:16:11Z"
+          "lastSeriesWin": "2026-05-18T02:47:16Z",
+          "lastAppearance": "2026-05-26T02:31:43Z"
         },
         {
           "id": "nba-det",
@@ -1004,8 +1004,8 @@
           "established": 1941,
           "blurb": "The Pistons have won three NBA championships across multiple eras, from the 'Bad Boys' teams of the late 1980s to the title-winning squad of 2004. They continue to pursue a return to the league's upper tier.",
           "lastChampionship": "2004-06-16T03:24:04Z",
-          "lastSeriesWin": "2026-05-03T21:46:33Z",
-          "lastAppearance": "2026-05-18T02:16:09Z"
+          "lastSeriesWin": "2026-05-03T22:12:56Z",
+          "lastAppearance": "2026-05-18T02:47:16Z"
         },
         {
           "id": "nba-ind",
@@ -1017,8 +1017,8 @@
           "established": 1967,
           "blurb": "The Pacers remain in pursuit of their first NBA championship despite multiple deep playoff runs throughout franchise history. Their recent return to the NBA Finals brought them within one victory of ending the longest title drought in the Central Division.",
           "lastChampionship": null,
-          "lastSeriesWin": "2025-06-01T02:16:04Z",
-          "lastAppearance": "2025-06-23T02:31:32Z"
+          "lastSeriesWin": "2025-06-01T02:35:13Z",
+          "lastAppearance": "2025-06-23T02:49:43Z"
         },
         {
           "id": "nba-mil",
@@ -1031,7 +1031,7 @@
           "blurb": "The Bucks have won two NBA championships, including their most recent title in 2021. Led by multiple generations of star players, the franchise has remained a regular contender throughout much of its history.",
           "lastChampionship": "2021-07-21T03:43:13Z",
           "lastSeriesWin": "2022-04-28T01:44:08Z",
-          "lastAppearance": "2025-04-30T00:38:33Z"
+          "lastAppearance": "2025-04-30T00:54:11Z"
         },
         {
           "id": "nba-atl",
@@ -1044,7 +1044,7 @@
           "blurb": "The Hawks won their lone NBA championship in 1958 and have remained one of the league's longest-standing franchises. Despite numerous playoff appearances, they are still seeking their first Finals appearance of the 21st century.",
           "lastChampionship": "1958-04-12T21:54:54Z",
           "lastSeriesWin": "2021-06-21T02:38:22Z",
-          "lastAppearance": "2026-04-21T01:16:14Z"
+          "lastAppearance": "2026-05-01T01:42:50Z"
         },
         {
           "id": "nba-cha",
@@ -1070,7 +1070,7 @@
           "blurb": "The Heat have won multiple NBA championships and established themselves as one of the league's premier franchises of the 21st century. Their culture of sustained success has produced numerous deep playoff runs and Finals appearances.",
           "lastChampionship": "2013-06-21T03:44:32Z",
           "lastSeriesWin": "2023-05-30T02:51:42Z",
-          "lastAppearance": "2025-04-29T01:44:36Z"
+          "lastAppearance": "2025-04-29T01:54:13Z"
         },
         {
           "id": "nba-orl",
@@ -1083,7 +1083,7 @@
           "blurb": "The Magic have reached the NBA Finals twice but are still searching for their first championship. Several generations of star players have brought the franchise close, but the title remains elusive.",
           "lastChampionship": null,
           "lastSeriesWin": "2010-05-11T02:18:29Z",
-          "lastAppearance": "2026-05-03T21:46:33Z"
+          "lastAppearance": "2026-05-03T22:12:56Z"
         },
         {
           "id": "nba-wsh",
@@ -1109,7 +1109,7 @@
           "blurb": "The Nuggets captured their first NBA championship in 2023, completing a journey that began with the franchise's entry into the NBA in 1976. That title remains the defining achievement in team history.",
           "lastChampionship": "2023-06-13T03:01:35Z",
           "lastSeriesWin": "2025-05-04T01:51:07Z",
-          "lastAppearance": "2026-05-01T03:44:42Z"
+          "lastAppearance": "2026-05-01T04:22:37Z"
         },
         {
           "id": "nba-min",
@@ -1121,8 +1121,8 @@
           "established": 1989,
           "blurb": "The Timberwolves are still seeking their first NBA championship and first Finals appearance. Recent playoff success has raised expectations that the franchise may be closer than ever to ending its title drought.",
           "lastChampionship": null,
-          "lastSeriesWin": "2026-05-01T03:44:42Z",
-          "lastAppearance": "2026-05-16T03:46:33Z"
+          "lastSeriesWin": "2026-05-01T04:22:37Z",
+          "lastAppearance": "2026-05-16T04:15:15Z"
         },
         {
           "id": "nba-okc",
@@ -1133,8 +1133,8 @@
           "division": "Northwest",
           "established": 1967,
           "blurb": "The Thunder have established themselves as one of the NBA's leading franchises of the 2020s. Their 2025 championship capped a rise from rebuilding team to title contender and marked the first NBA title won in Oklahoma City.",
-          "lastChampionship": "2025-06-23T02:31:32Z",
-          "lastSeriesWin": "2026-05-12T04:56:19Z",
+          "lastChampionship": "2025-06-23T02:49:43Z",
+          "lastSeriesWin": "2026-05-12T05:25:23Z",
           "lastAppearance": "2026-05-31T02:48:32Z"
         },
         {
@@ -1148,7 +1148,7 @@
           "blurb": "The Trail Blazers won their lone NBA championship in 1977 and have remained one of the league's most recognizable franchises. They continue to pursue a return to the NBA Finals for the first time since the early 1990s.",
           "lastChampionship": "1977-06-05T21:17:44Z",
           "lastSeriesWin": "2019-05-12T22:08:21Z",
-          "lastAppearance": "2026-04-29T02:46:54Z"
+          "lastAppearance": "2026-04-29T04:24:55Z"
         },
         {
           "id": "nba-utah",
@@ -1174,7 +1174,7 @@
           "blurb": "The Warriors built one of the NBA's great dynasties by winning multiple championships during the 2010s and early 2020s. Their sustained success transformed the franchise into one of the defining teams of the modern era.",
           "lastChampionship": "2022-06-17T03:34:43Z",
           "lastSeriesWin": "2025-05-05T03:07:24Z",
-          "lastAppearance": "2025-05-15T03:49:50Z"
+          "lastAppearance": "2025-05-15T04:13:58Z"
         },
         {
           "id": "nba-lac",
@@ -1199,8 +1199,8 @@
           "established": 1947,
           "blurb": "The Lakers are one of the most successful franchises in professional sports, with championships spanning multiple generations of stars. Their history of sustained excellence has made them a fixture among the NBA's elite teams.",
           "lastChampionship": "2020-10-12T02:07:27Z",
-          "lastSeriesWin": "2026-05-02T02:44:32Z",
-          "lastAppearance": "2026-05-12T04:56:19Z"
+          "lastSeriesWin": "2026-05-02T04:14:40Z",
+          "lastAppearance": "2026-05-12T05:25:23Z"
         },
         {
           "id": "nba-sac",
@@ -1226,7 +1226,7 @@
           "blurb": "The Suns have reached the NBA Finals multiple times but are still seeking their first championship. Their title drought spans the entire history of the franchise despite decades of competitive basketball.",
           "lastChampionship": null,
           "lastSeriesWin": "2023-04-26T04:44:24Z",
-          "lastAppearance": "2026-04-28T04:02:53Z"
+          "lastAppearance": "2026-04-28T04:14:43Z"
         },
         {
           "id": "nba-dal",
@@ -1252,7 +1252,7 @@
           "blurb": "The Rockets won back-to-back NBA championships in 1994 and 1995 and remain one of the league's most recognizable franchises. They continue to seek their first Finals appearance since that title-winning era.",
           "lastChampionship": "1995-06-15T03:22:31Z",
           "lastSeriesWin": "2020-09-03T03:31:24Z",
-          "lastAppearance": "2026-05-02T02:44:32Z"
+          "lastAppearance": "2026-05-02T04:14:40Z"
         },
         {
           "id": "nba-mem",
@@ -1265,7 +1265,7 @@
           "blurb": "The Grizzlies are still searching for their first NBA Finals appearance and first championship. Despite several successful playoff teams, the franchise's title drought spans its entire history.",
           "lastChampionship": null,
           "lastSeriesWin": "2022-04-30T03:47:50Z",
-          "lastAppearance": "2025-04-26T22:08:04Z"
+          "lastAppearance": "2025-04-26T22:17:18Z"
         },
         {
           "id": "nba-no",
@@ -1336,7 +1336,7 @@
           "blurb": "The Bruins are one of hockey's most successful and historic franchises, with multiple Stanley Cup championships spanning nearly a century. Their tradition of contention has kept them among the NHL's premier organizations across generations.",
           "lastChampionship": "2011-06-16T02:47:09Z",
           "lastSeriesWin": "2024-04-30T03:00:00Z",
-          "lastAppearance": "2026-05-02T02:04:22Z"
+          "lastAppearance": "2026-05-02T02:14:14Z"
         },
         {
           "id": "nhl-buf",
@@ -1348,8 +1348,8 @@
           "established": 1970,
           "blurb": "The Sabres are still searching for their first Stanley Cup championship despite several deep playoff runs throughout franchise history. Their title drought spans the entire existence of the franchise and is among the longest in the NHL.",
           "lastChampionship": null,
-          "lastSeriesWin": "2026-05-02T02:04:22Z",
-          "lastAppearance": "2026-05-19T02:19:59Z"
+          "lastSeriesWin": "2026-05-02T02:14:14Z",
+          "lastAppearance": "2026-05-19T02:49:37Z"
         },
         {
           "id": "nhl-det",
@@ -1373,9 +1373,9 @@
           "division": "Atlantic",
           "established": 1993,
           "blurb": "The Panthers have entered a new era of success, winning their first two Stanley Cups in 2024 and 2025. Their recent back-to-back championships have firmly established them among the NHL's top modern contenders.",
-          "lastChampionship": "2025-06-18T02:39:32Z",
-          "lastSeriesWin": "2025-06-18T02:39:32Z",
-          "lastAppearance": "2025-06-18T02:39:32Z"
+          "lastChampionship": "2025-06-18T02:48:10Z",
+          "lastSeriesWin": "2025-06-18T02:48:10Z",
+          "lastAppearance": "2025-06-18T02:48:10Z"
         },
         {
           "id": "nhl-mtl",
@@ -1387,7 +1387,7 @@
           "established": 1909,
           "blurb": "The Canadiens have won more Stanley Cups than any franchise in NHL history and remain one of hockey's most iconic teams. A return to contention in recent seasons has renewed optimism throughout one of the sport's most passionate fan bases.",
           "lastChampionship": "1993-06-10T02:49:13Z",
-          "lastSeriesWin": "2026-05-19T02:19:59Z",
+          "lastSeriesWin": "2026-05-19T02:49:37Z",
           "lastAppearance": "2026-05-30T02:44:18Z"
         },
         {
@@ -1401,7 +1401,7 @@
           "blurb": "The Senators have reached the Stanley Cup Final once but are still searching for their first championship. Their franchise history has included several competitive stretches as they continue building toward sustained contention.",
           "lastChampionship": null,
           "lastSeriesWin": "2017-05-10T02:11:39Z",
-          "lastAppearance": "2026-04-25T21:32:44Z"
+          "lastAppearance": "2026-04-25T21:57:04Z"
         },
         {
           "id": "nhl-tb",
@@ -1414,7 +1414,7 @@
           "blurb": "The Lightning have been one of the NHL's premier modern dynasties, winning multiple Stanley Cups in the 2020s. Their sustained success has made them one of the defining franchises of the current era.",
           "lastChampionship": "2021-07-08T02:42:16Z",
           "lastSeriesWin": "2022-06-12T02:43:19Z",
-          "lastAppearance": "2026-05-04T00:31:30Z"
+          "lastAppearance": "2026-05-04T00:48:46Z"
         },
         {
           "id": "nhl-tor",
@@ -1426,8 +1426,8 @@
           "established": 1917,
           "blurb": "The Maple Leafs are one of hockey's most historic and valuable franchises, with a long tradition of success and passionate fan support. Despite consistent regular-season competitiveness in recent years, they are still pursuing their first Stanley Cup since 1967.",
           "lastChampionship": "1967-05-03T02:41:00Z",
-          "lastSeriesWin": "2025-05-02T01:58:33Z",
-          "lastAppearance": "2025-05-19T02:02:25Z"
+          "lastSeriesWin": "2025-05-02T01:32:00Z",
+          "lastAppearance": "2025-05-19T02:16:01Z"
         },
         {
           "id": "nhl-car",
@@ -1466,7 +1466,7 @@
           "blurb": "The Devils have won multiple Stanley Cups and were one of the NHL's dominant teams in the 1990s and early 2000s. They remain a franchise with strong playoff history as they work toward returning to championship form.",
           "lastChampionship": "2003-06-10T02:54:36Z",
           "lastSeriesWin": "2023-05-02T02:36:43Z",
-          "lastAppearance": "2025-04-30T03:14:10Z",
+          "lastAppearance": "2025-04-30T03:24:39Z",
           "espn": "nj"
         },
         {
@@ -1505,8 +1505,8 @@
           "established": 1967,
           "blurb": "The Flyers are a two-time Stanley Cup champion and were one of the NHL's most dominant teams in the 1970s. They continue to pursue their first championship since the 1975–76 season.",
           "lastChampionship": "1975-05-28T02:32:03Z",
-          "lastSeriesWin": "2026-04-30T02:14:19Z",
-          "lastAppearance": "2026-05-10T00:44:18Z"
+          "lastSeriesWin": "2026-04-30T02:47:01Z",
+          "lastAppearance": "2026-05-10T01:13:38Z"
         },
         {
           "id": "nhl-pit",
@@ -1519,7 +1519,7 @@
           "blurb": "The Penguins are a modern NHL powerhouse, winning multiple Stanley Cups in the Mario Lemieux and Sidney Crosby eras. Their sustained success across multiple decades has kept them among the league's elite franchises.",
           "lastChampionship": "2017-06-12T02:46:22Z",
           "lastSeriesWin": "2018-04-22T21:58:51Z",
-          "lastAppearance": "2026-04-30T02:14:19Z"
+          "lastAppearance": "2026-04-30T02:47:01Z"
         },
         {
           "id": "nhl-wsh",
@@ -1531,8 +1531,8 @@
           "established": 1974,
           "blurb": "The Capitals won their first Stanley Cup in 2018, led by one of the greatest individual careers in NHL history. Since that breakthrough, they remain a respected franchise navigating the post-championship era.",
           "lastChampionship": "2018-06-08T03:00:15Z",
-          "lastSeriesWin": "2025-05-01T01:36:32Z",
-          "lastAppearance": "2025-05-16T01:54:29Z"
+          "lastSeriesWin": "2025-05-01T01:48:38Z",
+          "lastAppearance": "2025-05-16T01:43:56Z"
         },
         {
           "id": "nhl-chi",
@@ -1557,8 +1557,8 @@
           "established": 1979,
           "blurb": "The Avalanche have won multiple Stanley Cups and are one of the NHL's premier modern franchises. Their recent championship success has kept them firmly in the league's upper tier of contenders.",
           "lastChampionship": "2022-06-27T02:43:10Z",
-          "lastSeriesWin": "2026-05-14T04:14:55Z",
-          "lastAppearance": "2026-05-27T03:31:33Z"
+          "lastSeriesWin": "2026-05-14T03:06:13Z",
+          "lastAppearance": "2026-05-27T03:44:49Z"
         },
         {
           "id": "nhl-dal",
@@ -1570,8 +1570,8 @@
           "established": 1967,
           "blurb": "The Stars have won one Stanley Cup and reached the Final multiple times, including deep playoff runs in recent decades. They remain a consistent contender in the Western Conference.",
           "lastChampionship": "1999-06-20T05:30:02Z",
-          "lastSeriesWin": "2025-05-04T02:36:32Z",
-          "lastAppearance": "2026-05-01T02:31:04Z"
+          "lastSeriesWin": "2025-05-18T03:02:31Z",
+          "lastAppearance": "2026-05-01T02:13:59Z"
         },
         {
           "id": "nhl-min",
@@ -1583,8 +1583,8 @@
           "established": 2000,
           "blurb": "The Wild are still searching for their first Stanley Cup Final appearance. Despite strong regular-season stretches and competitive rosters, the franchise continues its pursuit of a deeper postseason breakthrough.",
           "lastChampionship": null,
-          "lastSeriesWin": "2026-05-01T02:31:04Z",
-          "lastAppearance": "2026-05-14T04:14:55Z"
+          "lastSeriesWin": "2026-05-01T02:13:59Z",
+          "lastAppearance": "2026-05-14T03:06:13Z"
         },
         {
           "id": "nhl-nsh",
@@ -1610,7 +1610,7 @@
           "blurb": "The Blues captured their first Stanley Cup in 2019 after a long franchise history without a title. That championship run remains one of the most memorable turnarounds in modern NHL history.",
           "lastChampionship": "2019-06-13T02:49:05Z",
           "lastSeriesWin": "2022-05-13T03:22:34Z",
-          "lastAppearance": "2025-05-05T03:36:53Z"
+          "lastAppearance": "2025-05-05T03:05:02Z"
         },
         {
           "id": "nhl-utah",
@@ -1623,7 +1623,7 @@
           "blurb": "The Mammoth are a newly established NHL franchise, debuting in 2024–25 after relocating from Arizona. Early playoff qualification in 2025–26 marks a strong start to the franchise's new era in Utah.",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": "2026-05-02T03:28:29Z",
+          "lastAppearance": "2026-05-02T05:01:20Z",
           "espn": "uta"
         },
         {
@@ -1636,8 +1636,8 @@
           "established": 1999,
           "blurb": "The Jets are still seeking their first Stanley Cup championship and have yet to reach the Final since the franchise's modern return to Winnipeg. They remain a team building toward sustained postseason success.",
           "lastChampionship": null,
-          "lastSeriesWin": "2025-05-05T03:36:53Z",
-          "lastAppearance": "2025-05-18T02:42:03Z"
+          "lastSeriesWin": "2025-05-05T03:05:02Z",
+          "lastAppearance": "2025-05-18T03:02:31Z"
         },
         {
           "id": "nhl-ana",
@@ -1649,8 +1649,8 @@
           "established": 1993,
           "blurb": "The Ducks have won the Stanley Cup once in franchise history and remain one of the NHL's notable West Coast teams. They are currently working to return to consistent playoff contention after several transitional seasons.",
           "lastChampionship": "2007-06-07T02:46:32Z",
-          "lastSeriesWin": "2026-05-01T04:34:14Z",
-          "lastAppearance": "2026-05-15T04:06:51Z"
+          "lastSeriesWin": "2026-05-01T04:49:07Z",
+          "lastAppearance": "2026-05-15T04:32:32Z"
         },
         {
           "id": "nhl-cgy",
@@ -1676,7 +1676,7 @@
           "blurb": "The Oilers are one of the NHL's most successful franchises historically, with multiple Stanley Cup championships led by legendary players across different eras. In recent years, they have reached back-to-back Stanley Cup Finals in 2024 and 2025 but are still seeking their next championship.",
           "lastChampionship": "1990-05-25T02:14:12Z",
           "lastSeriesWin": "2025-05-30T02:41:00Z",
-          "lastAppearance": "2026-05-01T04:34:14Z"
+          "lastAppearance": "2026-05-01T04:49:07Z"
         },
         {
           "id": "nhl-la",
@@ -1689,7 +1689,7 @@
           "blurb": "The Kings have won multiple Stanley Cups, highlighted by championships in the 2010s. They remain a competitive Western Conference franchise with a strong modern playoff pedigree.",
           "lastChampionship": "2014-06-14T06:13:11Z",
           "lastSeriesWin": "2014-06-14T06:13:11Z",
-          "lastAppearance": "2026-04-26T23:08:32Z"
+          "lastAppearance": "2026-04-26T23:28:34Z"
         },
         {
           "id": "nhl-sj",
@@ -1740,7 +1740,7 @@
           "established": 2017,
           "blurb": "The Golden Knights have rapidly become one of the NHL’s premier franchises since their expansion debut, winning a Stanley Cup in 2023. Consistent playoff success and multiple deep postseason runs have firmly established them as a modern powerhouse.",
           "lastChampionship": "2023-06-14T02:35:32Z",
-          "lastSeriesWin": "2026-05-27T03:31:33Z",
+          "lastSeriesWin": "2026-05-27T03:44:49Z",
           "lastAppearance": "2026-06-15T02:58:49Z"
         }
       ]
