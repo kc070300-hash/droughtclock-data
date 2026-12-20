@@ -1,0 +1,10 @@
+{
+  "name": "droughtclock-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node src/run.mjs update",
+    "audit": "node src/run.mjs audit",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,94 @@
+// The only file that knows what ESPN's data looks like.
+// If ESPN changes, this is the only file to fix. Everything else works on the "normalized game" it returns.
+import { LEAGUES, ESPN_BASE } from './config.mjs';
+
+export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}&limit=300`;
+export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
+
+function inferBestOf(text) {
+  if (/wild ?card/i.test(text)) return 3;
+  if (/division|alds|nlds/i.test(text)) return 5;
+  return 7;
+}
+
+export function normalizeEvent(league, ev) {
+  const cfg = LEAGUES[league];
+  const comp = ev?.competitions?.[0];
+  if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length !== 2) return null;
+
+  const st = comp.status?.type || ev.status?.type || {};
+  const headline = comp.notes?.[0]?.headline || ev.notes?.[0]?.headline || '';
+  const text = `${headline} ${comp.series?.title || ''}`;
+  const seasonType = ev.season?.type ?? comp.season?.type;
+  const slug = ev.season?.slug || '';
+
+  const teams = comp.competitors.map(c => ({
+    id: String(c.team?.id ?? ''),
+    abbr: String(c.team?.abbreviation || '').toLowerCase(),
+    score: Number(c.score),
+    winner: c.winner === true,
+  }));
+  if (!teams.some(t => t.winner) && teams[0].score !== teams[1].score && !Number.isNaN(teams[0].score)) {
+    (teams[0].score > teams[1].score ? teams[0] : teams[1]).winner = true;
+  }
+
+  let series = null;
+  if (comp.series && cfg.format === 'series') {
+    const wins = {};
+    for (const sc of comp.series.competitors || []) {
+      const t = teams.find(x => x.id === String(sc.id));
+      if (t && sc.wins != null) wins[t.abbr] = Number(sc.wins);
+    }
+    series = {
+      bestOf: Number(comp.series.totalCompetitions) || cfg.defaultBestOf || inferBestOf(text),
+      wins: Object.keys(wins).length === 2 ? wins : null,
+      completed: !!comp.series.completed,
+    };
+  } else if (cfg.format === 'series') {
+    series = { bestOf: cfg.defaultBestOf || inferBestOf(text), wins: null, completed: false };
+  }
+
+  return {
+    id: String(ev.id),
+    league,
+    startsAt: ev.date || comp.date,
+    final: st.completed === true,
+    postseason: seasonType === 3 || /post/i.test(slug),
+    playIn: seasonType === 5 || /play-?in/i.test(text),
+    excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
+    headline: headline || comp.series?.title || ev.name || '',
+    isFinalRound: cfg.finalRound.test(text),
+    teams,
+    series,
+  };
+}
+
+export function normalizeScoreboard(league, json) {
+  return (json?.events || []).map(e => normalizeEvent(league, e)).filter(Boolean);
+}
+
+// A game counts only if it is a finished, real playoff game (NBA play-in and exhibitions never count).
+export const countsAsPlayoffGame = g => g.final && g.postseason && !g.playIn && !g.excluded;
+
+// ESPN's game summary often stamps every play with a real-world clock time ("wallclock").
+// The latest one is the best estimate of when the game really ended. Returns ms, or null.
+export async function lookupEndTime(fetchJson, game, nowMs) {
+  try {
+    const json = await fetchJson(summaryUrl(game.league, game.id));
+    const stamps = [];
+    (function walk(x) {
+      if (Array.isArray(x)) x.forEach(walk);
+      else if (x && typeof x === 'object') {
+        for (const [k, v] of Object.entries(x)) {
+          if (k === 'wallclock' && typeof v === 'string') { const t = Date.parse(v); if (!Number.isNaN(t)) stamps.push(t); }
+          else walk(v);
+        }
+      }
+    })(json);
+    const start = Date.parse(game.startsAt);
+    const ok = stamps.filter(t => t > start + 20 * 60000 && t <= nowMs + 60000 && t < start + 8 * 3600000);
+    return ok.length ? Math.max(...ok) : null;
+  } catch {
+    return null;
+  }
+}
