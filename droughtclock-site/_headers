@@ -1,3 +1,0 @@
-# Keep the data file fresh: browsers may reuse it for at most 60 seconds.
-/data/*
-  Cache-Control: public, max-age=60, must-revalidate
