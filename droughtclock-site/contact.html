@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Drought Clock</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    .back-btn { align-self: flex-start; margin: 24px; background: #1a1a1a; border: none; color: #888; padding: 10px 20px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .back-btn:hover { background: #2a2a2a; color: #fff; }
+    .container { max-width: 560px; margin: 0 auto; padding: 24px 24px 80px; width: 100%; }
+    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    h1 span { color: #ff4444; }
+    .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 40px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; }
+    input, textarea, select {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: 'Segoe UI', sans-serif;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #ff4444; }
+    textarea { resize: vertical; min-height: 140px; }
+    select option { background: #1a1a1a; }
+    .submit-btn {
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #cc3333; }
+    .success {
+      display: none;
+      background: #44ff8820;
+      border: 1px solid #44ff8840;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #44ff88;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+    footer { margin-top: auto; background: #111; border-top: 1px solid #1a1a1a; padding: 24px; text-align: center; }
+    footer p { color: #444; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Home</a>
+
+  <div class="container">
+    <h1>Contact <span>Us</span></h1>
+    <p class="subtitle">Have a correction, suggestion, or just want to say hi? We'd love to hear from you.</p>
+
+    <form action="https://formspree.io/f/xpqnezkn" method="POST" id="contact-form">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="John Smith" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="john@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="correction">Data Correction</option>
+          <option value="suggestion">Feature Suggestion</option>
+          <option value="bug">Bug Report</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+
+    <div class="success" id="success-msg">
+      ✅ Message sent! We'll get back to you soon.
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Drought Clock. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

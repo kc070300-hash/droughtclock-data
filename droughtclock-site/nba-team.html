@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drought Clock</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+    .back-btn { align-self: flex-start; margin: 24px; background: #1a1a1a; border: none; color: #888; padding: 10px 20px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
+    .back-btn:hover { background: #2a2a2a; color: #fff; }
+    .team-header { display: flex; flex-direction: column; align-items: center; padding: 24px; gap: 16px; }
+    .team-logo { width: 120px; height: 120px; object-fit: contain; }
+    .team-name { font-size: 2.5rem; font-weight: 800; text-align: center; }
+    .team-meta { color: #666; font-size: 0.9rem; }
+    .clocks { display: flex; flex-direction: column; gap: 48px; padding: 48px 24px; width: 100%; max-width: 700px; }
+    .clock-section { text-align: center; }
+    .clock-label { font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .clock-display { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .clock-unit { background: #1a1a1a; border-radius: 16px; padding: 24px 20px; min-width: 90px; border: 1px solid #2a2a2a; }
+    .clock-number { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+    .clock-unit-label { font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+    .never-text { font-size: 2rem; font-weight: 800; color: #ff4444; padding: 24px; }
+    .divider { width: 100%; height: 1px; background: #2a2a2a; }
+    .color-recent .clock-number { color: #44ff88; }
+    .color-white .clock-number { color: #ffffff; }
+    .color-medium .clock-number { color: #ffaa44; }
+    .color-long .clock-number { color: #ff4444; }
+  </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4762969223278069"
+     crossorigin="anonymous"></script>
+  <script src="/drought-data.js"></script>
+</head>
+<body>
+<div style="display:flex; align-items:center; justify-content:space-between; padding:16px 24px; width:100%; max-width:700px;">
+  <a href="index.html" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+    <img src="drought-logo.png" style="width:32px;height:32px;object-fit:contain;" />
+    <span style="font-weight:800; font-size:0.95rem;">Drought <span style="color:#ff4444;">Clock</span></span>
+  </a>
+  <a class="back-btn" href="nba.html" style="margin:0;">← Back to all teams</a>
+</div>
+  <div class="team-header">
+    <img class="team-logo" id="team-logo" src="" alt="" />
+    <div class="team-name" id="team-name"></div>
+    <div class="team-meta" id="team-meta"></div>
+  </div>
+  <div class="clocks">
+    <div class="clock-section">
+      <div class="clock-label">🏆 Since Last Championship</div>
+      <div class="clock-display" id="clock-championship"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="clock-section">
+      <div class="clock-label">🎯 Since Last Playoff Series Win</div>
+      <div class="clock-display" id="clock-series"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="clock-section">
+      <div class="clock-label">📅 Since Last Playoff Appearance</div>
+      <div class="clock-display" id="clock-appearance"></div>
+    </div>
+  </div>
+<div class="clocks" style="padding-top: 0;">
+  <div style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:16px; padding:32px;">
+    <h2 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:#fff;">Team History</h2>
+    <p style="color:#888; font-size:0.95rem; line-height:1.8;" id="team-blurb"></p>
+  </div>
+</div>
+
+  <script>
+    loadDroughts('nba').then(nbaTeams => {  // data comes from /data/droughts.json
+
+    const params = new URLSearchParams(window.location.search);
+    const teamName = params.get('team');
+    const team = nbaTeams.find(t => t.name === teamName);
+    if (!team) window.location.href = 'nba.html';
+
+    document.title = `${team.name} — Drought Clock`;
+    document.getElementById('team-logo').src = team.logo;
+    document.getElementById('team-logo').alt = team.name;
+    document.getElementById('team-name').textContent = team.name;
+    document.getElementById('team-meta').textContent = `${team.division} · Est. ${team.established}`;
+    document.getElementById('team-blurb').textContent = team.blurb;
+
+    function getElapsed(dateStr) {
+      if (!dateStr) return null;
+      return Math.max(0, new Date() - new Date(dateStr));
+    }
+
+    function msToUnits(ms) {
+      const totalSeconds = Math.floor(ms / 1000);
+      const years = Math.floor(totalSeconds / (365.25 * 24 * 3600));
+      const remaining = totalSeconds % (365.25 * 24 * 3600);
+      const days = Math.floor(remaining / (24 * 3600));
+      const hours = Math.floor((remaining % (24 * 3600)) / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return { years, days, hours, minutes, seconds };
+    }
+
+function getColorClass(ms, type) {
+  if (!ms) return 'color-long';
+  const days = ms / (1000 * 60 * 60 * 24);
+  if (type === 'championship') {
+    if (days < 1095) return 'color-recent';
+    if (days < 3652) return 'color-white';
+    if (days < 7305) return 'color-medium';
+    return 'color-long';
+  }
+  if (type === 'series') {
+    if (days < 730) return 'color-recent';
+    if (days < 3652) return 'color-white';
+    return 'color-long';
+  }
+  if (type === 'appearance') {
+    if (days < 365) return 'color-recent';
+    if (days < 2190) return 'color-white';
+    return 'color-long';
+  }
+  return 'color-long';
+}
+
+    function renderClock(elementId, dateStr, type) {
+      const el = document.getElementById(elementId);
+      if (!dateStr) { el.innerHTML = `<div class="never-text">NEVER</div>`; return; }
+      const colorClass = getColorClass(getElapsed(dateStr), type);
+      el.innerHTML = `
+        <div class="clock-unit ${colorClass}"><div class="clock-number" data-unit="years">0</div><div class="clock-unit-label">Years</div></div>
+        <div class="clock-unit ${colorClass}"><div class="clock-number" data-unit="days">0</div><div class="clock-unit-label">Days</div></div>
+        <div class="clock-unit ${colorClass}"><div class="clock-number" data-unit="hours">0</div><div class="clock-unit-label">Hours</div></div>
+        <div class="clock-unit ${colorClass}"><div class="clock-number" data-unit="minutes">0</div><div class="clock-unit-label">Minutes</div></div>
+        <div class="clock-unit ${colorClass}"><div class="clock-number" data-unit="seconds">0</div><div class="clock-unit-label">Seconds</div></div>`;
+    }
+
+    function updateClocks() {
+      [
+        { id: 'clock-championship', date: team.lastChampionship },
+        { id: 'clock-series', date: team.lastSeriesWin },
+        { id: 'clock-appearance', date: team.lastAppearance },
+      ].forEach(({ id, date }) => {
+        if (!date) return;
+        const { years, days, hours, minutes, seconds } = msToUnits(getElapsed(date));
+        const el = document.getElementById(id);
+        if (!el) return;
+        Object.entries({ years, days, hours, minutes, seconds }).forEach(([unit, val]) => {
+          const el2 = el.querySelector(`[data-unit="${unit}"]`);
+          if (el2) el2.textContent = String(val).padStart(2, '0');
+        });
+      });
+    }
+
+    renderClock('clock-championship', team.lastChampionship, 'championship');
+renderClock('clock-series', team.lastSeriesWin, 'series');
+renderClock('clock-appearance', team.lastAppearance, 'appearance');
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  }).catch(showDroughtLoadError);
+  </script>
+</body>
+</html>

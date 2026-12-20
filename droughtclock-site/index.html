@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drought Clock — Sports Championship Drought Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 64px 24px 32px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0px;
+      margin-bottom: 4px;
+    }
+
+    .logo-placeholder {
+      width: 64px;
+      height: 64px;
+      background: #1a1a1a;
+      border-radius: 16px;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    header h1 span { color: #ff4444; }
+
+    /* ABOUT */
+    .about {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+
+    .about p {
+      color: #888;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .about p strong { color: #fff; }
+
+    /* SPORT BUTTONS */
+    .sports {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 24px 80px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .sport-card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      width: 240px;
+      overflow: visible;
+      position: relative;
+    }
+
+    .sport-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 20px;
+      transition: background 0.2s;
+      gap: 12px;
+    }
+
+    .sport-btn:hover { background: #222; }
+
+    .sport-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sport-emoji { font-size: 1.8rem; }
+
+    .sport-info { text-align: left; }
+
+    .sport-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sport-count {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .sport-nfl .sport-name { color: #ff4444; }
+    .sport-mlb .sport-name { color: #1a6bb5; }
+    .sport-nba .sport-name { color: #f7621e; }
+    .sport-nhl .sport-name { color: #00b4cc; }
+
+    .dropdown-toggle {
+      background: #2a2a2a;
+      border: none;
+      color: #888;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .dropdown-toggle:hover { background: #333; color: #fff; }
+    .dropdown-toggle.open { background: #333; color: #fff; transform: rotate(180deg); }
+
+    /* DROPDOWN */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 100;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .dropdown.open { display: block; }
+
+    .dropdown-header {
+      font-size: 0.7rem;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 16px 6px;
+    }
+
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      text-decoration: none;
+      color: #ccc;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+
+    .dropdown a:hover { background: #222; color: #fff; }
+
+    .dropdown a img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: #2a2a2a;
+      margin: 4px 0;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: auto;
+      background: #111;
+      border-top: 1px solid #1a1a1a;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    footer p {
+      color: #444;
+      font-size: 0.8rem;
+    }
+  </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4762969223278069"
+     crossorigin="anonymous"></script>
+  <script src="/drought-data.js"></script>
+</head>
+<body>
+
+  <header>
+<a href="index.html" style="text-decoration:none; color:inherit;">
+  <div class="logo-area">
+    <img src="drought-logo.png" style="width:72px;height:72px;object-fit:contain;" />
+    <h1>Drought <span>Clock</span></h1>
+  </div>
+</a>
+  </header>
+
+  <div class="about">
+    <p>Track <strong>championship</strong>, <strong>playoff-win</strong>, and <strong>playoff-appearance</strong> droughts for every <strong>NFL</strong>, <strong>MLB</strong>, <strong>NBA</strong>, and <strong>NHL</strong> franchise — updated in real time, down to the second.</p>
+  </div>
+
+  <div class="sports">
+
+
+    <!-- NFL -->
+    <div class="sport-card">
+      <a class="sport-btn sport-nfl" href="nfl.html">
+        <div class="sport-btn-left">
+          <img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" style="width:40px;height:40px;object-fit:contain;" />
+          <div class="sport-info">
+            <div class="sport-name">NFL</div>
+            <div class="sport-count">32 teams</div>
+          </div>
+        </div>
+      </a>
+      <button class="dropdown-toggle" onclick="toggleDropdown('nfl-dropdown', this)">▼</button>
+      <div class="dropdown" id="nfl-dropdown"></div>
+    </div>
+
+    <!-- MLB -->
+    <div class="sport-card">
+      <a class="sport-btn sport-mlb" href="mlb.html">
+        <div class="sport-btn-left">
+          <img src="https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png" style="width:40px;height:40px;object-fit:contain;" />
+          <div class="sport-info">
+            <div class="sport-name">MLB</div>
+            <div class="sport-count">30 teams</div>
+          </div>
+        </div>
+      </a>
+      <button class="dropdown-toggle" onclick="toggleDropdown('mlb-dropdown', this)">▼</button>
+      <div class="dropdown" id="mlb-dropdown"></div>
+    </div>
+
+    <!-- NBA -->
+    <div class="sport-card">
+      <a class="sport-btn sport-nba" href="nba.html">
+        <div class="sport-btn-left">
+          <img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" style="width:40px;height:40px;object-fit:contain;" />
+          <div class="sport-info">
+            <div class="sport-name">NBA</div>
+            <div class="sport-count">30 teams</div>
+          </div>
+        </div>
+      </a>
+      <button class="dropdown-toggle" onclick="toggleDropdown('nba-dropdown', this)">▼</button>
+      <div class="dropdown" id="nba-dropdown"></div>
+    </div>
+
+    <!-- NHL -->
+    <div class="sport-card">
+      <a class="sport-btn sport-nhl" href="nhl.html">
+        <div class="sport-btn-left">
+          <img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" style="width:40px;height:40px;object-fit:contain;" />
+          <div class="sport-info">
+            <div class="sport-name">NHL</div>
+            <div class="sport-count">32 teams</div>
+          </div>
+        </div>
+      </a>
+      <button class="dropdown-toggle" onclick="toggleDropdown('nhl-dropdown', this)">▼</button>
+      <div class="dropdown" id="nhl-dropdown"></div>
+    </div>
+
+  </div>
+
+<!-- FEATURED DROUGHT -->
+  <div style="max-width:600px; margin: 0 auto; padding: 0 24px 64px; width:100%;">
+    <div style="text-align:center; margin-bottom:16px;">
+      <span style="font-size:0.75rem; color:#555; text-transform:uppercase; letter-spacing:2px;">🎲 Featured Drought</span>
+    </div>
+    <div id="featured-card" style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:20px; padding:32px; text-align:center; cursor:pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:24px;">
+        <img id="featured-logo" src="" style="width:64px;height:64px;object-fit:contain;background:#e8e8e8;border-radius:50%;padding:4px;" />
+        <div style="text-align:left;">
+          <div id="featured-name" style="font-size:1.3rem; font-weight:800;"></div>
+          <div id="featured-label" style="font-size:0.8rem; color:#666; margin-top:4px;"></div>
+        </div>
+      </div>
+      <div id="featured-clock" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:24px;"></div>
+      <div style="font-size:0.8rem; color:#555;">Explore this drought →</div>
+    </div>
+  </div>
+</div>
+  <footer>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+      <a href="nfl.html">NFL</a>
+      <a href="mlb.html">MLB</a>
+      <a href="nba.html">NBA</a>
+      <a href="nhl.html">NHL</a>
+    </div>
+    <p>© 2026 Drought Clock. All rights reserved.</p>
+  </footer>
+
+  <script>
+// All team data comes from /data/droughts.json (see drought-data.js)
+    let nflTeams = [], mlbTeams = [], nbaTeams = [], nhlTeams = [], allTeams = [];
+    const dataReady = loadDroughtsAll();
+
+    // ---- Dropdown menus ----
+    dataReady.then(all => {
+      nflTeams = all.nfl; mlbTeams = all.mlb; nbaTeams = all.nba; nhlTeams = all.nhl;
+      const config = {
+            'nfl-dropdown': { teams: nflTeams, page: 'team.html' },
+            'mlb-dropdown': { teams: mlbTeams, page: 'mlb-team.html' },
+            'nba-dropdown': { teams: nbaTeams, page: 'nba-team.html' },
+            'nhl-dropdown': { teams: nhlTeams, page: 'nhl-team.html' },
+          };
+      
+          // Build all dropdowns
+          Object.entries(config).forEach(([id, { teams, page }]) => {
+            const el = document.getElementById(id);
+            const divisions = [...new Set(teams.map(t => t.division))];
+            let html = '';
+            divisions.forEach(div => {
+              html += `<div class="dropdown-header">${div}</div>`;
+              teams.filter(t => t.division === div).forEach(team => {
+                html += `<a href="${page}?team=${encodeURIComponent(team.name)}">
+                  <img src="${team.logo}" alt="${team.name}" />
+                  ${team.name}
+                </a>`;
+              });
+              html += `<div class="dropdown-divider"></div>`;
+            });
+            el.innerHTML = html;
+          });
+    }).catch(err => console.error(err));
+
+    function toggleDropdown(id, btn) {
+      const dropdown = document.getElementById(id);
+      const isOpen = dropdown.classList.contains('open');
+      // Close all dropdowns first
+      document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.dropdown-toggle').forEach(b => b.classList.remove('open'));
+      // Open this one if it was closed
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        btn.classList.add('open');
+      }
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.sport-card')) {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+        document.querySelectorAll('.dropdown-toggle').forEach(b => b.classList.remove('open'));
+      }
+    });
+
+    // ---- FEATURED DROUGHT ----
+    dataReady.then(all => {
+      allTeams = [...all.nfl, ...all.mlb, ...all.nba, ...all.nhl];
+      const TEN_YEARS = 1000 * 60 * 60 * 24 * 365.25 * 10;
+          const TWENTY_YEARS = TEN_YEARS * 2;
+          const TWENTYFIVE_YEARS = TEN_YEARS * 2.5;
+      
+          function msAgo(dateStr) {
+            if (!dateStr) return Infinity;
+            return Date.now() - new Date(dateStr).getTime();
+          }
+      
+          // Build eligible drought entries
+          const eligibleDroughts = [];
+      allTeams.forEach(team => {
+      const champLabels = { nfl: '🏆 Since Last Super Bowl Win', mlb: '🏆 Since Last World Series Win', nba: '🏆 Since Last Championship', nhl: '🏆 Since Last Stanley Cup' };
+            const seriesLabels = { nfl: '🎯 Since Last Playoff Win', mlb: '🎯 Since Last Playoff Series Win', nba: '🎯 Since Last Playoff Series Win', nhl: '🎯 Since Last Playoff Series Win' };
+      
+            if (team.lastChampionship && msAgo(team.lastChampionship) > TWENTYFIVE_YEARS) {
+              eligibleDroughts.push({ team, type: 'championship', date: team.lastChampionship, label: champLabels[team.sport] });
+            }
+            if (team.lastPlayoffWin && msAgo(team.lastPlayoffWin) > TWENTY_YEARS) {
+              eligibleDroughts.push({ team, type: 'playoffwin', date: team.lastPlayoffWin, label: seriesLabels[team.sport] });
+            }
+            if (team.lastAppearance && msAgo(team.lastAppearance) > TEN_YEARS) {
+              eligibleDroughts.push({ team, type: 'appearance', date: team.lastAppearance, label: '📅 Since Last Playoff Appearance' });
+            }
+          });
+      
+          // Pick a random one
+          if (!eligibleDroughts.length) { document.getElementById('featured-card').style.display = 'none'; return; }
+          const featured = eligibleDroughts[Math.floor(Math.random() * eligibleDroughts.length)];
+      
+          // Render it
+          document.getElementById('featured-name').textContent = featured.team.name;
+          document.getElementById('featured-label').textContent = featured.label;
+          document.getElementById('featured-logo').src = featured.team.logo;
+          document.getElementById('featured-card').onclick = () => {
+            window.location.href = featured.team.page + '?team=' + encodeURIComponent(featured.team.name);
+          };
+      
+          // Sport accent color
+          const colors = { nfl: '#ff4444', mlb: '#1a6bb5', nba: '#f7621e', nhl: '#00b4cc' };
+          const accent = colors[featured.team.sport];
+          document.getElementById('featured-card').style.borderColor = accent + '44';
+      
+          function msToUnits(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const years = Math.floor(totalSeconds / (365.25 * 24 * 3600));
+            const remaining = totalSeconds % (365.25 * 24 * 3600);
+            const days = Math.floor(remaining / (24 * 3600));
+            const hours = Math.floor((remaining % (24 * 3600)) / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            return { years, days, hours, minutes, seconds };
+          }
+      
+          function renderFeaturedClock() {
+            const el = document.getElementById('featured-clock');
+            el.innerHTML = ['years','days','hours','minutes','seconds'].map(unit => `
+              <div style="background:#111; border-radius:12px; padding:16px 14px; min-width:72px; text-align:center;">
+                <div style="font-size:2rem; font-weight:800; color:${accent};" id="fc-${unit}">0</div>
+                <div style="font-size:0.65rem; color:#666; text-transform:uppercase; letter-spacing:1px; margin-top:4px;">${unit}</div>
+              </div>
+            `).join('');
+          }
+      
+          function updateFeaturedClock() {
+            const ms = msAgo(featured.date);
+            const { years, days, hours, minutes, seconds } = msToUnits(ms);
+            const units = { years, days, hours, minutes, seconds };
+            Object.entries(units).forEach(([unit, val]) => {
+              const el = document.getElementById('fc-' + unit);
+              if (el) el.textContent = String(val).padStart(2, '0');
+            });
+          }
+      
+          renderFeaturedClock();
+          updateFeaturedClock();
+          setInterval(updateFeaturedClock, 1000);
+    }).catch(err => { console.error(err); const c = document.getElementById('featured-card'); if (c) c.style.display = 'none'; });
+  </script>
+</body>
+</html>
