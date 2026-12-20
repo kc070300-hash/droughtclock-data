@@ -1,6 +1,6 @@
 // Command line entry point:
 //   node src/run.mjs update [--dry] [--force]
-//   node src/run.mjs audit [--years 2025,2026] [--apply [--min-gap 45 | --all]]
+//   node src/run.mjs audit [--years 2025,2026] [--apply [--min-gap MINUTES]]
 import fs from 'node:fs';
 import { randomInt } from 'node:crypto';
 import { runUpdate } from './update.mjs';
@@ -61,7 +61,7 @@ if (cmd === 'update') {
   const db = read(DATA);
   const thisYear = new Date(nowMs).getUTCFullYear();
   const years = (opt('--years') || `${thisYear - 1},${thisYear}`).split(',').map(Number);
-  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: flag('--all') ? 0 : Number(opt('--min-gap') ?? 45), log: m => console.log(m) });
+  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: Number(opt('--min-gap') ?? 0), log: m => console.log(m) });
   const md = renderReport(result, { nowMs, years });
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/audit-latest.md', import.meta.url), md);

@@ -32,14 +32,15 @@ test('audit flags a wrong site date, accepts a right one, and notes ESPN teams i
 
 test('audit --apply fixes a wrong date using ESPN\'s game clock, and refuses to guess when there is none', async () => {
   const games = [ev('a1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
-  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:30:00Z' }), team('bos', { lastAppearance: '2025-01-01T00:00:00Z' })] } } });
+  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:38:00Z' }), team('bos', { lastAppearance: '2025-01-01T00:00:00Z' })] } } });
   const clock = { [summaryUrl('nba', 'a1')]: { plays: [{ wallclock: '2026-05-11T02:41:09Z' }] } };
   const fetchWith = withClock => async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : (withClock && clock[url]) || { events: [] };
 
   const withClock = mk();
   const out = await runAudit({ db: withClock, fetchJson: fetchWith(true), years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
   assert.ok(withClock.leagues.nba.teams[1].lastAppearance.startsWith('2026-05-11T02:41:'));   // BOS minute comes from the clock
-  assert.equal(withClock.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:30:00Z');        // NY is within 20 min of the clock: untouched
+  // NY was already within 6 minutes, but it shares this game with BOS, so both get the same new stamp
+  assert.equal(withClock.leagues.nba.teams[0].lastAppearance, withClock.leagues.nba.teams[1].lastAppearance);
   assert.equal(out.report.clockFound, 1);
 
   const noClock = mk();
@@ -83,16 +84,26 @@ test('end time prefers the "End of Game" entry and ignores stray late timestamps
   assert.equal(d2.method, 'latest play');
 });
 
-test('audit --apply leaves small gaps alone by default, fixes them with minGapMin 0', async () => {
+test('audit --apply: fixes every disagreement by default; --min-gap leaves smaller ones alone; one shared timestamp per game', async () => {
   const games = [ev('c1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
-  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:10:00Z' }), team('bos', { lastAppearance: '2026-05-11T01:00:00Z' })] } } });
+  const mk = () => ({ leagues: { nba: { teams: [team('ny', { lastAppearance: '2026-05-11T02:10:00Z' }), team('bos', { lastAppearance: '2026-05-11T02:10:00Z' })] } } });
   const fetchJson = async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : url === summaryUrl('nba', 'c1') ? { plays: [{ text: 'End of Game', wallclock: '2026-05-11T02:41:00Z' }] } : { events: [] };
-  const a = mk();   // NY is 31 min off (small), BOS is 101 min off (large)
-  const out = await runAudit({ db: a, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true });
-  assert.equal(a.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:10:00Z');      // small gap: untouched
-  assert.ok(a.leagues.nba.teams[1].lastAppearance.startsWith('2026-05-11T02:41'));  // large gap: fixed
-  assert.equal(out.report.leftForReview.length, 1);
+  const at = Date.parse('2026-12-19T00:00:00Z');
+  const a = mk();   // both teams are 31 minutes off
+  const out = await runAudit({ db: a, fetchJson, years: [2026], nowMs: at, apply: true, minGapMin: 45 });
+  assert.equal(a.leagues.nba.teams[0].lastAppearance, '2026-05-11T02:10:00Z');      // 31 min < 45: left for review
+  assert.equal(out.report.leftForReview.length, 2);
   const b = mk();
-  await runAudit({ db: b, fetchJson, years: [2026], nowMs: Date.parse('2026-12-19T00:00:00Z'), apply: true, minGapMin: 0 });
+  await runAudit({ db: b, fetchJson, years: [2026], nowMs: at, apply: true });
   assert.ok(b.leagues.nba.teams[0].lastAppearance.startsWith('2026-05-11T02:41'));
+  assert.equal(b.leagues.nba.teams[0].lastAppearance, b.leagues.nba.teams[1].lastAppearance);   // same game, same stamp
+});
+
+test('audit never touches a value newer than the replayed seasons (e.g. written later by the live updater)', async () => {
+  const games = [ev('d1', '2026-05-10T23:00Z', 'East Finals - Game 1', 'ny', 'bos', 'ny', [1, 0], false)];
+  const db = { leagues: { nba: { teams: [team('ny', { lastAppearance: '2027-05-01T02:00:00Z' }), team('bos', { lastAppearance: '2026-05-11T02:41:30Z' })] } } };
+  const fetchJson = async url => url === scoreboardUrl('nba', '20260510') ? { events: games } : url === summaryUrl('nba', 'd1') ? { plays: [{ text: 'End of Game', wallclock: '2026-05-11T02:41:00Z' }] } : { events: [] };
+  const out = await runAudit({ db, fetchJson, years: [2026], nowMs: Date.parse('2027-06-01T00:00:00Z'), apply: true });
+  assert.equal(db.leagues.nba.teams[0].lastAppearance, '2027-05-01T02:00:00Z');
+  assert.equal(out.report.mismatches.length, 0);
 });

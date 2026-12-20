@@ -8,7 +8,7 @@ import { evaluateGame, applyResult, indexTeams, resolveTeam, norm } from './engi
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
 const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance'];
-const PRECISE_TOLERANCE_MIN = 20;   // vs ESPN's game clock
+const PRECISE_TOLERANCE_MIN = 6;    // vs ESPN's game clock (its end-of-game entries are accurate to the second)
 const ESTIMATE_TOLERANCE_MIN = 100; // vs start + typical length (rough)
 
 function* days(startIso, endIso) {
@@ -21,12 +21,13 @@ async function pool(items, n, fn) {
   return out;
 }
 
-export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 45, log = () => {} }) {
+export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 0, log = () => {} }) {
   const report = { mismatches: [], missing: [], newerOnSite: [], ok: 0, okVerified: 0, unknownTeams: new Set(), unreachable: [], games: 0,
                    clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [] };
   const replayed = {};
   const gameByTeamField = {};
   const windowStart = {};
+  const windowEnd = {};
 
   // 1) Replay every playoff game, oldest first, into a blank copy of the data
   for (const league of Object.keys(LEAGUES)) {
@@ -38,6 +39,7 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
     const state = { series: {} };
     const dates = [];
     windowStart[league] = Date.parse(`${years[0]}-${cfg.windows[0][0]}`);
+    windowEnd[league] = Date.parse(`${years[years.length - 1]}-${cfg.windows[cfg.windows.length - 1][1]}`) + 24 * 3600 * 1000;
     for (const y of years) for (const [a, b] of cfg.windows) dates.push(...days(`${y}-${a}`, `${y}-${b}`));
     log(`${league}: scanning ${dates.length} days`);
     const boards = await pool(dates, 6, async d => {
@@ -84,8 +86,10 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
         const ref = preciseMs ?? est;
         const tol = (preciseMs ? PRECISE_TOLERANCE_MIN : ESTIMATE_TOLERANCE_MIN) * MIN;
         const row = { league, team: team.name, teamId: team.id, field: f, site: team[f], feed: est ? toIso(est) : null,
-                      precise: preciseMs ? toIso(preciseMs) : null, method: detail?.method || null, tail: detail?.tail || null, game: g ? `${g.headline} (${g.startsAt.slice(0, 10)})` : null };
+                      gameKey: g ? `${g.league}:${g.id}` : null, precise: preciseMs ? toIso(preciseMs) : null, method: detail?.method || null, tail: detail?.tail || null, game: g ? `${g.headline} (${g.startsAt.slice(0, 10)})` : null };
         if (ref && cur && Math.abs(ref - cur) <= tol) { report.ok++; if (preciseMs) report.okVerified++; continue; }
+        // A value dated AFTER the replayed seasons was recorded by the live updater (or by hand): never touch it
+        if (cur && cur > windowEnd[league]) { report.ok++; continue; }
         if (ref && cur && cur > ref) {
           if (preciseMs) report.mismatches.push({ ...row, note: 'site is later than ESPN\'s end time' });
           else report.newerOnSite.push(row);
@@ -118,14 +122,24 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
   // 5) Optionally fix what ESPN's game clock proves wrong
   const applied = [];
   if (apply) {
+    const fixes = new Map();                         // gameKey -> ESPN end time
     for (const row of [...report.mismatches, ...report.missing]) {
       if (!row.precise) { report.skippedApply.push(row); continue; }   // never guess a minute
       const gapMin = row.site ? Math.abs(Date.parse(row.precise) - Date.parse(row.site)) / MIN : Infinity;
-      if (gapMin < minGapMin) { report.leftForReview.push({ ...row, gapMin: Math.round(gapMin) }); continue; }  // small gaps: could be either source
-      const team = teamById.get(row.teamId);
-      const at = stampWithSeconds(Date.parse(row.precise), () => Math.floor(Math.random() * 60), nowMs);
-      applied.push({ ...row, newValue: at });
-      team[row.field] = at;
+      if (gapMin < minGapMin) { report.leftForReview.push({ ...row, gapMin: Math.round(gapMin) }); continue; }
+      fixes.set(row.gameKey, row.precise);
+    }
+    // One stamp per game, so the winner and loser (and every drought that game decided) stay identical
+    for (const [gameKey, precise] of fixes) {
+      const at = stampWithSeconds(Date.parse(precise), () => Math.floor(Math.random() * 60), nowMs);
+      for (const [tf, g] of Object.entries(gameByTeamField)) {
+        if (`${g.league}:${g.id}` !== gameKey) continue;
+        const [teamId, field] = tf.split(':');
+        const team = teamById.get(teamId);
+        if (team[field] === at) continue;
+        applied.push({ team: team.name, field, site: team[field], newValue: at });
+        team[field] = at;
+      }
     }
   }
   return { report, applied };

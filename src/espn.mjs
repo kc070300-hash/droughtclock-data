@@ -73,9 +73,14 @@ export function normalizeScoreboard(league, json) {
 export const countsAsPlayoffGame = g => g.final && g.postseason && !g.playIn && !g.excluded;
 
 // ESPN's game summary stamps plays with a real-world clock time ("wallclock").
-// We prefer the "End of Game" entry; if there is none we use the latest play. Timestamps that are implausibly
-// late (more than the league's longest realistic game after the start) are ignored.
-// Returns { endMs, method, tail } or null. `tail` = the last few plays we saw (shown in the audit for diagnosis).
+// How we pick the end of the game:
+//   1. Ignore timestamps that are impossibly late for the sport.
+//   2. Ignore a cluster of 3+ entries sharing one identical timestamp that sits >10 minutes after everything else.
+//      (ESPN sometimes stamps the last entries of a game in bulk, after the fact. Seen in a real NFL playoff game.)
+//   3. If an "End of Game" entry exists, use the latest one, but only if it is at least as far into the game as the
+//      shortest realistic game (an "end game" entry 29 minutes after kickoff, seen in a real NFL playoff game, is not the end).
+//      Otherwise use the latest remaining play.
+// Returns { endMs, method, tail } or null. `tail` = the last few plays seen (shown in the audit for diagnosis).
 const END_OF_GAME = /end of game|end game|game end|game over|^final$/i;
 
 export async function lookupEndDetail(fetchJson, game, nowMs) {
@@ -94,12 +99,24 @@ export async function lookupEndDetail(fetchJson, game, nowMs) {
     })(json);
     const start = Date.parse(game.startsAt);
     const max = LEAGUES[game.league].maxMinutes || 360;
-    const ok = plays.filter(p => p.t > start + 20 * 60000 && p.t <= nowMs + 60000 && p.t < start + max * 60000);
+    let ok = plays.filter(p => p.t > start + 20 * 60000 && p.t <= nowMs + 60000 && p.t < start + max * 60000);
     if (!ok.length) return null;
-    const enders = ok.filter(p => END_OF_GAME.test(p.text) || END_OF_GAME.test(p.type));
-    const pick = (enders.length ? enders : ok).reduce((a, b) => (b.t > a.t ? b : a));
+
+    let bulkDropped = 0;
+    for (let i = 0; i < 3; i++) {
+      const top = Math.max(...ok.map(p => p.t));
+      const cluster = ok.filter(p => p.t === top);
+      const before = ok.filter(p => p.t < top);
+      if (cluster.length >= 3 && before.length && top - Math.max(...before.map(p => p.t)) > 10 * 60000) { ok = before; bulkDropped += cluster.length; } else break;
+    }
+
+    const latest = Math.max(...ok.map(p => p.t));
+    const minEnd = start + (LEAGUES[game.league].minMinutes || 90) * 60000;
+    const enders = ok.filter(p => (END_OF_GAME.test(p.text) || END_OF_GAME.test(p.type)) && p.t >= minEnd);
+    const endMs = enders.length ? Math.max(...enders.map(p => p.t)) : latest;
+    const method = (enders.length ? 'end-of-game play' : 'latest play') + (bulkDropped ? ` (ignored ${bulkDropped} bulk-stamped late entries)` : '');
     const tail = [...ok].sort((a, b) => b.t - a.t).slice(0, 4).map(p => ({ t: p.t, text: p.text || p.type }));
-    return { endMs: pick.t, method: enders.length ? 'end-of-game play' : 'latest play', tail };
+    return { endMs, method, tail };
   } catch {
     return null;
   }
