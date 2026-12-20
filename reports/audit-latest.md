@@ -1,6 +1,6 @@
 # Audit report
 
-Generated Dec 19, 2026, 8:13:21 PM ET. Seasons replayed: 2025, 2026. Playoff games found: 450.
+Generated Dec 20, 2026, 12:06:30 AM ET. Seasons replayed: 2025, 2026. Playoff games found: 450.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 20 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
