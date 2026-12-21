@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T02:20:45Z",
+  "updatedAt": "2026-12-21T02:21:15Z",
   "leagues": {
     "nfl": {
       "name": "NFL",
@@ -1959,9 +1959,12 @@
           "name": "Chicago Fire FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/182.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
+          "lastChampionship": "1998-11-01T22:15:10Z",
           "lastSeriesWin": "2025-10-23T02:39:13Z",
-          "lastAppearance": "2026-11-28T19:38:25Z"
+          "lastAppearance": "2026-11-28T19:38:25Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-col",
