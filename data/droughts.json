@@ -2792,6 +2792,270 @@
           "approx": [
             "lastChampionship"
           ]
+        },
+        {
+          "id": "epl-bir",
+          "abbr": "bir",
+          "espnId": "392",
+          "name": "Birmingham City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-blk",
+          "abbr": "blk",
+          "espnId": "365",
+          "name": "Blackburn Rovers",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1995-05-14T15:45:00Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-bol",
+          "abbr": "bol",
+          "espnId": "358",
+          "name": "Bolton Wanderers",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-brc",
+          "abbr": "brc",
+          "espnId": "333",
+          "name": "Bristol City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-bur",
+          "abbr": "bur",
+          "espnId": "379",
+          "name": "Burnley",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1960-05-01T15:00:52Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-car",
+          "abbr": "car",
+          "espnId": "347",
+          "name": "Cardiff City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-cha",
+          "abbr": "cha",
+          "espnId": "372",
+          "name": "Charlton Athletic",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-der",
+          "abbr": "der",
+          "espnId": "374",
+          "name": "Derby County",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1975-05-01T15:00:15Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-lcn",
+          "abbr": "lcn",
+          "espnId": "314",
+          "name": "Lincoln City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-mid",
+          "abbr": "mid",
+          "espnId": "369",
+          "name": "Middlesbrough",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-mil",
+          "abbr": "mil",
+          "espnId": "391",
+          "name": "Millwall",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-nor",
+          "abbr": "nor",
+          "espnId": "381",
+          "name": "Norwich City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-por",
+          "abbr": "por",
+          "espnId": "385",
+          "name": "Portsmouth",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1950-05-01T15:00:56Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-pne",
+          "abbr": "pne",
+          "espnId": "394",
+          "name": "Preston North End",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1890-05-01T15:00:09Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-qpr",
+          "abbr": "qpr",
+          "espnId": "334",
+          "name": "Queens Park Rangers",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-shu",
+          "abbr": "shu",
+          "espnId": "398",
+          "name": "Sheffield United",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1898-05-01T15:00:24Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-sou",
+          "abbr": "sou",
+          "espnId": "376",
+          "name": "Southampton",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-stk",
+          "abbr": "stk",
+          "espnId": "336",
+          "name": "Stoke City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-swa",
+          "abbr": "swa",
+          "espnId": "318",
+          "name": "Swansea City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-wat",
+          "abbr": "wat",
+          "espnId": "395",
+          "name": "Watford",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-wba",
+          "abbr": "wba",
+          "espnId": "383",
+          "name": "West Bromwich Albion",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1920-05-01T15:00:54Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-whu",
+          "abbr": "whu",
+          "espnId": "371",
+          "name": "West Ham United",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "epl-wol",
+          "abbr": "wol",
+          "espnId": "380",
+          "name": "Wolverhampton Wanderers",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": "1959-05-01T15:00:31Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "epl-wxm",
+          "abbr": "wxm",
+          "espnId": "352",
+          "name": "Wrexham",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+          "division": "EPL",
+          "former": true,
+          "lastChampionship": null
         }
       ]
     },
@@ -3021,6 +3285,226 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
           "division": "2026-27 LALIGA",
           "lastChampionship": null
+        },
+        {
+          "id": "laliga-alb",
+          "abbr": "alb",
+          "espnId": "2737",
+          "name": "Albacete",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-alm",
+          "abbr": "alm",
+          "espnId": "6832",
+          "name": "Almería",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-bur",
+          "abbr": "bur",
+          "espnId": "12597",
+          "name": "Burgos",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-cds",
+          "abbr": "cds",
+          "espnId": "11487",
+          "name": "CD Sabadell",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-cas",
+          "abbr": "cas",
+          "espnId": "4438",
+          "name": "Castellón",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-ceu",
+          "abbr": "ceu",
+          "espnId": "5404",
+          "name": "Ceuta",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-cad",
+          "abbr": "cad",
+          "espnId": "3842",
+          "name": "Cádiz",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-cor",
+          "abbr": "cor",
+          "espnId": "8447",
+          "name": "Córdoba",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-eib",
+          "abbr": "eib",
+          "espnId": "3752",
+          "name": "Eibar",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-eld",
+          "abbr": "eld",
+          "espnId": "7320",
+          "name": "Eldense",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7320.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-and",
+          "abbr": "and",
+          "espnId": "20179",
+          "name": "FC Andorra",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-gir",
+          "abbr": "gir",
+          "espnId": "9812",
+          "name": "Girona",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9812.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-gra",
+          "abbr": "gra",
+          "espnId": "3747",
+          "name": "Granada",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-lpa",
+          "abbr": "lpa",
+          "espnId": "98",
+          "name": "Las Palmas",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-leg",
+          "abbr": "leg",
+          "espnId": "17534",
+          "name": "Leganés",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-mll",
+          "abbr": "mll",
+          "espnId": "84",
+          "name": "Mallorca",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-cel-131858",
+          "abbr": "cel",
+          "espnId": "131858",
+          "name": "RC Celta Fortuna",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131858.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-ovi",
+          "abbr": "ovi",
+          "espnId": "92",
+          "name": "Real Oviedo",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-rso2",
+          "abbr": "rso2",
+          "espnId": "20983",
+          "name": "Real Sociedad II",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-vll",
+          "abbr": "vll",
+          "espnId": "95",
+          "name": "Real Valladolid",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-rsg",
+          "abbr": "rsg",
+          "espnId": "3788",
+          "name": "Sporting Gijón",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "laliga-ten",
+          "abbr": "ten",
+          "espnId": "245",
+          "name": "Tenerife",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+          "division": "La Liga",
+          "former": true,
+          "lastChampionship": null
         }
       ]
     },
@@ -3235,6 +3719,204 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
           "division": "2026-27 German Bundesliga",
           "lastChampionship": "2004-05-08T14:45:33Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-hdh",
+          "abbr": "hdh",
+          "espnId": "6418",
+          "name": "1. FC Heidenheim 1846",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6418.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-fcm",
+          "abbr": "fcm",
+          "espnId": "10382",
+          "name": "1. FC Magdeburg",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-fcn",
+          "abbr": "fcn",
+          "espnId": "269",
+          "name": "1. FC Nürnberg",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "1968-05-20T15:00:10Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-dsc",
+          "abbr": "dsc",
+          "espnId": "2506",
+          "name": "Arminia Bielefeld",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2506.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-sgd",
+          "abbr": "sgd",
+          "espnId": "7017",
+          "name": "Dynamo Dresden",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-cot",
+          "abbr": "cot",
+          "espnId": "123",
+          "name": "Energie Cottbus",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-h96",
+          "abbr": "h96",
+          "espnId": "2428",
+          "name": "Hannover 96",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2428.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "1954-06-15T15:00:37Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-bsc",
+          "abbr": "bsc",
+          "espnId": "129",
+          "name": "Hertha Berlin",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-ksv",
+          "abbr": "ksv",
+          "espnId": "7884",
+          "name": "Holstein Kiel",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "1912-06-15T15:00:00Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-fck",
+          "abbr": "fck",
+          "espnId": "130",
+          "name": "Kaiserslautern",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "1998-05-02T14:45:12Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-ksc",
+          "abbr": "ksc",
+          "espnId": "4471",
+          "name": "Karlsruher SC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4471.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-svd",
+          "abbr": "svd",
+          "espnId": "3812",
+          "name": "SV Darmstadt 98",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-sgf",
+          "abbr": "sgf",
+          "espnId": "3070",
+          "name": "SpVgg Greuther Fürth",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3070.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-stp",
+          "abbr": "stp",
+          "espnId": "270",
+          "name": "St. Pauli",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/270.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-ebs",
+          "abbr": "ebs",
+          "espnId": "3067",
+          "name": "TSV Eintracht Braunschweig",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "1967-05-20T15:00:36Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "bundesliga-boc",
+          "abbr": "boc",
+          "espnId": "121",
+          "name": "VfL Bochum",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-osn",
+          "abbr": "osn",
+          "espnId": "7013",
+          "name": "VfL Osnabruck",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "bundesliga-wob",
+          "abbr": "wob",
+          "espnId": "138",
+          "name": "VfL Wolfsburg",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/138.png",
+          "division": "Bundesliga",
+          "former": true,
+          "lastChampionship": "2009-05-23T14:45:42Z",
           "approx": [
             "lastChampionship"
           ]
@@ -3476,6 +4158,212 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
           "division": "2026-2027 Italian Serie A",
           "lastChampionship": null
+        },
+        {
+          "id": "seriea-are",
+          "abbr": "are",
+          "espnId": "3345",
+          "name": "Arezzo",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3345.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-asc",
+          "abbr": "asc",
+          "espnId": "3346",
+          "name": "Ascoli",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3346.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-ben",
+          "abbr": "ben",
+          "espnId": "4059",
+          "name": "Benevento",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4059.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-car",
+          "abbr": "car",
+          "espnId": "3988",
+          "name": "Carrarese",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3988.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-cat",
+          "abbr": "cat",
+          "espnId": "3257",
+          "name": "Catanzaro",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-ces",
+          "abbr": "ces",
+          "espnId": "3337",
+          "name": "Cesena",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3337.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-cre",
+          "abbr": "cre",
+          "espnId": "4050",
+          "name": "Cremonese",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4050.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-emp",
+          "abbr": "emp",
+          "espnId": "2574",
+          "name": "Empoli",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2574.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-ver",
+          "abbr": "ver",
+          "espnId": "119",
+          "name": "Hellas Verona",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/119.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": "1985-05-20T15:00:51Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "seriea-jvs",
+          "abbr": "jvs",
+          "espnId": "3975",
+          "name": "Juve Stabia",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3975.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-man",
+          "abbr": "man",
+          "espnId": "3991",
+          "name": "Mantova",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3991.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-mod",
+          "abbr": "mod",
+          "espnId": "2573",
+          "name": "Modena",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-pad",
+          "abbr": "pad",
+          "espnId": "3952",
+          "name": "Padova",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-pal",
+          "abbr": "pal",
+          "espnId": "2923",
+          "name": "Palermo",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-pis",
+          "abbr": "pis",
+          "espnId": "3956",
+          "name": "Pisa",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-sam",
+          "abbr": "sam",
+          "espnId": "2734",
+          "name": "Sampdoria",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": "1991-05-20T15:00:06Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "seriea-sud",
+          "abbr": "sud",
+          "espnId": "11139",
+          "name": "Sudtirol",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11139.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-ave",
+          "abbr": "ave",
+          "espnId": "4055",
+          "name": "US Avellino",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-vic",
+          "abbr": "vic",
+          "espnId": "120",
+          "name": "Vicenza",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "seriea-ent",
+          "abbr": "ent",
+          "espnId": "11137",
+          "name": "Virtus Entella",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11137.png",
+          "division": "Serie A",
+          "former": true,
+          "lastChampionship": null
         }
       ]
     },
@@ -3687,6 +4575,201 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
           "division": "French Ligue 1 2026-27",
           "lastChampionship": null
+        },
+        {
+          "id": "ligue1-asnl",
+          "abbr": "asnl",
+          "espnId": "3267",
+          "name": "AS Nancy Lorraine",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3267.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-ann",
+          "abbr": "ann",
+          "espnId": "18066",
+          "name": "Annecy",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-bou",
+          "abbr": "bou",
+          "espnId": "7869",
+          "name": "Boulogne",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-cle",
+          "abbr": "cle",
+          "espnId": "3171",
+          "name": "Clermont Foot",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-dijo",
+          "abbr": "dijo",
+          "espnId": "3170",
+          "name": "Dijon FCO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-dun",
+          "abbr": "dun",
+          "espnId": "7732",
+          "name": "Dunkerque",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-gre",
+          "abbr": "gre",
+          "espnId": "6994",
+          "name": "Grenoble",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6994.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-eag",
+          "abbr": "eag",
+          "espnId": "171",
+          "name": "Guingamp",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-metz",
+          "abbr": "metz",
+          "espnId": "177",
+          "name": "Metz",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/177.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-mon-274",
+          "abbr": "mon",
+          "espnId": "274",
+          "name": "Montpellier",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": "2012-05-20T14:45:40Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "ligue1-nan",
+          "abbr": "nan",
+          "espnId": "165",
+          "name": "Nantes",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": "2001-05-12T14:45:35Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "ligue1-pau",
+          "abbr": "pau",
+          "espnId": "10678",
+          "name": "Pau",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-rsfc",
+          "abbr": "rsfc",
+          "espnId": "11884",
+          "name": "Red Star FC 93",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-ave",
+          "abbr": "ave",
+          "espnId": "7719",
+          "name": "Rodez Aveyron",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-asse",
+          "abbr": "asse",
+          "espnId": "178",
+          "name": "Saint-Étienne",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/178.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": "1981-05-15T15:00:07Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "ligue1-soc",
+          "abbr": "soc",
+          "espnId": "272",
+          "name": "Sochaux",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": "1938-05-15T15:00:22Z",
+          "approx": [
+            "lastChampionship"
+          ]
+        },
+        {
+          "id": "ligue1-slfc",
+          "abbr": "slfc",
+          "espnId": "3266",
+          "name": "Stade Laval",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3266.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": null
+        },
+        {
+          "id": "ligue1-reim",
+          "abbr": "reim",
+          "espnId": "3243",
+          "name": "Stade de Reims",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png",
+          "division": "Ligue 1",
+          "former": true,
+          "lastChampionship": "1962-05-15T15:00:23Z",
+          "approx": [
+            "lastChampionship"
+          ]
         }
       ]
     }
