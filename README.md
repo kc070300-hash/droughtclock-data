@@ -58,6 +58,15 @@ From then on the **Update droughts** workflow keeps the league current by itself
 
 ---
 
+## When a team moves, renames, or has a defunct predecessor
+
+Teams in synced leagues (WNBA, MLS, NWSL) are matched to ESPN games **strictly by ESPN's team id**, so a folded team with the same name
+(the original Houston Comets) is never mixed up with a new one. Games from teams that are not in your data are ignored, and the audit lists them
+under "Unmatched team abbreviations" with their name and id.
+
+If a franchise's history should carry over (a relocation or rename), add the old ESPN id to the current team in `data/droughts.json`:
+`"aliasIds": ["14"]` (and, if useful, `"aliases": ["con"]` for old abbreviations). The next audit then credits that history to the team.
+
 ## Fixing something by hand
 
 Edit `data/droughts.json` right on github.com (pencil icon). Use UTC times ending in `Z`.
@@ -89,5 +98,5 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (50 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (58 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).

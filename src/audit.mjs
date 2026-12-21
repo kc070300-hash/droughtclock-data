@@ -5,7 +5,7 @@
 // from the estimate (flagged in the data as "approx" so the site can say the time of day is an estimate).
 import { LEAGUES, windowsFor } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList } from './espn.mjs';
-import { evaluateGame, applyResult, indexTeams, resolveTeam } from './engine.mjs';
+import { evaluateGame, applyResult, indexTeams, resolveTeam, crossGroup } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
 const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance'];
@@ -49,26 +49,36 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
     }
     windowStart[league] = wStart; windowEnd[league] = wEnd;
     const cov = (report.coverage[league] = {});
-    yrs.forEach(y => (cov[y] = { games: 0, champions: [] }));
+    const newCov = () => ({ games: 0, champions: [], finals: 0, types: {}, skipped: [], last: null });
+    yrs.forEach(y => (cov[y] = newCov()));
     const heads = (report.headlines[league] = {});
     log(`${league}: scanning ${dates.length} days (${yrs[0]}-${yrs[yrs.length - 1]})`);
     const boards = await pool(dates, 6, async d => {
       try { return normalizeScoreboard(league, await fetchJson(scoreboardUrl(league, d))); }
       catch (e) { report.unreachable.push(`${league} ${d}: ${e.message}`); return []; }
     });
-    const games = boards.flat().filter(countsAsPlayoffGame).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    const everything = boards.flat();
+    // Diagnostics on EVERY completed game in the window, so we can see why a game was or wasn't counted as a playoff game
+    for (const g of everything) {
+      if (!g.final) continue;
+      const c = (cov[new Date(g.startsAt).getUTCFullYear()] ||= newCov());
+      c.finals++; c.types[String(g.seasonType)] = (c.types[String(g.seasonType)] || 0) + 1;
+      if (!countsAsPlayoffGame(g)) c.skipped.push(g);
+    }
+    const games = everything.filter(countsAsPlayoffGame).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
     const seen = new Set();
     for (const g of games) {
       if (seen.has(g.id)) continue; seen.add(g.id); report.games++;
       const year = new Date(g.startsAt).getUTCFullYear();
-      const c = (cov[year] ||= { games: 0, champions: [] }); c.games++;
+      const c = (cov[year] ||= newCov()); c.games++;
       heads[g.headline] = (heads[g.headline] || 0) + 1;
-      const result = evaluateGame(g, state, { trustSnapshot: false });
+      const result = evaluateGame(g, state, { trustSnapshot: false, crossGroup: gg => crossGroup(idx, gg) });
       if (!result) continue;
+      c.last = { g, result };
       if (result.champion) c.champions.push(g.teams.find(t => t.abbr === result.winner)?.name || result.winner);
       const endMs = Date.parse(g.startsAt) + cfg.typicalMinutes * MIN;
-      const { changes, unknown } = applyResult(blank, idx, g, result, endMs, { rng: () => 0, nowMs: Date.now() + 1e12 });
-      unknown.forEach(u => report.unknownTeams.add(`${league}:${u}`));
+      const { changes, unknownDetail } = applyResult(blank, idx, g, result, endMs, { rng: () => 0, nowMs: Date.now() + 1e12 });
+      unknownDetail.forEach(d => report.unknownTeams.add(`${league}:${d.abbr} (${d.name || '?'}, ESPN id ${d.id || '?'})`));
       for (const ch of changes) gameByTeamField[`${ch.teamId}:${ch.field}`] = g;
     }
     replayed[league] = blank;
@@ -170,12 +180,17 @@ const tableOf = rows => rows.length
     rows.map(r => `| ${r.league.toUpperCase()} | ${r.team} | ${r.field} | ${formatET(r.site)} | ${cell(r)} | ${[r.game, r.note].filter(Boolean).join('; ')} |`).join('\n')
   : '_None._';
 
+const short = (x, n = 170) => { const t = String(x || ''); return t.length > n ? t.slice(0, n) + '…' : t; };
+const etDay = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'short', day: '2-digit' });
+const names = g => `${g.teams[0].name || g.teams[0].abbr} vs ${g.teams[1].name || g.teams[1].abbr}`;
+
 function coverageSection(report) {
   const out = [];
   let warnings = 0;
   for (const [league, years] of Object.entries(report.coverage)) {
     const cfg = LEAGUES[league];
-    const lines = Object.keys(years).sort().map(y => {
+    const ys = Object.keys(years).sort();
+    const lines = ys.map(y => {
       const c = years[y];
       const none = (cfg.noPlayoffYears || []).includes(Number(y));
       let verdict;
@@ -184,9 +199,29 @@ function coverageSection(report) {
       else if (c.champions.length === 1) verdict = c.champions[0];
       else if (!c.champions.length) { verdict = '⚠ games found but no champion detected'; warnings++; }
       else { verdict = `⚠ ${c.champions.length} champions detected: ${c.champions.join(', ')}`; warnings++; }
-      return `| ${y} | ${c.games} | ${verdict} |`;
+      const types = Object.entries(c.types).map(([k, n]) => `type ${k}: ${n}`).join(', ');
+      return `| ${y} | ${c.finals} (${types || 'none'}) | ${c.games} | ${verdict} |`;
     });
-    out.push(`### ${cfg.name}\n| Year | Playoff games found | Champion detected |\n|---|---|---|\n${lines.join('\n')}`);
+    let block = `### ${cfg.name}\n| Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |\n|---|---|---|---|\n${lines.join('\n')}`;
+
+    // The last playoff game of each season that has no champion: shows what the title game looks like to ESPN
+    const noChamp = ys.filter(y => years[y].games && !years[y].champions.length && !(cfg.noPlayoffYears || []).includes(Number(y))).slice(-8);
+    if (noChamp.length) {
+      block += `\n\n**Last counted game of seasons with no champion** (this is probably the title game; the labels show how ESPN describes it):\n| Year | Date | Game | Winner / clinched | ESPN labels |\n|---|---|---|---|---|\n` +
+        noChamp.map(y => { const { g, result } = years[y].last; return `| ${y} | ${etDay(g.startsAt)} | ${names(g)} | ${result.winner || 'draw'} / ${result.clinched ? 'yes' : 'no'} | ${short(g.labels.join(' ; '), 220)} |`; }).join('\n');
+    }
+    // Games in the window that were NOT counted as playoff games (the latest few, for the most recent years and for empty years)
+    const looks = new Set([...ys.slice(-3), ...ys.filter(y => years[y].finals && !years[y].games).slice(0, 2)]);
+    const skippedLines = [];
+    for (const y of [...looks].sort()) {
+      const sk = years[y].skipped.sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)).slice(-3);
+      for (const g of sk) {
+        const why = [!g.postseason ? `not marked postseason (season type ${g.seasonType})` : '', g.playIn ? 'play-in' : '', g.excluded ? 'excluded by rule' : ''].filter(Boolean).join(', ') || 'unknown';
+        skippedLines.push(`| ${y} | ${etDay(g.startsAt)} | ${names(g)} | ${why} | ${short(g.labels.join(' ; '), 160)} |`);
+      }
+    }
+    if (skippedLines.length) block += `\n\n**Latest games in each window that were NOT counted** (if the title game is here, that is the bug):\n| Year | Date | Game | Why not counted | ESPN labels |\n|---|---|---|---|---|\n${skippedLines.join('\n')}`;
+    out.push(block);
   }
   return { text: out.join('\n\n'), warnings };
 }

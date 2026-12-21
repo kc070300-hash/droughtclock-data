@@ -1,7 +1,7 @@
 // Live mode: look at today's and yesterday's finished playoff games and apply any we haven't seen.
 import { LEAGUES, MAX_FIELD_CHANGES_PER_RUN } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndTime } from './espn.mjs';
-import { evaluateGame, applyResult, indexTeams } from './engine.mjs';
+import { evaluateGame, applyResult, indexTeams, crossGroup } from './engine.mjs';
 import { etDate, MIN, toIso } from './time.mjs';
 
 // If ESPN gives no end time, assume the game ended about half a polling interval ago.
@@ -26,13 +26,13 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
     const seen = new Set();
     for (const g of games) {
       if (seen.has(g.id)) continue; seen.add(g.id);
-      const result = evaluateGame(g, state, { trustSnapshot: true });
+      const result = evaluateGame(g, state, { trustSnapshot: true, crossGroup: gg => crossGroup(idx, gg) });
       if (!result) { warnings.push(`${league} game ${g.id} has no clear winner, skipped`); continue; }
       let endMs = await lookupEndTime(fetchJson, g, nowMs);
       const source = endMs ? 'espn-wallclock' : 'estimated';
       if (!endMs) endMs = Math.max(nowMs - FALLBACK_LAG_MS, Date.parse(g.startsAt) + 60 * MIN);
-      const { changes, unknown, at } = applyResult(db, idx, g, result, endMs, { rng, nowMs });
-      unknown.forEach(u => warnings.push(`${league}: ESPN team "${u}" not found in droughts.json (game ${g.id})`));
+      const { changes, unknown, unknownDetail, at } = applyResult(db, idx, g, result, endMs, { rng, nowMs });
+      unknownDetail.forEach(d => warnings.push(`${league}: ESPN team "${d.abbr}" (${d.name || '?'}, id ${d.id || '?'}) not found in droughts.json (game ${g.id})`));
       changes.forEach(c => allChanges.push({ ...c, endSource: source, detectedAt: toIso(nowMs) }));
       processed.add(`${league}:${g.id}`);
       log(`${league} ${g.headline} (${g.teams.map(t => t.abbr).join(' v ')}): ${changes.length} change(s) at ${at} [${source}]`);

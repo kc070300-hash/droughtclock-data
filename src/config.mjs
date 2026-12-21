@@ -11,6 +11,7 @@
 //   minMinutes / maxMinutes: shortest and longest plausible game. An "End of Game" entry earlier than start + min is
 //                not believed; any ESPN timestamp later than start + max is ignored
 //   firstSeason: first year the audit looks at; noPlayoffYears: years with no playoffs at all
+//   finalWhenCrossGroup: the title game is the only playoff game between teams from different conferences (MLS)
 //   meta:        what "Sync teams" writes into droughts.json for a league that is new to the data file
 export const LEAGUES = {
   nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, minMinutes: 120, maxMinutes: 270, windows: [['01-01', '02-28']] },
@@ -23,10 +24,17 @@ export const LEAGUES = {
 
   wnba: {
     name: 'WNBA', espn: 'basketball/wnba', format: 'series', defaultBestOf: null,
-    finalRound: /wnba finals/i, exclude: /all-star|commissioner|skills/i,
-    typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 1997, windows: [['08-15', '10-25']],
+    finalRound: /^(?!.*(conference|semi|round)).*\bfinals?\b/i, exclude: /all-star|commissioner|skills/i,
+    typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 1997, windows: [['08-15', '11-15']],
     // ESPN usually states the length of each series; this is only the fallback: finals and semifinals best-of-5, earlier rounds best-of-3
-    inferBestOf: text => (/finals|semifinal/i.test(text) ? 5 : 3),
+    // Series length by round and year (finals were best-of-3 until 2004, best-of-5 after; best-of-7 from 2025 is taken from ESPN)
+    inferBestOf: (text, year) => {
+      const t = String(text).toLowerCase();
+      if (/finals?\b/.test(t) && !/semi|conference/.test(t)) return year >= 2005 ? 5 : 3;
+      if (/semifinal/.test(t) && !/conference/.test(t)) return year >= 2016 ? 5 : 3;
+      if (/conference/.test(t)) return 3;
+      return year >= 2016 && year <= 2021 ? 1 : 3;     // 2016-2021: the first two rounds were single games
+    },
     meta: {
       name: "Women's National Basketball Association", short: 'WNBA', group: 'us-pro', layout: 'cards',
       droughts: [
@@ -38,9 +46,9 @@ export const LEAGUES = {
   },
   mls: {
     name: 'MLS', espn: 'soccer/usa.1', format: 'soccer', defaultBestOf: null,
-    finalRound: /\bmls cup\b/i, exclude: /leagues cup|open cup|all-star|campeones|concacaf|skills/i,
+    finalRound: /\bmls cup\b/i, finalWhenCrossGroup: true, exclude: /all-star|skills/i,
     postseasonHint: /round one|wild card|conference (semi)?finals?|eastern conference|western conference|mls cup|playoff/i,
-    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-20']],
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-31']],
     meta: {
       name: 'Major League Soccer', short: 'MLS', group: 'us-pro', layout: 'cards',
       droughts: [
@@ -52,9 +60,9 @@ export const LEAGUES = {
   },
   nwsl: {
     name: 'NWSL', espn: 'soccer/usa.nwsl', format: 'soccer', defaultBestOf: null,
-    finalRound: /\bnwsl championship\b|^championship$|championship (game|final)/i, exclude: /challenge cup|summer cup|fall series|community shield|nwsl x|all-star|concacaf/i,
+    finalRound: /\bchampionship\b/i, exclude: /all-star/i,
     postseasonHint: /quarterfinal|semifinal|championship|playoff/i,
-    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020], windows: [['08-15', '11-30']],
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020], windows: [['08-15', '12-10']],
     meta: {
       name: "National Women's Soccer League", short: 'NWSL', group: 'us-pro', layout: 'cards',
       droughts: [

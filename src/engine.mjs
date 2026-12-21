@@ -11,16 +11,31 @@ export function indexTeams(db) {
   for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams || []) {
     m.set(`${lk}:${t.abbr}`, t);
     if (t.espn) m.set(`${lk}:${t.espn}`, t);
-    if (t.espnId) m.set(`${lk}:id:${t.espnId}`, t);
+    for (const a of t.aliases || []) m.set(`${lk}:${a}`, t);                       // older abbreviations of the same franchise
+    if (t.espnId) { m.set(`${lk}:id:${t.espnId}`, t); m.set(`${lk}:hasIds`, true); }
+    for (const id of t.aliasIds || []) m.set(`${lk}:id:${id}`, t);                // older ESPN ids of the same franchise (renames, moves)
     m.set(`${lk}:name:${norm(t.name)}`, t);
   }
   return m;
 }
 
+// Leagues whose teams carry ESPN ids are matched STRICTLY by id: abbreviations and names get reused by different
+// franchises over the years (the original Houston Comets vs. the relocated Sun), and must not be mixed up.
 export function resolveTeam(idx, league, gameTeam) {
-  return (gameTeam.id && idx.get(`${league}:id:${gameTeam.id}`)) ||
-         idx.get(`${league}:${gameTeam.abbr}`) ||
+  if (gameTeam.id) {
+    const byId = idx.get(`${league}:id:${gameTeam.id}`);
+    if (byId) return byId;
+    if (idx.get(`${league}:hasIds`)) return undefined;
+  }
+  return idx.get(`${league}:${gameTeam.abbr}`) ||
          (gameTeam.name ? idx.get(`${league}:name:${norm(gameTeam.name)}`) : undefined);
+}
+
+// Are the two teams in different conferences/groups? undefined when we can't tell.
+export function crossGroup(idx, game) {
+  const [a, b] = game.teams.map(t => resolveTeam(idx, game.league, t));
+  if (!a || !b || !a.division || !b.division) return undefined;
+  return a.division !== b.division;
 }
 
 // Has this game won a best-of-N series? `state.series` remembers series scores between games and between runs.
@@ -60,6 +75,8 @@ function evaluateSoccer(game, state, opts, teams, flagged) {
     setWinner(flagged); res.clinched = true;
   }
   res.champion = res.clinched && !!game.isFinalRound;
+  // MLS: ESPN does not name the rounds, but the title game is the only playoff match between the two conferences
+  if (!res.champion && res.clinched && LEAGUES[game.league].finalWhenCrossGroup && opts.crossGroup && opts.crossGroup(game) === true) res.champion = true;
   return res;
 }
 
@@ -83,10 +100,16 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
   const at = stampWithSeconds(endMs, rng, nowMs);
   const changes = [];
   const unknown = [];
+  const unknownDetail = [];
   for (const rule of RULES) {
     for (const abbr of rule.teams(result)) {
       const team = resolveTeam(teamIdx, game.league, game.teams.find(t => t.abbr === abbr) || { abbr });
-      if (!team) { unknown.push(abbr); continue; }
+      if (!team) {
+        unknown.push(abbr);
+        const gt = game.teams.find(t => t.abbr === abbr) || {};
+        if (!unknownDetail.some(d => d.abbr === abbr)) unknownDetail.push({ abbr, id: gt.id, name: gt.name });
+        continue;
+      }
       const cur = team[rule.field] ? Date.parse(team[rule.field]) : null;
       if (cur !== null && Date.parse(at) - cur < SAME_GAME_WINDOW_MIN * MIN) continue; // not newer (or same game)
       changes.push({ league: game.league, teamId: team.id, team: team.name, field: rule.field, from: team[rule.field], to: at, gameId: game.id, headline: game.headline });
@@ -94,5 +117,5 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
       if (team.approx) { team.approx = team.approx.filter(f => f !== rule.field); if (!team.approx.length) delete team.approx; }   // a live result carries a real end time
     }
   }
-  return { changes, unknown, at };
+  return { changes, unknown, unknownDetail, at };
 }

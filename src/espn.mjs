@@ -7,8 +7,8 @@ export const teamsUrl = league => `${ESPN_BASE}/${LEAGUES[league].espn}/teams?li
 export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
-function inferBestOf(cfg, text) {
-  if (cfg.inferBestOf) return cfg.inferBestOf(text);
+function inferBestOf(cfg, text, year) {
+  if (cfg.inferBestOf) return cfg.inferBestOf(text, year);
   if (/wild ?card/i.test(text)) return 3;
   if (/division|alds|nlds/i.test(text)) return 5;
   return 7;
@@ -24,6 +24,10 @@ export function normalizeEvent(league, ev) {
   const text = `${headline} ${comp.series?.title || ''}`;
   const seasonType = ev.season?.type ?? comp.season?.type;
   const slug = ev.season?.slug || '';
+  const year = new Date(ev.date || comp.date).getUTCFullYear();
+  // Every piece of text ESPN attaches to the game: the round is not always in the headline (MLS and NWSL put series status there)
+  const labels = [ev.name, ev.shortName, comp.type?.text, comp.type?.abbreviation, slug, comp.series?.title, comp.series?.summary,
+    ...(comp.notes || []).flatMap(n => [n.headline, n.text])].filter(x => typeof x === 'string' && x.trim());
 
   const teams = comp.competitors.map(c => ({
     id: String(c.team?.id ?? ''),
@@ -46,12 +50,12 @@ export function normalizeEvent(league, ev) {
       if (t && sc.wins != null) wins[t.abbr] = Number(sc.wins);
     }
     series = {
-      bestOf: Number(comp.series.totalCompetitions) || cfg.defaultBestOf || (cfg.format === 'series' ? inferBestOf(cfg, text) : 1),
+      bestOf: Number(comp.series.totalCompetitions) || cfg.defaultBestOf || (cfg.format === 'series' ? inferBestOf(cfg, text, year) : 1),
       wins: Object.keys(wins).length === 2 ? wins : null,
       completed: !!comp.series.completed,
     };
   } else if (cfg.format === 'series') {
-    series = { bestOf: cfg.defaultBestOf || inferBestOf(cfg, text), wins: null, completed: false };
+    series = { bestOf: cfg.defaultBestOf || inferBestOf(cfg, text, year), wins: null, completed: false };
   }
 
   // two-legged ties (soccer): ESPN gives the leg number, or it is in the headline
@@ -62,11 +66,14 @@ export function normalizeEvent(league, ev) {
     league,
     startsAt: ev.date || comp.date,
     final: st.completed === true,
+    seasonType,
+    labels,
+    rawInfo: JSON.stringify({ season: ev.season, type: comp.type, notes: comp.notes, name: ev.name, seriesTitle: comp.series?.title, seriesSummary: comp.series?.summary }).slice(0, 600),
     postseason: seasonType === 3 || /post|playoff/i.test(slug) || (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text))),
     playIn: seasonType === 5 || /play-?in/i.test(text),
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
-    isFinalRound: cfg.finalRound.test(text),
+    isFinalRound: [text, ...labels].some(l => cfg.finalRound.test(l)),
     leg,
     teams,
     series,
