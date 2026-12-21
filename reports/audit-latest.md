@@ -1,6 +1,6 @@
 # Audit report
 
-Generated Dec 20, 2026, 9:00:29 PM ET. Seasons replayed: 1996-2026. Leagues: wnba, mls, nwsl. Playoff games found: 920.
+Generated Dec 20, 2026, 9:15:18 PM ET. Seasons replayed: 2002-2026. Leagues: wnba, mls, nwsl. Playoff games found: 918.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 6 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
@@ -11,7 +11,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 - Site disagrees with the feed: 0
 - Site is missing a value the feed has: 142
 - Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): 0
-- Seasons that need attention (no games, or not exactly one champion): 15
+- Seasons that need attention (no games, or not exactly one champion): 0
 - ESPN teams that could not be matched to your teams during replay: 7
 - Days that could not be fetched: 0
 
@@ -19,11 +19,6 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 ### WNBA
 | Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |
 |---|---|---|---|
-| 1997 | 0 (none) | 0 | ⚠ no playoff games found |
-| 1998 | 0 (none) | 0 | ⚠ no playoff games found |
-| 1999 | 1 (type 2: 1) | 0 | ⚠ no playoff games found |
-| 2000 | 1 (type 3: 1) | 1 | ⚠ games found but no champion detected |
-| 2001 | 1 (type 3: 1) | 1 | ⚠ games found but no champion detected |
 | 2002 | 15 (type 3: 15) | 15 | Los Angeles Sparks |
 | 2003 | 54 (type 2: 35, type 3: 19) | 19 | Detroit Shock |
 | 2004 | 72 (type 2: 53, type 3: 19) | 19 | Seattle Storm |
@@ -50,16 +45,9 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2025 | 100 (type 2: 76, type 3: 24) | 24 | Las Vegas Aces |
 | 2026 | 98 (type 2: 75, type 3: 23) | 23 | Golden State Valkyries |
 
-**Last counted game of seasons with no champion** (this is probably the title game; the labels show how ESPN describes it):
-| Year | Date | Game | Winner / clinched | ESPN labels |
-|---|---|---|---|---|
-| 2000 | Aug 26, 2000 | Houston Comets vs New York Liberty | hou / no | New York Liberty at Houston Comets ; NYL @ HOU ; STD ; post-season ; Playoff Series ; HOU leads series 1-0 |
-| 2001 | Aug 26, 2001 | Los Angeles Sparks vs Sacramento Monarchs | sac / no | Sacramento Monarchs at Los Angeles Sparks ; SAC @ LOS ; STD ; post-season ; Playoff Series |
-
 **Latest games in each window that were NOT counted** (if the title game is here, that is the bug):
 | Year | Date | Game | Why not counted | ESPN labels |
 |---|---|---|---|---|
-| 1999 | Aug 20, 1999 | Minnesota Lynx vs Orlando Miracle | not marked postseason (season type 2) | Orlando Miracle at Minnesota Lynx ; ORL @ MIN ; STD ; regular-season |
 | 2024 | Sep 19, 2024 | Minnesota Lynx vs Los Angeles Sparks | not marked postseason (season type 2) | Los Angeles Sparks at Minnesota Lynx ; LA @ MIN ; STD ; regular-season |
 | 2024 | Sep 19, 2024 | Las Vegas Aces vs Dallas Wings | not marked postseason (season type 2) | Dallas Wings at Las Vegas Aces ; DAL @ LV ; STD ; regular-season |
 | 2024 | Sep 19, 2024 | Phoenix Mercury vs Seattle Storm | not marked postseason (season type 2) | Seattle Storm at Phoenix Mercury ; SEA @ PHX ; STD ; regular-season |
@@ -73,17 +61,11 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 ### MLS
 | Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |
 |---|---|---|---|
-| 1996 | 0 (none) | 0 | ⚠ no playoff games found |
-| 1997 | 0 (none) | 0 | ⚠ no playoff games found |
-| 1998 | 0 (none) | 0 | ⚠ no playoff games found |
-| 1999 | 0 (none) | 0 | ⚠ no playoff games found |
-| 2000 | 0 (none) | 0 | ⚠ no playoff games found |
-| 2001 | 7 (type 1393: 7) | 0 | ⚠ no playoff games found |
 | 2002 | 9 (type 1601: 9) | 9 | LA Galaxy |
 | 2003 | 32 (type 1398: 21, type 1400: 4, type 1401: 1, type 1402: 4, type 1403: 1, type 1404: 1) | 11 | San Jose Earthquakes |
-| 2004 | 26 (type 1407: 18, type 1408: 4, type 1410: 4) | 8 | ⚠ games found but no champion detected |
+| 2004 | 26 (type 1407: 18, type 1408: 4, type 1410: 4) | 8 | known gap: ESPN has no 2004 MLS Cup (D.C. United won; enter it with "Set a date by hand") |
 | 2005 | 33 (type 1414: 1, type 1415: 21, type 1416: 4, type 1417: 1, type 1418: 4, type 1419: 1, type 1420: 1) | 11 | LA Galaxy |
-| 2006 | 23 (type 1421: 12, type 1423: 4, type 1424: 4, type 1425: 1, type 1426: 1, type 1427: 1) | 11 | ⚠ games found but no champion detected |
+| 2006 | 23 (type 1421: 12, type 1423: 4, type 1424: 4, type 1425: 1, type 1426: 1, type 1427: 1) | 11 | known gap: the final went to penalties and ESPN records no winner (Houston won, and won again in 2007) |
 | 2007 | 32 (type 1428: 21, type 1433: 1, type 1602: 10) | 11 | Houston Dynamo FC |
 | 2008 | 40 (type 1742: 29, type 2130: 8, type 2131: 2, type 2136: 1) | 11 | Columbus Crew |
 | 2009 | 37 (type 2184: 1, type 2186: 26, type 2187: 8, type 2188: 2) | 11 | Real Salt Lake |
@@ -99,7 +81,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2019 | 25 (type 8618: 1, type 8620: 12, type 8621: 2, type 8622: 1, type 8623: 3, type 8624: 3, type 8625: 2, type 8626: 1) | 13 | Seattle Sounders FC |
 | 2020 | 130 (type 9217: 113, type 9750: 2, type 9752: 4, type 9753: 4, type 9754: 2, type 9756: 2, type 9757: 1, type 9758: 1, type 9759: 1) | 17 | Columbus Crew |
 | 2021 | 109 (type 10085: 96, type 10496: 3, type 10497: 3, type 10498: 2, type 10499: 2, type 10500: 1, type 10501: 1, type 10502: 1) | 13 | New York City FC |
-| 2022 | 42 (type 10586: 1, type 10587: 1, type 10588: 1, type 10589: 2, type 10590: 2, type 10591: 3, type 10592: 3, type 10594: 29) | 13 | ⚠ 2 champions detected: LA Galaxy, LAFC |
+| 2022 | 42 (type 10586: 1, type 10587: 1, type 10588: 1, type 10589: 2, type 10590: 2, type 10591: 3, type 10592: 3, type 10594: 29) | 13 | LAFC |
 | 2023 | 72 (type 11507: 2, type 11508: 2, type 11509: 3, type 11510: 2, type 11511: 2, type 11512: 1, type 11513: 1, type 11515: 44, type 12128: 3, type 12129: 2, type 12183: 3, type 12184: 2, type 12185: 2, type 12186: 1, type 12187: 1, type 12188: 1) | 28 | Columbus Crew |
 | 2024 | 73 (type 12312: 1, type 12313: 1, type 12314: 1, type 12315: 2, type 12316: 2, type 12317: 2, type 12318: 2, type 12319: 2, type 12320: 3, type 12321: 3, type 12322: 3, type 12323: 2, type 12324: 3, type 12325: 1, type 12326: 1, type 12328: 44) | 29 | LA Galaxy |
 | 2025 | 66 (type 13119: 1, type 13120: 1, type 13121: 1, type 13122: 2, type 13123: 2, type 13124: 3, type 13125: 2, type 13126: 2, type 13127: 3, type 13128: 3, type 13129: 3, type 13130: 3, type 13131: 2, type 13132: 1, type 13133: 1, type 13135: 36) | 30 | Inter Miami CF |
@@ -111,18 +93,9 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2004 | Oct 31, 2004 | Columbus Crew vs New England Revolution | draw / no | New England Revolution at Columbus Crew ; NE @ CLB ; eastern-conference-semi-finals |
 | 2006 | Nov 12, 2006 | New England Revolution vs Houston Dynamo FC | draw / no | Houston Dynamo FC at New England Revolution ; HOU @ NE ; final |
 
-**Games flagged as the title game in seasons with more than one champion** (shows which rule misfired):
-| Year | Date | Game (score) | ESPN season label | Winner |
-|---|---|---|---|---|
-| 2022 | Oct 15, 2022 | LA Galaxy 1-0 Nashville SC | western-conference-playoffs---first-round | la |
-| 2022 | Nov 05, 2022 | LAFC 3-3 Philadelphia Union | mls-cup | lafc |
-
 **Latest games in each window that were NOT counted** (if the title game is here, that is the bug):
 | Year | Date | Game | Why not counted | ESPN labels |
 |---|---|---|---|---|
-| 2001 | Oct 17, 2001 | Miami vs San Jose Earthquakes | not marked postseason (season type 1393) | San Jose Earthquakes at Miami ; SJ @ MIAMI ; regular-season-2001 |
-| 2001 | Oct 17, 2001 | Chicago Fire FC vs LA Galaxy | not marked postseason (season type 1393) | LA Galaxy at Chicago Fire FC ; LA @ CHI ; regular-season-2001 |
-| 2001 | Oct 21, 2001 | LA Galaxy vs San Jose Earthquakes | not marked postseason (season type 1393) | San Jose Earthquakes at LA Galaxy ; SJ @ LA ; regular-season-2001 |
 | 2024 | Oct 19, 2024 | Minnesota United FC vs St. Louis CITY SC | not marked postseason (season type 12328) | St. Louis CITY SC at Minnesota United FC ; STL @ MIN ; regular-season |
 | 2024 | Oct 19, 2024 | Real Salt Lake vs Vancouver Whitecaps | not marked postseason (season type 12328) | Vancouver Whitecaps at Real Salt Lake ; VAN @ RSL ; regular-season |
 | 2024 | Oct 19, 2024 | Seattle Sounders FC vs Portland Timbers | not marked postseason (season type 12328) | Portland Timbers at Seattle Sounders FC ; POR @ SEA ; regular-season |
@@ -136,7 +109,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 ### NWSL
 | Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |
 |---|---|---|---|
-| 2013 | 5 (type 4611: 2, type 4612: 2, type 4613: 1) | 3 | ⚠ games found but no champion detected |
+| 2013 | 5 (type 4611: 2, type 4612: 2, type 4613: 1) | 3 | known gap: ESPN has no score for the 2013 final (Portland won; they have won since) |
 | 2014 | 4 (type 5713: 1, type 5714: 2, type 5715: 1) | 3 | FC Kansas City |
 | 2015 | 17 (type 6298: 2, type 6299: 1, type 6300: 14) | 3 | FC Kansas City |
 | 2016 | 29 (type 6797: 2, type 6798: 1, type 6799: 26) | 3 | North Carolina Courage |
@@ -170,7 +143,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2026 | Nov 01, 2026 | Washington Spirit vs Chicago Stars FC | not marked postseason (season type 14024) | Chicago Stars FC at Washington Spirit ; CHI @ WAS ; regular-season |
 
 ## Round names ESPN used (to tune the rules)
-**WNBA**: PLAYOFFS (76); FINALS (20); First Round - Game 1 (20); First Round - Game 2 (20); Playoff Series (17); WNBA Semifinals - Game 1 (14); WNBA Semifinals - Game 2 (14); WNBA Semifinals - Game 3 (14); EASTERN CONFERENCE SEMIFINALS - GAME 2 (13); WESTERN CONFERENCE SEMIFINALS - GAME 2 (13); EASTERN CONFERENCE SEMIFINALS - GAME 1 (12); WESTERN CONFERENCE SEMIFINALS - GAME 1 (12); WNBA FINALS - GAME 1 (10); WNBA FINALS - GAME 2 (10); WNBA FINALS - GAME 3 (10); WNBA Semifinals - Game 4 (10); WESTERN CONFERENCE FINALS - GAME 1 (8); EASTERN CONFERENCE FINALS - GAME 1 (8); WESTERN CONFERENCE FINALS - GAME 2 (8); EASTERN CONFERENCE FINALS - GAME 2 (8); FIRST ROUND (8); SECOND ROUND (8); WNBA SEMIFINALS - GAME 1 (8); First Round - Game 3 (8); WNBA Finals - Game 1 (7); WNBA Finals - Game 2 (7); EASTERN CONFERENCE FINALS - GAME 3 (6); WESTERN CONFERENCE SEMIFINALS - GAME 3 (6); WNBA SEMIFINALS - GAME 2 (6); WNBA SEMIFINALS - GAME 3 (6)
+**WNBA**: PLAYOFFS (76); FINALS (20); First Round - Game 1 (20); First Round - Game 2 (20); Playoff Series (15); WNBA Semifinals - Game 1 (14); WNBA Semifinals - Game 2 (14); WNBA Semifinals - Game 3 (14); EASTERN CONFERENCE SEMIFINALS - GAME 2 (13); WESTERN CONFERENCE SEMIFINALS - GAME 2 (13); EASTERN CONFERENCE SEMIFINALS - GAME 1 (12); WESTERN CONFERENCE SEMIFINALS - GAME 1 (12); WNBA FINALS - GAME 1 (10); WNBA FINALS - GAME 2 (10); WNBA FINALS - GAME 3 (10); WNBA Semifinals - Game 4 (10); WESTERN CONFERENCE FINALS - GAME 1 (8); EASTERN CONFERENCE FINALS - GAME 1 (8); WESTERN CONFERENCE FINALS - GAME 2 (8); EASTERN CONFERENCE FINALS - GAME 2 (8); FIRST ROUND (8); SECOND ROUND (8); WNBA SEMIFINALS - GAME 1 (8); First Round - Game 3 (8); WNBA Finals - Game 1 (7); WNBA Finals - Game 2 (7); EASTERN CONFERENCE FINALS - GAME 3 (6); WESTERN CONFERENCE SEMIFINALS - GAME 3 (6); WNBA SEMIFINALS - GAME 2 (6); WNBA SEMIFINALS - GAME 3 (6)
 
 **MLS**: 1st Leg (63); Series tied 1-1 (15); Chicago Fire FC at New England Revolution (4); Columbus Crew at New England Revolution (4); CIN leads series 1-0 (4); Colorado Rapids at FC Dallas (3); New England Revolution at Columbus Crew (3); LA Galaxy at Colorado Rapids (3); FC Dallas at Colorado Rapids (3); Sporting Kansas City at Houston Dynamo FC (3); Houston Dynamo FC at LA Galaxy (3); New York City FC at Philadelphia Union (3); LAFC leads series 1-0 (3); Colorado Rapids at LA Galaxy (2); LA Galaxy at New England Revolution (2); New England Revolution at Chicago Fire FC (2); Sporting Kansas City at San Jose Earthquakes (2); D.C. United at Red Bull New York (2); Red Bull New York at D.C. United (2); D.C. United at Chicago Fire FC (2); New England Revolution at Red Bull New York (2); Red Bull New York at New England Revolution (2); Chicago Fire FC at D.C. United (2); New England Revolution at D.C. United (2); Houston Dynamo FC at New England Revolution (2); 2nd Leg - Real Salt Lake win 3-2 on aggregate (2); 2nd Leg - LA Galaxy win 3-2 on aggregate (2); 2nd Leg - LA Galaxy win 3-1 on aggregate (2); Real Salt Lake at LA Galaxy (2); 2nd Leg - Houston Dynamo FC win 2-1 on aggregate (2)
 
@@ -335,14 +308,157 @@ _None._
 _ESPN's team list matches yours._
 
 ## Unmatched team abbreviations during replay
-- wnba:sac (Sacramento Monarchs, ESPN id 13)
 - wnba:cha (Charlotte Sting, ESPN id 1)
 - wnba:uth (Utah Starzz, ESPN id 15)
 - wnba:con (Connecticut Sun, ESPN id 18)
 - wnba:cle (Cleveland Rockers, ESPN id 2)
+- wnba:sac (Sacramento Monarchs, ESPN id 13)
 - mls:chv (Chivas USA, ESPN id 4772)
 - nwsl:fckc (FC Kansas City, ESPN id 15361)
 
 ## Fetch problems
 _None._
 
+## Changes applied (142, 43 with an ESTIMATED time of day)
+- New York Liberty lastAppearance: (none) -> Oct 09, 2026, 9:50:10 PM ET
+- Atlanta Dream lastSeriesWin: (none) -> Oct 09, 2026, 9:50:10 PM ET
+- Atlanta Dream lastAppearance: (none) -> Oct 31, 2026, 10:21:20 PM ET
+- Golden State Valkyries lastAppearance: (none) -> Oct 31, 2026, 10:21:20 PM ET
+- Golden State Valkyries lastSeriesWin: (none) -> Oct 31, 2026, 10:21:20 PM ET
+- Golden State Valkyries lastChampionship: (none) -> Oct 31, 2026, 10:21:20 PM ET
+- Chicago Sky lastChampionship: (none) -> Oct 17, 2021, 5:12:49 PM ET
+- Chicago Sky lastSeriesWin: (none) -> Aug 23, 2022, 10:53:20 PM ET
+- Chicago Sky lastAppearance: (none) -> Sep 17, 2023, 5:10:16 PM ET
+- Dallas Wings lastChampionship: (none) -> Oct 05, 2008, 6:40:26 PM ET (estimated time of day)
+- Dallas Wings lastSeriesWin: (none) -> Sep 19, 2023, 11:04:21 PM ET
+- Dallas Wings lastAppearance: (none) -> Oct 02, 2026, 11:21:25 PM ET
+- Houston Comets lastSeriesWin: (none) -> Sep 04, 2005, 12:10:44 AM ET (estimated time of day)
+- Houston Comets lastAppearance: (none) -> Aug 19, 2006, 5:40:18 PM ET (estimated time of day)
+- Indiana Fever lastChampionship: (none) -> Oct 21, 2012, 10:10:15 PM ET (estimated time of day)
+- Indiana Fever lastSeriesWin: (none) -> Sep 18, 2025, 9:47:13 PM ET
+- Indiana Fever lastAppearance: (none) -> Oct 01, 2026, 11:32:07 PM ET
+- Las Vegas Aces lastSeriesWin: (none) -> Oct 01, 2026, 11:32:07 PM ET
+- Phoenix Mercury lastAppearance: (none) -> Oct 10, 2025, 10:22:26 PM ET
+- Las Vegas Aces lastChampionship: (none) -> Oct 10, 2025, 10:22:26 PM ET
+- Las Vegas Aces lastAppearance: (none) -> Oct 10, 2026, 12:00:06 AM ET
+- Los Angeles Sparks lastChampionship: (none) -> Oct 20, 2016, 10:09:47 PM ET
+- Los Angeles Sparks lastSeriesWin: (none) -> Sep 15, 2019, 5:02:14 PM ET
+- Los Angeles Sparks lastAppearance: (none) -> Sep 17, 2020, 11:11:45 PM ET
+- Minnesota Lynx lastChampionship: (none) -> Oct 04, 2017, 10:27:05 PM ET
+- Minnesota Lynx lastSeriesWin: (none) -> Sep 18, 2025, 12:20:38 AM ET
+- New York Liberty lastSeriesWin: (none) -> Sep 29, 2026, 10:34:47 PM ET
+- Minnesota Lynx lastAppearance: (none) -> Sep 29, 2026, 10:34:47 PM ET
+- New York Liberty lastChampionship: (none) -> Oct 20, 2024, 10:37:10 PM ET
+- Phoenix Mercury lastChampionship: (none) -> Sep 12, 2014, 10:10:26 PM ET
+- Phoenix Mercury lastSeriesWin: (none) -> Sep 28, 2025, 10:07:34 PM ET
+- Seattle Storm lastChampionship: (none) -> Oct 06, 2020, 8:56:28 PM ET
+- Seattle Storm lastSeriesWin: (none) -> Aug 21, 2022, 5:55:27 PM ET
+- Seattle Storm lastAppearance: (none) -> Sep 18, 2025, 11:48:50 PM ET
+- Washington Mystics lastSeriesWin: (none) -> Oct 10, 2019, 10:04:52 PM ET
+- Washington Mystics lastChampionship: (none) -> Oct 10, 2019, 10:04:52 PM ET
+- Washington Mystics lastAppearance: (none) -> Sep 30, 2026, 9:15:08 PM ET
+- Atlanta United FC lastChampionship: (none) -> Dec 08, 2018, 10:06:12 PM ET
+- Atlanta United FC lastSeriesWin: (none) -> Nov 09, 2024, 9:55:36 PM ET (estimated time of day)
+- Atlanta United FC lastAppearance: (none) -> Nov 24, 2024, 5:25:44 PM ET (estimated time of day)
+- Orlando City SC lastSeriesWin: (none) -> Nov 24, 2024, 5:25:44 PM ET (estimated time of day)
+- Austin FC lastSeriesWin: (none) -> Oct 23, 2022, 9:55:01 PM ET (estimated time of day)
+- LAFC lastSeriesWin: (none) -> Nov 02, 2025, 10:53:59 PM ET
+- Austin FC lastAppearance: (none) -> Nov 02, 2025, 10:53:59 PM ET
+- CF Montréal lastSeriesWin: (none) -> Oct 16, 2022, 9:55:59 PM ET (estimated time of day)
+- CF Montréal lastAppearance: (none) -> Oct 22, 2024, 9:25:33 PM ET (estimated time of day)
+- FC Cincinnati lastAppearance: (none) -> Dec 06, 2026, 2:05:44 PM ET
+- Charlotte FC lastSeriesWin: (none) -> Dec 06, 2026, 2:05:44 PM ET
+- New England Revolution lastSeriesWin: (none) -> Dec 12, 2026, 8:39:04 PM ET
+- Charlotte FC lastAppearance: (none) -> Dec 12, 2026, 8:39:04 PM ET
+- Chicago Fire FC lastSeriesWin: (none) -> Oct 22, 2025, 10:39:13 PM ET
+- Chicago Fire FC lastAppearance: (none) -> Nov 28, 2026, 2:38:25 PM ET
+- Colorado Rapids lastChampionship: (none) -> Nov 21, 2010, 10:25:24 PM ET (estimated time of day)
+- Colorado Rapids lastSeriesWin: (none) -> Nov 06, 2016, 4:49:49 PM ET
+- Colorado Rapids lastAppearance: (none) -> Nov 01, 2024, 11:25:11 PM ET (estimated time of day)
+- Columbus Crew lastChampionship: (none) -> Dec 09, 2023, 5:55:11 PM ET (estimated time of day)
+- Columbus Crew lastSeriesWin: (none) -> Nov 27, 2026, 10:09:12 PM ET
+- Inter Miami CF lastAppearance: (none) -> Nov 27, 2026, 10:09:12 PM ET
+- Columbus Crew lastAppearance: (none) -> Dec 05, 2026, 9:43:17 PM ET
+- D.C. United lastSeriesWin: (none) -> Oct 28, 2015, 9:37:52 PM ET
+- D.C. United lastAppearance: (none) -> Oct 19, 2019, 7:55:23 PM ET (estimated time of day)
+- Nashville SC lastAppearance: (none) -> Nov 28, 2026, 8:41:38 PM ET
+- FC Cincinnati lastSeriesWin: (none) -> Nov 28, 2026, 8:41:38 PM ET
+- FC Dallas lastSeriesWin: (none) -> Nov 29, 2026, 1:09:32 AM ET
+- Portland Timbers lastAppearance: (none) -> Nov 29, 2026, 1:09:32 AM ET
+- FC Dallas lastAppearance: (none) -> Dec 06, 2026, 5:55:57 PM ET
+- St. Louis CITY SC lastSeriesWin: (none) -> Dec 06, 2026, 5:55:57 PM ET
+- Houston Dynamo FC lastChampionship: (none) -> Nov 18, 2007, 1:55:24 PM ET (estimated time of day)
+- Sporting Kansas City lastAppearance: (none) -> Nov 26, 2023, 8:55:57 PM ET (estimated time of day)
+- Houston Dynamo FC lastSeriesWin: (none) -> Nov 26, 2023, 8:55:57 PM ET (estimated time of day)
+- San Jose Earthquakes lastSeriesWin: (none) -> Dec 03, 2026, 12:19:38 AM ET
+- Houston Dynamo FC lastAppearance: (none) -> Dec 03, 2026, 12:19:38 AM ET
+- Inter Miami CF lastSeriesWin: (none) -> Dec 06, 2025, 4:45:03 PM ET
+- Inter Miami CF lastChampionship: (none) -> Dec 06, 2025, 4:45:03 PM ET
+- LA Galaxy lastAppearance: (none) -> Dec 07, 2024, 5:55:16 PM ET (estimated time of day)
+- LA Galaxy lastSeriesWin: (none) -> Dec 07, 2024, 5:55:16 PM ET (estimated time of day)
+- LA Galaxy lastChampionship: (none) -> Dec 07, 2024, 5:55:16 PM ET (estimated time of day)
+- Red Bull New York lastAppearance: (none) -> Dec 07, 2024, 5:55:16 PM ET (estimated time of day)
+- LAFC lastChampionship: (none) -> Nov 05, 2022, 5:55:24 PM ET (estimated time of day)
+- LAFC lastAppearance: (none) -> Dec 02, 2026, 10:34:16 PM ET
+- Minnesota United FC lastSeriesWin: (none) -> Nov 08, 2025, 6:44:41 PM ET
+- Minnesota United FC lastAppearance: (none) -> Nov 25, 2025, 12:08:44 AM ET
+- San Diego FC lastSeriesWin: (none) -> Nov 25, 2025, 12:08:44 AM ET
+- Nashville SC lastSeriesWin: (none) -> Nov 23, 2021, 9:55:03 PM ET (estimated time of day)
+- New England Revolution lastAppearance: (none) -> Dec 18, 2026, 11:18:01 PM ET
+- Vancouver Whitecaps lastAppearance: (none) -> Dec 18, 2026, 11:18:01 PM ET
+- Vancouver Whitecaps lastSeriesWin: (none) -> Dec 18, 2026, 11:18:01 PM ET
+- Vancouver Whitecaps lastChampionship: (none) -> Dec 18, 2026, 11:18:01 PM ET
+- New York City FC lastChampionship: (none) -> Dec 11, 2021, 4:55:49 PM ET (estimated time of day)
+- New York City FC lastSeriesWin: (none) -> Nov 23, 2025, 9:55:39 PM ET
+- New York City FC lastAppearance: (none) -> Nov 29, 2025, 8:08:05 PM ET
+- Orlando City SC lastAppearance: (none) -> Nov 19, 2026, 9:39:45 PM ET
+- Philadelphia Union lastSeriesWin: (none) -> Nov 01, 2025, 7:40:10 PM ET
+- Philadelphia Union lastAppearance: (none) -> Dec 02, 2026, 9:05:49 PM ET
+- Portland Timbers lastChampionship: (none) -> Dec 06, 2015, 6:26:55 PM ET
+- Portland Timbers lastSeriesWin: (none) -> Oct 23, 2025, 12:39:59 AM ET
+- Real Salt Lake lastChampionship: (none) -> Nov 22, 2009, 11:45:46 PM ET
+- Real Salt Lake lastSeriesWin: (none) -> Nov 20, 2026, 12:26:44 AM ET
+- Seattle Sounders FC lastAppearance: (none) -> Nov 20, 2026, 12:26:44 AM ET
+- Real Salt Lake lastAppearance: (none) -> Nov 28, 2026, 12:25:36 AM ET
+- Red Bull New York lastSeriesWin: (none) -> Nov 30, 2024, 9:25:45 PM ET (estimated time of day)
+- San Diego FC lastAppearance: (none) -> Nov 29, 2025, 11:09:28 PM ET
+- San Jose Earthquakes lastChampionship: (none) -> Nov 23, 2003, 2:25:41 PM ET (estimated time of day)
+- San Jose Earthquakes lastAppearance: (none) -> Dec 06, 2026, 8:40:06 PM ET
+- Seattle Sounders FC lastChampionship: (none) -> Nov 10, 2019, 4:55:57 PM ET (estimated time of day)
+- Seattle Sounders FC lastSeriesWin: (none) -> Nov 24, 2024, 12:25:07 AM ET (estimated time of day)
+- Sporting Kansas City lastChampionship: (none) -> Dec 07, 2013, 7:18:15 PM ET
+- Sporting Kansas City lastSeriesWin: (none) -> Nov 05, 2023, 6:55:55 PM ET (estimated time of day)
+- St. Louis CITY SC lastAppearance: (none) -> Dec 12, 2026, 11:09:29 PM ET
+- Toronto FC lastChampionship: (none) -> Dec 09, 2017, 6:28:39 PM ET
+- Toronto FC lastSeriesWin: (none) -> Oct 30, 2019, 9:55:51 PM ET (estimated time of day)
+- Toronto FC lastAppearance: (none) -> Nov 24, 2020, 7:55:45 PM ET (estimated time of day)
+- Angel City FC lastAppearance: (none) -> Nov 07, 2026, 2:59:25 PM ET
+- Bay FC lastAppearance: (none) -> Nov 10, 2024, 2:25:27 PM ET (estimated time of day)
+- Chicago Stars FC lastSeriesWin: (none) -> Nov 14, 2021, 7:25:27 PM ET (estimated time of day)
+- Chicago Stars FC lastAppearance: (none) -> Nov 08, 2024, 9:55:06 PM ET (estimated time of day)
+- Gotham FC lastChampionship: (none) -> Nov 22, 2025, 10:18:02 PM ET
+- Seattle Reign FC lastAppearance: (none) -> Nov 08, 2026, 2:32:41 PM ET
+- Gotham FC lastSeriesWin: (none) -> Nov 08, 2026, 2:32:41 PM ET
+- Gotham FC lastAppearance: (none) -> Nov 15, 2026, 5:16:45 PM ET
+- Houston Dash lastAppearance: (none) -> Oct 16, 2022, 6:55:13 PM ET (estimated time of day)
+- Washington Spirit lastAppearance: (none) -> Nov 21, 2026, 10:30:26 PM ET
+- Kansas City Current lastAppearance: (none) -> Nov 21, 2026, 10:30:26 PM ET
+- Kansas City Current lastSeriesWin: (none) -> Nov 21, 2026, 10:30:26 PM ET
+- Kansas City Current lastChampionship: (none) -> Nov 21, 2026, 10:30:26 PM ET
+- North Carolina Courage lastSeriesWin: (none) -> Oct 27, 2019, 5:25:55 PM ET (estimated time of day)
+- North Carolina Courage lastChampionship: (none) -> Oct 27, 2019, 5:25:55 PM ET (estimated time of day)
+- North Carolina Courage lastAppearance: (none) -> Nov 09, 2024, 1:55:36 PM ET (estimated time of day)
+- Orlando Pride lastChampionship: (none) -> Nov 23, 2024, 9:55:12 PM ET (estimated time of day)
+- Orlando Pride lastSeriesWin: (none) -> Nov 07, 2025, 10:14:40 PM ET
+- Orlando Pride lastAppearance: (none) -> Nov 16, 2025, 5:14:09 PM ET
+- Portland Thorns FC lastChampionship: (none) -> Oct 29, 2022, 10:54:07 PM ET (estimated time of day)
+- Portland Thorns FC lastSeriesWin: (none) -> Nov 09, 2025, 5:57:16 PM ET
+- Portland Thorns FC lastAppearance: (none) -> Nov 08, 2026, 5:00:54 PM ET
+- Racing Louisville FC lastAppearance: (none) -> Nov 08, 2025, 3:15:49 PM ET
+- San Diego Wave FC lastSeriesWin: (none) -> Oct 16, 2022, 11:55:18 PM ET (estimated time of day)
+- San Diego Wave FC lastAppearance: (none) -> Nov 07, 2026, 12:05:32 AM ET
+- Utah Royals lastSeriesWin: (none) -> Nov 07, 2026, 12:05:32 AM ET
+- Seattle Reign FC lastSeriesWin: (none) -> Nov 05, 2023, 11:25:49 PM ET (estimated time of day)
+- Washington Spirit lastSeriesWin: (none) -> Nov 14, 2026, 2:04:22 PM ET
+- Utah Royals lastAppearance: (none) -> Nov 14, 2026, 2:04:22 PM ET
+- Washington Spirit lastChampionship: (none) -> Nov 20, 2021, 1:55:14 PM ET (estimated time of day)

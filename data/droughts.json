@@ -1678,8 +1678,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/atl.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-10-10T01:50:10Z",
+          "lastAppearance": "2026-11-01T02:21:20Z"
         },
         {
           "id": "wnba-chi",
@@ -1688,9 +1688,9 @@
           "name": "Chicago Sky",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/chi.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2021-10-17T21:12:49Z",
+          "lastSeriesWin": "2022-08-24T02:53:20Z",
+          "lastAppearance": "2023-09-17T21:10:16Z"
         },
         {
           "id": "wnba-dal",
@@ -1699,9 +1699,12 @@
           "name": "Dallas Wings",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/dal.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2008-10-05T22:40:26Z",
+          "lastSeriesWin": "2023-09-20T03:04:21Z",
+          "lastAppearance": "2026-10-03T03:21:25Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "wnba-gs",
@@ -1710,9 +1713,9 @@
           "name": "Golden State Valkyries",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/gs.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2026-11-01T02:21:20Z",
+          "lastSeriesWin": "2026-11-01T02:21:20Z",
+          "lastAppearance": "2026-11-01T02:21:20Z"
         },
         {
           "id": "wnba-hou",
@@ -1722,9 +1725,13 @@
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/hou.png",
           "division": "WNBA",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null,
-          "hidden": true
+          "lastSeriesWin": "2005-09-04T04:10:44Z",
+          "lastAppearance": "2006-08-19T21:40:18Z",
+          "hidden": true,
+          "approx": [
+            "lastSeriesWin",
+            "lastAppearance"
+          ]
         },
         {
           "id": "wnba-ind",
@@ -1733,9 +1740,12 @@
           "name": "Indiana Fever",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/ind.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2012-10-22T02:10:15Z",
+          "lastSeriesWin": "2025-09-19T01:47:13Z",
+          "lastAppearance": "2026-10-02T03:32:07Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "wnba-lv",
@@ -1744,9 +1754,9 @@
           "name": "Las Vegas Aces",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/lv.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2025-10-11T02:22:26Z",
+          "lastSeriesWin": "2026-10-02T03:32:07Z",
+          "lastAppearance": "2026-10-10T04:00:06Z"
         },
         {
           "id": "wnba-la",
@@ -1755,9 +1765,9 @@
           "name": "Los Angeles Sparks",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/la.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2016-10-21T02:09:47Z",
+          "lastSeriesWin": "2019-09-15T21:02:14Z",
+          "lastAppearance": "2020-09-18T03:11:45Z"
         },
         {
           "id": "wnba-min",
@@ -1766,9 +1776,9 @@
           "name": "Minnesota Lynx",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/min.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2017-10-05T02:27:05Z",
+          "lastSeriesWin": "2025-09-18T04:20:38Z",
+          "lastAppearance": "2026-09-30T02:34:47Z"
         },
         {
           "id": "wnba-ny",
@@ -1777,9 +1787,9 @@
           "name": "New York Liberty",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/ny.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2024-10-21T02:37:10Z",
+          "lastSeriesWin": "2026-09-30T02:34:47Z",
+          "lastAppearance": "2026-10-10T01:50:10Z"
         },
         {
           "id": "wnba-phx",
@@ -1788,9 +1798,9 @@
           "name": "Phoenix Mercury",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/phx.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2014-09-13T02:10:26Z",
+          "lastSeriesWin": "2025-09-29T02:07:34Z",
+          "lastAppearance": "2025-10-11T02:22:26Z"
         },
         {
           "id": "wnba-por",
@@ -1810,9 +1820,9 @@
           "name": "Seattle Storm",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/sea.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2020-10-07T00:56:28Z",
+          "lastSeriesWin": "2022-08-21T21:55:27Z",
+          "lastAppearance": "2025-09-19T03:48:50Z"
         },
         {
           "id": "wnba-tor",
@@ -1832,9 +1842,9 @@
           "name": "Washington Mystics",
           "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/wsh.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2019-10-11T02:04:52Z",
+          "lastSeriesWin": "2019-10-11T02:04:52Z",
+          "lastAppearance": "2026-10-01T01:15:08Z"
         }
       ]
     },
@@ -1894,9 +1904,13 @@
           "name": "Atlanta United FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18418.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2018-12-09T03:06:12Z",
+          "lastSeriesWin": "2024-11-10T02:55:36Z",
+          "lastAppearance": "2024-11-24T22:25:44Z",
+          "approx": [
+            "lastSeriesWin",
+            "lastAppearance"
+          ]
         },
         {
           "id": "mls-atx",
@@ -1906,8 +1920,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20906.png",
           "division": "Western Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2022-10-24T01:55:01Z",
+          "lastAppearance": "2025-11-03T03:53:59Z",
+          "approx": [
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-mtl",
@@ -1917,8 +1934,12 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9720.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2022-10-17T01:55:59Z",
+          "lastAppearance": "2024-10-23T01:25:33Z",
+          "approx": [
+            "lastSeriesWin",
+            "lastAppearance"
+          ]
         },
         {
           "id": "mls-clt",
@@ -1928,8 +1949,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-12-06T19:05:44Z",
+          "lastAppearance": "2026-12-13T01:39:04Z"
         },
         {
           "id": "mls-chi",
@@ -1939,8 +1960,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/182.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2025-10-23T02:39:13Z",
+          "lastAppearance": "2026-11-28T19:38:25Z"
         },
         {
           "id": "mls-col",
@@ -1949,9 +1970,13 @@
           "name": "Colorado Rapids",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/184.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2010-11-22T03:25:24Z",
+          "lastSeriesWin": "2016-11-06T21:49:49Z",
+          "lastAppearance": "2024-11-02T03:25:11Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
         },
         {
           "id": "mls-clb",
@@ -1960,9 +1985,12 @@
           "name": "Columbus Crew",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/183.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2023-12-09T22:55:11Z",
+          "lastSeriesWin": "2026-11-28T03:09:12Z",
+          "lastAppearance": "2026-12-06T02:43:17Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-dc",
@@ -1972,8 +2000,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/193.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2015-10-29T01:37:52Z",
+          "lastAppearance": "2019-10-19T23:55:23Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "mls-cin",
@@ -1983,8 +2014,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-11-29T01:41:38Z",
+          "lastAppearance": "2026-12-06T19:05:44Z"
         },
         {
           "id": "mls-dal",
@@ -1994,8 +2025,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/185.png",
           "division": "Western Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-11-29T06:09:32Z",
+          "lastAppearance": "2026-12-06T22:55:57Z"
         },
         {
           "id": "mls-hou",
@@ -2004,9 +2035,13 @@
           "name": "Houston Dynamo FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6077.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2007-11-18T18:55:24Z",
+          "lastSeriesWin": "2023-11-27T01:55:57Z",
+          "lastAppearance": "2026-12-03T05:19:38Z",
+          "approx": [
+            "lastChampionship",
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-mia",
@@ -2015,9 +2050,9 @@
           "name": "Inter Miami CF",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2025-12-06T21:45:03Z",
+          "lastSeriesWin": "2025-12-06T21:45:03Z",
+          "lastAppearance": "2026-11-28T03:09:12Z"
         },
         {
           "id": "mls-la",
@@ -2026,9 +2061,14 @@
           "name": "LA Galaxy",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/187.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2024-12-07T22:55:16Z",
+          "lastSeriesWin": "2024-12-07T22:55:16Z",
+          "lastAppearance": "2024-12-07T22:55:16Z",
+          "approx": [
+            "lastAppearance",
+            "lastSeriesWin",
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-lafc",
@@ -2037,9 +2077,12 @@
           "name": "LAFC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18966.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2022-11-05T21:55:24Z",
+          "lastSeriesWin": "2025-11-03T03:53:59Z",
+          "lastAppearance": "2026-12-03T03:34:16Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-min",
@@ -2049,8 +2092,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17362.png",
           "division": "Western Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2025-11-08T23:44:41Z",
+          "lastAppearance": "2025-11-25T05:08:44Z"
         },
         {
           "id": "mls-nsh",
@@ -2060,8 +2103,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18986.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2021-11-24T02:55:03Z",
+          "lastAppearance": "2026-11-29T01:41:38Z",
+          "approx": [
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-ne",
@@ -2071,8 +2117,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-12-13T01:39:04Z",
+          "lastAppearance": "2026-12-19T04:18:01Z"
         },
         {
           "id": "mls-nyc",
@@ -2081,9 +2127,12 @@
           "name": "New York City FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17606.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2021-12-11T21:55:49Z",
+          "lastSeriesWin": "2025-11-24T02:55:39Z",
+          "lastAppearance": "2025-11-30T01:08:05Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-orl",
@@ -2093,8 +2142,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12011.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2024-11-24T22:25:44Z",
+          "lastAppearance": "2026-11-20T02:39:45Z",
+          "approx": [
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-phi",
@@ -2104,8 +2156,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2025-11-01T23:40:10Z",
+          "lastAppearance": "2026-12-03T02:05:49Z"
         },
         {
           "id": "mls-por",
@@ -2114,9 +2166,9 @@
           "name": "Portland Timbers",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9723.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2015-12-06T23:26:55Z",
+          "lastSeriesWin": "2025-10-23T04:39:59Z",
+          "lastAppearance": "2026-11-29T06:09:32Z"
         },
         {
           "id": "mls-rsl",
@@ -2125,9 +2177,9 @@
           "name": "Real Salt Lake",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4771.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2009-11-23T04:45:46Z",
+          "lastSeriesWin": "2026-11-20T05:26:44Z",
+          "lastAppearance": "2026-11-28T05:25:36Z"
         },
         {
           "id": "mls-rbny",
@@ -2137,8 +2189,12 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/190.png",
           "division": "Eastern Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2024-12-01T02:25:45Z",
+          "lastAppearance": "2024-12-07T22:55:16Z",
+          "approx": [
+            "lastAppearance",
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-sd",
@@ -2148,8 +2204,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22529.png",
           "division": "Western Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2025-11-25T05:08:44Z",
+          "lastAppearance": "2025-11-30T04:09:28Z"
         },
         {
           "id": "mls-sj",
@@ -2158,9 +2214,12 @@
           "name": "San Jose Earthquakes",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2003-11-23T19:25:41Z",
+          "lastSeriesWin": "2026-12-03T05:19:38Z",
+          "lastAppearance": "2026-12-07T01:40:06Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "mls-sea",
@@ -2169,9 +2228,13 @@
           "name": "Seattle Sounders FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9726.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2019-11-10T21:55:57Z",
+          "lastSeriesWin": "2024-11-24T05:25:07Z",
+          "lastAppearance": "2026-11-20T05:26:44Z",
+          "approx": [
+            "lastChampionship",
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-skc",
@@ -2180,9 +2243,13 @@
           "name": "Sporting Kansas City",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/186.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2013-12-08T00:18:15Z",
+          "lastSeriesWin": "2023-11-05T23:55:55Z",
+          "lastAppearance": "2023-11-27T01:55:57Z",
+          "approx": [
+            "lastAppearance",
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "mls-stl",
@@ -2192,8 +2259,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png",
           "division": "Western Conference",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-12-06T22:55:57Z",
+          "lastAppearance": "2026-12-13T04:09:29Z"
         },
         {
           "id": "mls-tor",
@@ -2202,9 +2269,13 @@
           "name": "Toronto FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2017-12-09T23:28:39Z",
+          "lastSeriesWin": "2019-10-31T01:55:51Z",
+          "lastAppearance": "2020-11-25T00:55:45Z",
+          "approx": [
+            "lastSeriesWin",
+            "lastAppearance"
+          ]
         },
         {
           "id": "mls-van",
@@ -2213,9 +2284,9 @@
           "name": "Vancouver Whitecaps",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
           "division": "Western Conference",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2026-12-19T04:18:01Z",
+          "lastSeriesWin": "2026-12-19T04:18:01Z",
+          "lastAppearance": "2026-12-19T04:18:01Z"
         }
       ]
     },
@@ -2277,7 +2348,7 @@
           "division": "NWSL Regular Season",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-07T19:59:25Z"
         },
         {
           "id": "nwsl-bay",
@@ -2288,7 +2359,10 @@
           "division": "NWSL Regular Season",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastAppearance": "2024-11-10T19:25:27Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "nwsl-bos",
@@ -2309,8 +2383,12 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15360.png",
           "division": "NWSL Regular Season",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2021-11-15T00:25:27Z",
+          "lastAppearance": "2024-11-09T02:55:06Z",
+          "approx": [
+            "lastSeriesWin",
+            "lastAppearance"
+          ]
         },
         {
           "id": "nwsl-den",
@@ -2330,9 +2408,9 @@
           "name": "Gotham FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15364.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2025-11-23T03:18:02Z",
+          "lastSeriesWin": "2026-11-08T19:32:41Z",
+          "lastAppearance": "2026-11-15T22:16:45Z"
         },
         {
           "id": "nwsl-hou",
@@ -2343,7 +2421,10 @@
           "division": "NWSL Regular Season",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastAppearance": "2022-10-16T22:55:13Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "nwsl-kc",
@@ -2352,9 +2433,9 @@
           "name": "Kansas City Current",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20907.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2026-11-22T03:30:26Z",
+          "lastSeriesWin": "2026-11-22T03:30:26Z",
+          "lastAppearance": "2026-11-22T03:30:26Z"
         },
         {
           "id": "nwsl-nc",
@@ -2363,9 +2444,14 @@
           "name": "North Carolina Courage",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15366.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2019-10-27T21:25:55Z",
+          "lastSeriesWin": "2019-10-27T21:25:55Z",
+          "lastAppearance": "2024-11-09T18:55:36Z",
+          "approx": [
+            "lastSeriesWin",
+            "lastChampionship",
+            "lastAppearance"
+          ]
         },
         {
           "id": "nwsl-orl",
@@ -2374,9 +2460,12 @@
           "name": "Orlando Pride",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18206.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2024-11-24T02:55:12Z",
+          "lastSeriesWin": "2025-11-08T03:14:40Z",
+          "lastAppearance": "2025-11-16T22:14:09Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "nwsl-por",
@@ -2385,9 +2474,12 @@
           "name": "Portland Thorns FC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15362.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2022-10-30T02:54:07Z",
+          "lastSeriesWin": "2025-11-09T22:57:16Z",
+          "lastAppearance": "2026-11-08T22:00:54Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "nwsl-lou",
@@ -2398,7 +2490,7 @@
           "division": "NWSL Regular Season",
           "lastChampionship": null,
           "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-11-08T20:15:49Z"
         },
         {
           "id": "nwsl-sd",
@@ -2408,8 +2500,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21423.png",
           "division": "NWSL Regular Season",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2022-10-17T03:55:18Z",
+          "lastAppearance": "2026-11-07T05:05:32Z",
+          "approx": [
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "nwsl-sea",
@@ -2419,8 +2514,11 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15363.png",
           "division": "NWSL Regular Season",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2023-11-06T04:25:49Z",
+          "lastAppearance": "2026-11-08T19:32:41Z",
+          "approx": [
+            "lastSeriesWin"
+          ]
         },
         {
           "id": "nwsl-uta",
@@ -2430,8 +2528,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19141.png",
           "division": "NWSL Regular Season",
           "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastSeriesWin": "2026-11-07T05:05:32Z",
+          "lastAppearance": "2026-11-14T19:04:22Z"
         },
         {
           "id": "nwsl-was",
@@ -2440,9 +2538,12 @@
           "name": "Washington Spirit",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15365.png",
           "division": "NWSL Regular Season",
-          "lastChampionship": null,
-          "lastSeriesWin": null,
-          "lastAppearance": null
+          "lastChampionship": "2021-11-20T18:55:14Z",
+          "lastSeriesWin": "2026-11-14T19:04:22Z",
+          "lastAppearance": "2026-11-22T03:30:26Z",
+          "approx": [
+            "lastChampionship"
+          ]
         }
       ]
     }
