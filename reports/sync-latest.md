@@ -1,5 +1,5 @@
 # Sync teams (code version 15)
 
-- ncaab: 365 teams from ESPN (1 added, 0 updated), conferences found for 365
+- ncaab: 365 teams from ESPN (0 added, 0 updated), conferences found for 365; status is now "live"
 - ncaab: 0 program(s) updated from ncaab-champions.json
-- ncaab: 3 program(s) updated from ncaab-appearances.json; NOT matched to a team (check the spelling): Oklahoma City (1973), NYU (1963), Loyola (LA) (1958), CCNY (1950), Hardin-Simmons (1957), Cal State Los Angeles (1974), Catholic (1944), Hartford (2021), Lebanon Valley (1953), Springfield (1940), Trinity (TX) (1969), Tufts (1945), Wayne State (MI) (1956), West Texas A&M (1955), Williams (1955)
+- ncaab: 0 program(s) updated from ncaab-appearances.json; NOT matched to a team (check the spelling): Oklahoma City (1973), NYU (1963), Loyola (LA) (1958), CCNY (1950), Hardin-Simmons (1957), Cal State Los Angeles (1974), Catholic (1944), Hartford (2021), Lebanon Valley (1953), Springfield (1940), Trinity (TX) (1969), Tufts (1945), Wayne State (MI) (1956), West Texas A&M (1955), Williams (1955)
