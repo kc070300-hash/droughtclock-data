@@ -1,0 +1,43 @@
+name: Probe ESPN (run by hand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      espn:
+        description: 'ESPN sport/league path'
+        default: 'basketball/mens-college-basketball'
+      dates:
+        description: 'Days to look at (YYYYMMDD, comma separated). Defaults: recent and older NCAA tournament title games, first-round days, and a regular-season day'
+        default: '20260406,20260404,20260319,20260317,20260210,20250407,20240408,20190408,20150406,20100405,20050404,20020401,19990329'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: droughts-data
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ask ESPN what it has
+        env:
+          ESPN: ${{ inputs.espn }}
+          DATES: ${{ inputs.dates }}
+        run: node src/run.mjs probe --espn "$ESPN" --dates "$DATES"
+      - name: Save the report
+        run: |
+          git config user.name  "droughtclock-bot"
+          git config user.email "droughtclock-bot@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then echo "No changes."; else
+            git commit -m "ESPN probe $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
