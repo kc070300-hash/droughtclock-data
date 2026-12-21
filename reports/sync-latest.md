@@ -1,8 +1,4 @@
 # Sync teams
 
-- epl: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; no club left the league; 24 club(s) from the division below added as "not in the league this season"; status is now "live"
-- laliga: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; no club left the league; 22 club(s) from the division below added as "not in the league this season"; status is now "live"
-- bundesliga: 18 teams from ESPN (0 added, 0 updated), conferences found for 18; no club left the league; 18 club(s) from the division below added as "not in the league this season"; status is now "live"
-- seriea: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; no club left the league; 20 club(s) from the division below added as "not in the league this season"; status is now "live"
-- ligue1: 18 teams from ESPN (0 added, 0 updated), conferences found for 18; no club left the league; 18 club(s) from the division below added as "not in the league this season"; status is now "live"
-- titles: 21 club(s) given their last league title from the saved history
+- ncaab: created league, 100 teams from ESPN (100 added, 0 updated), conferences found for 365
+- ncaab: 21 program(s) given their last national title from the saved history; NOT matched to a team (check the spelling): Oregon (1939), Wisconsin (1941), Wyoming (1943), Utah (1944), Kansas (2022), La Salle (1954), San Francisco (1956), Cincinnati (1962), Loyola Chicago (1963), UTEP (1966), Marquette (1977), Villanova (2018), UNLV (1990), Virginia (2019), Baylor (2021)
