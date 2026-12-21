@@ -7,6 +7,17 @@ export const teamsUrl = league => `${ESPN_BASE}/${LEAGUES[league].espn}/teams?li
 export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
+const norm1 = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// ESPN writes the result of tied-on-the-day games in the notes: "North Carolina Courage win 3-2 on penalties",
+// "2nd Leg - Real Salt Lake win 3-2 on aggregate", "2nd Leg - Tied on aggregate - Colorado Rapids advance 3-1 on penalties"
+function namedWinner(labels) {
+  for (const l of labels) {
+    const m = /([A-Za-z0-9.'\u2019&\u00C0-\u024F ]+?)\s+(?:wins?|advances?)\s+\d+-\d+\s+on\s+(?:penalties|aggregate)/i.exec(String(l));
+    if (m && !/^(tied|level)/i.test(m[1].trim())) return m[1].trim();
+  }
+  return null;
+}
+
 function inferBestOf(cfg, text, year) {
   if (cfg.inferBestOf) return cfg.inferBestOf(text, year);
   if (/wild ?card/i.test(text)) return 3;
@@ -35,10 +46,23 @@ export function normalizeEvent(league, ev) {
     name: String(c.team?.displayName || c.team?.name || ''),
     score: Number(c.score),
     winner: c.winner === true,
+    shootout: c.shootoutScore != null ? Number(c.shootoutScore) : null,
     advance: c.advance === true,                                   // soccer: the team that goes through a two-legged tie
     aggregate: c.aggregateScore != null ? Number(c.aggregateScore) : null,
   }));
-  if (!teams.some(t => t.winner) && teams[0].score !== teams[1].score && !Number.isNaN(teams[0].score)) {
+  const named = namedWinner(labels);
+  if (cfg.format === 'soccer') {
+    // Old soccer records often carry no (or wrong) winner flag. Decide from the score, then the shootout, then the notes; ESPN's flag is the last resort.
+    const flagged = teams.find(t => t.winner) || null;
+    teams.forEach(t => { t.winner = false; });
+    const [a, b] = teams;
+    let w = null;
+    if (Number.isFinite(a.score) && Number.isFinite(b.score) && a.score !== b.score) w = a.score > b.score ? a : b;
+    else if (a.shootout != null && b.shootout != null && a.shootout !== b.shootout) w = a.shootout > b.shootout ? a : b;
+    else if (named) w = teams.find(t => norm1(t.name) === norm1(named)) || null;
+    if (!w) w = flagged;
+    if (w) w.winner = true;
+  } else if (!teams.some(t => t.winner) && teams[0].score !== teams[1].score && !Number.isNaN(teams[0].score)) {
     (teams[0].score > teams[1].score ? teams[0] : teams[1]).winner = true;
   }
 
@@ -67,6 +91,8 @@ export function normalizeEvent(league, ev) {
     startsAt: ev.date || comp.date,
     final: st.completed === true,
     seasonType,
+    slug,
+    named,
     labels,
     rawInfo: JSON.stringify({ season: ev.season, type: comp.type, notes: comp.notes, name: ev.name, seriesTitle: comp.series?.title, seriesSummary: comp.series?.summary }).slice(0, 600),
     postseason: seasonType === 3 || /post|playoff/i.test(slug) ||

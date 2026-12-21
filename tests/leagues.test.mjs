@@ -19,7 +19,9 @@ const mkDb = () => ({ leagues: {
 const find = (db, lk, abbr) => db.leagues[lk].teams.find(t => t.abbr === abbr);
 
 // ESPN-shaped event. type: season type (3 = postseason), winner: abbr or null (draw)
-function ev({ id, start, headline, a, b, winner = null, scoreA = 1, scoreB = 0, type = 3, slug, leg, advance, agg, series, aId, bId, aName, bName }) {
+function ev({ id, start, headline, a, b, winner = null, scoreA, scoreB, type = 3, slug, leg, advance, agg, series, aId, bId, aName, bName }) {
+  if (scoreA === undefined) scoreA = winner === a ? 2 : winner === b ? 0 : 1;
+  if (scoreB === undefined) scoreB = winner === b ? 2 : winner === a ? 0 : 1;
   return {
     id, date: start, name: headline, season: { year: 2024, type, slug: slug || (type === 3 ? 'postseason' : 'regular-season') },
     competitions: [{
@@ -49,7 +51,7 @@ test('MLS: a single knockout match: both teams appear, the winner advances, nobo
 
 test('MLS Cup: the winner gets the championship, the runner-up only the appearance', async () => {
   const db = mkDb();
-  const g = ev({ id: 'm2', start: '2024-12-08T01:00Z', headline: 'MLS Cup', a: 'aaa', b: 'ccc', winner: 'ccc', scoreA: 1, scoreB: 1, aId: 1, bId: 3 });   // won on penalties: ESPN flags the winner
+  const g = ev({ id: 'm2', start: '2024-12-08T01:00Z', headline: 'MLS Cup', slug: 'mls-cup', a: 'aaa', b: 'ccc', winner: 'ccc', scoreA: 1, scoreB: 1, aId: 1, bId: 3 });   // won on penalties: ESPN flags the winner
   await run(db, { [MLS(TODAY)]: { events: [g] } });
   assert.notEqual(find(db, 'mls', 'ccc').lastChampionship, null);
   assert.equal(find(db, 'mls', 'aaa').lastChampionship, null);
@@ -106,7 +108,7 @@ test('Soccer: a best-of-three round (ESPN gives series info) only clinches on th
 test('NWSL: the championship game crowns a champion; the semifinal does not', async () => {
   const db = mkDb();
   const semi = ev({ id: 'n1', start: '2024-11-17T01:00Z', headline: 'Semifinal', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 21, bId: 22 });
-  const final = ev({ id: 'n2', start: '2024-11-23T01:00Z', headline: 'NWSL Championship', a: 'aaa', b: 'bbb', winner: 'bbb', aId: 21, bId: 22 });
+  const final = ev({ id: 'n2', start: '2024-11-23T01:00Z', headline: 'NWSL Championship', slug: 'finals', a: 'aaa', b: 'bbb', winner: 'bbb', aId: 21, bId: 22 });
   const now = Date.parse('2024-11-23T05:00:00Z');
   const r = await runUpdate({ db, state: { processed: [], series: {} }, nowMs: now, rng, fetchJson: feed({ [scoreboardUrl('nwsl', etDate(now))]: { events: [final] }, [scoreboardUrl('nwsl', etDate(now - 864e5))]: { events: [semi] } }) });
   assert.equal(find(db, 'nwsl', 'aaa').lastChampionship, null);
@@ -128,7 +130,7 @@ test('WNBA: best-of-five Finals; the clincher is the title, earlier games are no
 test('Teams are matched by ESPN id first, then abbreviation, then name', async () => {
   const db = mkDb();
   find(db, 'mls', 'aaa').abbr = 'oldabbr';                         // abbreviation changed; id still matches
-  const g = ev({ id: 'i1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', a: 'zzz', b: 'ccc', winner: 'zzz', aId: 1, bId: 3 });
+  const g = ev({ id: 'i1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', slug: 'mls-cup', a: 'zzz', b: 'ccc', winner: 'zzz', aId: 1, bId: 3 });
   const { warnings } = await run(db, { [MLS(TODAY)]: { events: [g] } });
   assert.notEqual(find(db, 'mls', 'oldabbr').lastChampionship, null);
   assert.equal(warnings.filter(w => w.includes('not found')).length, 0);
@@ -137,7 +139,7 @@ test('Teams are matched by ESPN id first, then abbreviation, then name', async (
 test('A live result clears the "estimated" flag, because it carries a real end time', async () => {
   const db = mkDb();
   Object.assign(find(db, 'mls', 'aaa'), { lastAppearance: '2020-12-01T00:00:00Z', approx: ['lastAppearance', 'lastChampionship'] });
-  const g = ev({ id: 'a1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', a: 'aaa', b: 'ccc', winner: 'ccc', aId: 1, bId: 3 });   // aaa loses the final: only its appearance is refreshed
+  const g = ev({ id: 'a1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', slug: 'mls-cup', a: 'aaa', b: 'ccc', winner: 'ccc', aId: 1, bId: 3 });   // aaa loses the final: only its appearance is refreshed
   await run(db, { [MLS(TODAY)]: { events: [g] } });
   assert.deepEqual(find(db, 'mls', 'aaa').approx, ['lastChampionship']);       // only the field that was just refreshed is cleared
 });
@@ -189,7 +191,7 @@ const season = (year) => {                                          // two MLS p
   const d = (m, day) => `${year}-${m}-${day}`;
   return [
     ev({ id: `${year}a`, start: `${d('11', '28')}T01:00Z`, headline: 'Western Conference Final', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 1, bId: 2 }),
-    ev({ id: `${year}b`, start: `${d('12', '08')}T01:00Z`, headline: 'MLS Cup', a: 'aaa', b: 'ccc', winner: 'aaa', aId: 1, bId: 3 }),
+    ev({ id: `${year}b`, start: `${d('12', '08')}T01:00Z`, headline: 'MLS Cup', slug: 'mls-cup', a: 'aaa', b: 'ccc', winner: 'aaa', aId: 1, bId: 3 }),
   ];
 };
 const boardsFor = (year) => { const out = {}; for (const e of season(year)) out[scoreboardUrl('mls', e.date.slice(0, 10).replaceAll('-', ''))] = { events: season(year).filter(x => x.date.slice(0, 10) === e.date.slice(0, 10)) }; return out; };
@@ -330,7 +332,7 @@ test('Audit report shows every finished game vs counted ones, the last game of s
 
 test('Audit lists unmatched ESPN teams with their name and id so franchise moves can be decided', async () => {
   const db = mkDb();
-  const g = ev({ id: 'u1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', a: 'chv', b: 'ccc', winner: 'ccc', aId: 777, bId: 3, aName: 'Chivas USA' });
+  const g = ev({ id: 'u1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', slug: 'mls-cup', a: 'chv', b: 'ccc', winner: 'ccc', aId: 777, bId: 3, aName: 'Chivas USA' });
   const out = await runAudit({ db, fetchJson: feed({ [MLS('20241207')]: { events: [g] } }), years: [2024], nowMs: NOW, leagues: ['mls'] });
   assert.ok([...out.report.unknownTeams].some(t => t.includes('Chivas USA') && t.includes('777')));
 });
@@ -410,4 +412,95 @@ test('Sync teams on a big-four league only refreshes logos: no teams added, no d
   assert.equal(db.leagues.nfl.teams.length, 2);                // the unknown ESPN team was not added
   assert.equal(no.espnId, undefined);
   assert.match(lines[0], /refreshed 1 logo/);
+});
+
+// ---------------- Old soccer data: winners from the score, the shootout, or the notes ----------------
+test('Soccer: the score decides the winner even when ESPN\'s own winner flag is missing or wrong', async () => {
+  const db = mkDb();
+  const g = ev({ id: 'k1', start: '2024-12-07T01:00Z', headline: 'Team at Team', a: 'aaa', b: 'bbb', scoreA: 1, scoreB: 2, aId: 1, bId: 2, type: 8620, slug: 'western-conference-playoffs---final' });
+  g.competitions[0].competitors[0].winner = true;                     // ESPN flags the loser (seen in old MLS records)
+  await run(db, { [MLS(TODAY)]: { events: [g] } });
+  assert.notEqual(find(db, 'mls', 'bbb').lastSeriesWin, null);
+  assert.equal(find(db, 'mls', 'aaa').lastSeriesWin, null);
+});
+
+test('Soccer: a final level after extra time is decided by the shootout score (MLS Cup 2006)', async () => {
+  const db = mkDb();
+  const g = ev({ id: 'k2', start: '2024-12-07T01:00Z', headline: 'Houston at New England', a: 'aaa', b: 'bbb', scoreA: 1, scoreB: 1, aId: 1, bId: 2, type: 1426, slug: 'final' });
+  g.competitions[0].competitors[0].shootoutScore = 4; g.competitions[0].competitors[1].shootoutScore = 3;
+  await run(db, { [MLS(TODAY)]: { events: [g] } });
+  assert.notEqual(find(db, 'mls', 'aaa').lastChampionship, null);
+  assert.equal(find(db, 'mls', 'bbb').lastChampionship, null);
+});
+
+test('Soccer: with no flag and no shootout score, the winner named in the notes is used (NWSL 2016: "win 3-2 on penalties")', async () => {
+  const db = mkDb();
+  const g = ev({ id: 'k3', start: '2024-12-07T01:00Z', headline: 'AAA FC at BBB FC', a: 'aaa', b: 'bbb', scoreA: 2, scoreB: 2, aId: 21, bId: 22, type: 6799, slug: 'finals', aName: 'Washington Spirit', bName: 'North Carolina Courage' });
+  g.competitions[0].notes = [{ headline: 'North Carolina Courage win 3-2 on penalties' }];
+  await run(db, { [scoreboardUrl('nwsl', TODAY)]: { events: [g] } });
+  assert.notEqual(find(db, 'nwsl', 'bbb').lastChampionship, null);
+  assert.equal(find(db, 'nwsl', 'aaa').lastChampionship, null);
+});
+
+test('Two-legged tie: the team named as advancing on aggregate gets the series win, even if it lost the second leg', async () => {
+  const db = mkDb();
+  const g = ev({ id: 'k4', start: '2024-12-07T01:00Z', headline: '2nd Leg - AAA FC win 3-2 on aggregate', a: 'bbb', b: 'aaa', scoreA: 1, scoreB: 0, aId: 2, bId: 1, type: 3000, slug: 'eastern-conference-semifinals', aName: 'BBB FC', bName: 'AAA FC' });   // bbb won the match
+  await run(db, { [MLS(TODAY)]: { events: [g] } });
+  assert.notEqual(find(db, 'mls', 'aaa').lastSeriesWin, null);
+  assert.equal(find(db, 'mls', 'bbb').lastSeriesWin, null);
+});
+
+test('Backfill: if several games in a season are flagged as the title game, only the LAST one is; the others stay ordinary rounds', async () => {
+  const db = mkDb();
+  const mk = (id, day, slug, w) => ev({ id, start: `2013-11-${day}T23:00Z`, headline: 'Team at Team', a: 'aaa', b: 'bbb', winner: w, aId: 1, bId: 2, type: 4000, slug });
+  const games = [mk('t1', '02', 'final', 'aaa'), mk('t2', '09', 'final', 'bbb')];     // an earlier game wrongly carries the final slug
+  const out = await runAudit({ db, fetchJson: feed({ [MLS('20131102')]: { events: [games[0]] }, [MLS('20131109')]: { events: [games[1]] } }), years: [2013], nowMs: NOW, leagues: ['mls'] });
+  assert.deepEqual(out.report.coverage.mls[2013].champions, ['BBB FC']);
+});
+
+test('Backfill: seasons ESPN only labels "YYYY-playoffs" use the last game as the title game; unlabelled partial seasons are not guessed', async () => {
+  const mkGame = (id, date, slug, w) => ev({ id, start: `${date}T23:00Z`, headline: 'Team at Team', a: 'aaa', b: 'ccc', winner: w, aId: 1, bId: 3, type: 1602, slug });
+  const db = mkDb();
+  const out = await runAudit({ db, fetchJson: feed({ [MLS('20071110')]: { events: [mkGame('y1', '2007-11-10', '2007-playoffs', 'aaa')] }, [MLS('20071118')]: { events: [mkGame('y2', '2007-11-18', '2007-playoffs', 'ccc')] } }), years: [2007], nowMs: NOW, leagues: ['mls'] });
+  assert.deepEqual(out.report.coverage.mls[2007].champions, ['CCC FC']);
+  const db2 = mkDb();
+  const out2 = await runAudit({ db: db2, fetchJson: feed({ [MLS('20041031')]: { events: [mkGame('z1', '2004-10-31', 'eastern-conference-semi-finals', 'aaa')] } }), years: [2004], nowMs: NOW, leagues: ['mls'] });
+  assert.deepEqual(out2.report.coverage.mls[2004].champions, []);          // the final is missing from ESPN: left empty, never guessed
+});
+
+test('The "only match between the two conferences" rule is not used for old seasons (conferences were not strict brackets)', async () => {
+  const db = mkDb();
+  Object.assign(find(db, 'mls', 'aaa'), { division: 'Eastern Conference' }); Object.assign(find(db, 'mls', 'ccc'), { division: 'Western Conference' });
+  const g = ev({ id: 'q1', start: '2008-11-09T23:00Z', headline: 'Team at Team', a: 'aaa', b: 'ccc', winner: 'aaa', aId: 1, bId: 3, type: 2131, slug: 'conference-semifinals' });
+  const out = await runAudit({ db, fetchJson: feed({ [MLS('20081109')]: { events: [g] } }), years: [2008], nowMs: NOW, leagues: ['mls'] });
+  assert.deepEqual(out.report.coverage.mls[2008].champions, []);
+});
+
+// ---------------- Set a date by hand ----------------
+import { applyManualDate } from '../src/manual.mjs';
+import { etWallToIso } from '../src/time.mjs';
+
+test('Manual dates are entered in US Eastern time with daylight saving handled', () => {
+  assert.equal(etWallToIso('2004-11-14 17:30:15', () => 0), '2004-11-14T22:30:15Z');   // November: EST, UTC-5
+  assert.equal(etWallToIso('2022-07-04 20:00:00', () => 0), '2022-07-05T00:00:00Z');   // July: EDT, UTC-4
+  assert.match(etWallToIso('1998-11-01 17:15', () => 42), /^1998-11-01T22:15:42Z$/);    // seconds are random unless given
+  assert.throws(() => etWallToIso('Nov 14 2004', () => 0), /must look like/);
+  assert.throws(() => etWallToIso('2004-13-14 17:30', () => 0), /not valid/);
+});
+
+test('Set a date by hand: finds the team by name, accepts a clock key, flags estimates, can clear, refuses nonsense', () => {
+  const db = { leagues: { mls: { droughts: [{ key: 'championship', field: 'lastChampionship' }, { key: 'appearance', field: 'lastAppearance' }], teams: [{ id: 'mls-dc', abbr: 'dc', name: 'D.C. United', lastChampionship: null, lastAppearance: null }] } } };
+  const r = applyManualDate(db, { league: 'mls', team: 'd.c. united', field: 'championship', date: '2004-11-14 17:30', approx: true }, () => 7, Date.parse('2026-12-20T00:00:00Z'));
+  assert.equal(r.after, '2004-11-14T22:30:07Z');
+  assert.equal(db.leagues.mls.teams[0].lastChampionship, '2004-11-14T22:30:07Z');
+  assert.deepEqual(db.leagues.mls.teams[0].approx, ['lastChampionship']);
+  validateDb(db);
+  applyManualDate(db, { league: 'mls', team: 'D.C. United', field: 'lastChampionship', date: '2004-11-14 17:30:00', approx: false }, () => 7);
+  assert.equal(db.leagues.mls.teams[0].approx, undefined);                                   // an exact entry removes the estimate flag
+  applyManualDate(db, { league: 'mls', team: 'dc', field: 'championship', clear: true }, () => 0);
+  assert.equal(db.leagues.mls.teams[0].lastChampionship, null);
+  assert.throws(() => applyManualDate(db, { league: 'mls', team: 'Nobody FC', field: 'championship', date: '2004-11-14 17:30' }, () => 0), /No team/);
+  assert.throws(() => applyManualDate(db, { league: 'mls', team: 'dc', field: 'nonsense', date: '2004-11-14 17:30' }, () => 0), /not a clock/);
+  assert.throws(() => applyManualDate(db, { league: 'mls', team: 'dc', field: 'championship', date: '2030-01-01 12:00' }, () => 0, Date.parse('2026-12-20T00:00:00Z')), /future/);
+  assert.throws(() => applyManualDate(db, { league: 'xfl', team: 'dc', field: 'championship', date: '2004-11-14 17:30' }, () => 0), /Unknown league/);
 });

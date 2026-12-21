@@ -1,6 +1,7 @@
 // Command line entry point:
 //   node src/run.mjs update [--dry] [--force]
 //   node src/run.mjs sync-teams [--league wnba,mls,nwsl] [--status live|soon]
+//   node src/run.mjs set --league mls --team "D.C. United" --field championship --date "2004-11-14 17:30" [--approx] [--clear]
 //   node src/run.mjs audit [--league mls,wnba] [--from 1996 | --years 2025,2026] [--apply [--min-gap MINUTES] [--allow-estimates]]
 import fs from 'node:fs';
 import { randomInt } from 'node:crypto';
@@ -8,6 +9,7 @@ import { runUpdate } from './update.mjs';
 import { runAudit, renderReport } from './audit.mjs';
 import { runSync } from './sync.mjs';
 import { validateDb } from './validate.mjs';
+import { applyManualDate } from './manual.mjs';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const write = (p, o) => fs.writeFileSync(new URL(p, import.meta.url), JSON.stringify(o, null, 2) + '\n');
@@ -65,6 +67,15 @@ if (cmd === 'update') {
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
   console.log(md);
+} else if (cmd === 'set') {
+  try {
+    const db = read(DATA);
+    const r = applyManualDate(db, { league: (opt('--league') || '').toLowerCase(), team: opt('--team'), field: opt('--field'), date: opt('--date'), approx: flag('--approx'), clear: flag('--clear') }, rng, nowMs);
+    validateDb(db, nowMs);
+    db.updatedAt = new Date(nowMs).toISOString().replace(/\.\d+Z/, 'Z');
+    write(DATA, db);
+    console.log(`${r.team} ${r.field}: ${r.before} -> ${r.after}${flag('--approx') ? ' (time of day marked as an estimate)' : ''}`);
+  } catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
 } else if (cmd === 'audit') {
   const db = read(DATA);
   const thisYear = new Date(nowMs).getUTCFullYear();
@@ -80,6 +91,6 @@ if (cmd === 'update') {
   if (flag('--apply') && result.applied.length) { validateDb(db, nowMs); write(DATA, db); }
   console.log(md);
 } else {
-  console.log('usage: node src/run.mjs update [--dry] [--force] | sync-teams [--league a,b] [--status live|soon] | audit [--league a,b] [--from YEAR | --years Y1,Y2] [--apply] [--min-gap N] [--allow-estimates]');
+  console.log('usage: node src/run.mjs update [--dry] [--force] | set --league L --team T --field F --date "YYYY-MM-DD HH:MM" [--approx|--clear] | sync-teams [--league a,b] [--status live|soon] | audit [--league a,b] [--from YEAR | --years Y1,Y2] [--apply] [--min-gap N] [--allow-estimates]');
   process.exit(2);
 }

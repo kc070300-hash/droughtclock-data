@@ -75,16 +75,26 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
         if (y < cfg.finalIsLastGameBefore) g.isFinalRound = g.id === lastId[y] && count[y] >= (cfg.minPlayoffGames || 1);
       }
     }
+    // One title game per season: if several games were flagged, only the last one is the final; if none was flagged, maybe the last game is
+    {
+      const byYear = {};
+      for (const g of games) (byYear[new Date(g.startsAt).getUTCFullYear()] ||= []).push(g);
+      for (const list of Object.values(byYear)) {
+        const flagged = list.filter(g => g.isFinalRound);
+        if (flagged.length > 1) flagged.slice(0, -1).forEach(g => { g.isFinalRound = false; });
+        else if (!flagged.length && cfg.finalIsLastGameWhen && cfg.finalIsLastGameWhen.test(list[list.length - 1].slug || '')) list[list.length - 1].isFinalRound = true;
+      }
+    }
     const seen = new Set();
     for (const g of games) {
       if (seen.has(g.id)) continue; seen.add(g.id); report.games++;
       const year = new Date(g.startsAt).getUTCFullYear();
       const c = (cov[year] ||= newCov()); c.games++;
       heads[g.headline] = (heads[g.headline] || 0) + 1;
-      const result = evaluateGame(g, state, { trustSnapshot: false, crossGroup: gg => crossGroup(idx, gg) });
+      const result = evaluateGame(g, state, { trustSnapshot: false, crossGroup: gg => (year >= 2019 ? crossGroup(idx, gg) : undefined) });   // conference brackets were strict only from 2019
       if (!result) continue;
       c.last = { g, result };
-      if (result.champion) c.champions.push(g.teams.find(t => t.abbr === result.winner)?.name || result.winner);
+      if (result.champion) { c.champions.push(g.teams.find(t => t.abbr === result.winner)?.name || result.winner); (c.titleGames ||= []).push({ g, result }); }
       const endMs = Date.parse(g.startsAt) + cfg.typicalMinutes * MIN;
       const { changes, unknownDetail } = applyResult(blank, idx, g, result, endMs, { rng: () => 0, nowMs: Date.now() + 1e12 });
       unknownDetail.forEach(d => report.unknownTeams.add(`${league}:${d.abbr} (${d.name || '?'}, ESPN id ${d.id || '?'})`));
@@ -220,6 +230,11 @@ function coverageSection(report) {
         noChamp.map(y => { const { g, result } = years[y].last; return `| ${y} | ${etDay(g.startsAt)} | ${names(g)} | ${result.winner || 'draw'} / ${result.clinched ? 'yes' : 'no'} | ${short(g.labels.join(' ; '), 220)} |`; }).join('\n');
     }
     // Games in the window that were NOT counted as playoff games (the latest few, for the most recent years and for empty years)
+    const badYears = ys.filter(y => (years[y].champions || []).length > 1 && !(cfg.noPlayoffYears || []).includes(Number(y)));
+    if (badYears.length) {
+      block += `\n\n**Games flagged as the title game in seasons with more than one champion** (shows which rule misfired):\n| Year | Date | Game (score) | ESPN season label | Winner |\n|---|---|---|---|---|\n` +
+        badYears.flatMap(y => (years[y].titleGames || []).map(({ g, result }) => `| ${y} | ${etDay(g.startsAt)} | ${g.teams[0].name} ${g.teams[0].score}-${g.teams[1].score} ${g.teams[1].name} | ${g.slug} | ${result.winner} |`)).join('\n');
+    }
     const looks = new Set([...ys.slice(-3), ...ys.filter(y => years[y].finals && !years[y].games).slice(0, 2)]);
     const skippedLines = [];
     for (const y of [...looks].sort()) {

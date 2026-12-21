@@ -20,13 +20,14 @@ Cost: free (a public GitHub repository gets unlimited Actions minutes).
 
 ---
 
-## The four workflows (Actions tab)
+## The workflows (Actions tab)
 
 | Name | When it runs | What it does |
 |---|---|---|
 | **Update droughts** | by itself, every 5 minutes | Looks at today's and yesterday's games and restarts clocks |
 | **Sync teams (run by hand)** | when you add a league | Reads a league's teams, logos and conferences from ESPN into `droughts.json`. Never touches drought dates |
 | **Audit / backfill (run by hand)** | when you add a league, or to double-check | Replays past seasons and compares with the data. Can fix differences and fill in history |
+| **Set a date by hand (run by hand)** | when a fact is in no data feed | Sets or clears one team's date. You type US Eastern time, for example `2004-11-14 17:30`; it handles daylight saving, and can mark the time of day as an estimate |
 | *(the website)* | | Reads `data/droughts.json` from here |
 
 All of them share one queue, so they never collide. A long backfill pauses the 5-minute updates until it finishes,
@@ -94,8 +95,8 @@ Your fix sticks: the updater only ever moves a date *forward* and ignores any re
 | League | Source | Notes |
 |---|---|---|
 | NFL, MLB, NBA, NHL, WNBA | ESPN | Full history to the early 2000s; exact end times from ESPN's game clock |
-| MLS (from 2002), NWSL (from 2013) | ESPN | ESPN labels soccer playoff games with a season "slug" (for example `mls-cup`, `finals`), which is what the code reads |
-| MLS before 2002 | Not in ESPN | Only Chicago Fire's 1998 title matters; enter it by hand if the backfill leaves it empty |
+| MLS (from 2002), NWSL (from 2013) | ESPN | ESPN labels soccer playoff games with a season "slug" (for example `mls-cup`, `finals`), which is what the code reads. Winners come from the score, then the shootout, then ESPN's notes ("win 3-2 on penalties") |
+| MLS before 2002, and a few missing games | Not in ESPN | Chicago Fire's 1998 title and D.C. United's 2004 title (ESPN lacks the 2004 final): enter them with *Set a date by hand* |
 | European soccer leagues | Planned: ESPN, with the free `openfootball` dataset on GitHub as a backup | Titles are decided by the table, not playoffs |
 | IPL, NLL, some college sports | To be decided league by league | Each is first tried against ESPN with the audit; if ESPN falls short, another source gets its own small adapter |
 
@@ -118,5 +119,5 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (64 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (73 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).

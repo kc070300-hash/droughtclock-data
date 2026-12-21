@@ -13,6 +13,7 @@
 //   firstSeason: first year the audit looks at; noPlayoffYears: years with no playoffs at all
 //   finalWhenCrossGroup: the title game is the only playoff game between teams from different conferences (MLS)
 //   postseasonSlug / finalSlug: ESPN's season "slug" says which phase a soccer game belongs to; these patterns pick out playoff and title games
+//   finalIsLastGameWhen: when a season has no game with a title-game slug, the last game counts as the title game if its slug matches this
 //   finalIsLastGameBefore / minPlayoffGames: for old seasons whose rounds are not labelled, the title game is the last game of the season (backfill only)
 //   hiddenTeams: teams kept in the data but kept off the site (set by "Sync teams")
 //   meta:        what "Sync teams" writes into droughts.json for a league that is new to the data file
@@ -52,10 +53,11 @@ export const LEAGUES = {
   },
   mls: {
     name: 'MLS', espn: 'soccer/usa.1', format: 'soccer', defaultBestOf: null,
-    finalRound: /\bmls cup\b/i, finalWhenCrossGroup: true, exclude: /all-star|skills/i,
+    finalRound: /(?!)/, finalWhenCrossGroup: true, exclude: /all-star|skills/i,
     // ESPN gives soccer games odd numeric season types; the phase name is in the season "slug" (regular-season, mls-cup, western-conference-playoffs---final ...)
     postseasonSlug: /playoff|final|semifinal|quarterfinal|round-one|knockout|wild-?card|first-round|second-round|mls-cup|conference/i,
-    finalSlug: /^(mls-cup|final|finals)$/i,
+    finalSlug: /^(mls-cup|mls-cup-final|final|finals|championship)$/i,
+    finalIsLastGameWhen: /^\d{4}-playoffs$/i,        // seasons ESPN labels only "2007-playoffs": the last game is the MLS Cup
     postseasonHint: /round one|wild card|conference (semi)?finals?|eastern conference|western conference|mls cup|playoff/i,
     typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-31']],
     meta: {

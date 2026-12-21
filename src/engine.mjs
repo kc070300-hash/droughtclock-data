@@ -69,7 +69,8 @@ function evaluateSoccer(game, state, opts, teams, flagged) {
   } else if (game.leg === 2) {                        // second leg: decides who goes through
     const [a, b] = game.teams;
     const byAgg = a.aggregate != null && b.aggregate != null && a.aggregate !== b.aggregate ? (a.aggregate > b.aggregate ? a : b) : null;
-    const adv = game.teams.find(t => t.advance) || byAgg || flagged;
+    const byName = game.named ? game.teams.find(t => norm(t.name) === norm(game.named)) : null;
+    const adv = game.teams.find(t => t.advance) || byName || byAgg || flagged;
     if (adv) { setWinner(adv); res.clinched = true; }
   } else if (flagged) {                               // single knockout match (penalty winners are flagged by ESPN too)
     setWinner(flagged); res.clinched = true;
