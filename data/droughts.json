@@ -2590,7 +2590,10 @@
           "name": "Arsenal",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "2026-05-19T20:15:26Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-avl",
@@ -2599,7 +2602,10 @@
           "name": "Aston Villa",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1981-05-01T15:00:24Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-bre",
@@ -2626,7 +2632,10 @@
           "name": "Chelsea",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "2017-05-12T15:45:23Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-cov",
@@ -2653,7 +2662,10 @@
           "name": "Everton",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1987-05-01T15:00:32Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-ful",
@@ -2680,7 +2692,10 @@
           "name": "Ipswich Town",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1962-05-01T15:00:47Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-lee",
@@ -2689,7 +2704,10 @@
           "name": "Leeds United",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1992-05-01T15:00:00Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-liv",
@@ -2698,7 +2716,10 @@
           "name": "Liverpool",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "2025-04-27T17:15:23Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-mnc",
@@ -2707,7 +2728,10 @@
           "name": "Manchester City",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "2024-05-19T16:45:05Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-man",
@@ -2716,7 +2740,10 @@
           "name": "Manchester United",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "2013-04-22T15:45:33Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-new",
@@ -2725,7 +2752,10 @@
           "name": "Newcastle United",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1927-05-01T15:00:52Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-nfo",
@@ -2734,7 +2764,10 @@
           "name": "Nottingham Forest",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1978-05-01T15:00:27Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-sun",
@@ -2743,7 +2776,10 @@
           "name": "Sunderland",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1936-05-01T15:00:25Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "epl-tot",
@@ -2752,7 +2788,10 @@
           "name": "Tottenham Hotspur",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
           "division": "2026-27 English Premier League",
-          "lastChampionship": null
+          "lastChampionship": "1961-05-01T15:00:12Z",
+          "approx": [
+            "lastChampionship"
+          ]
         }
       ]
     },
@@ -2795,7 +2834,10 @@
           "name": "Athletic Club",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "1984-05-01T15:00:27Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-atm",
@@ -2804,7 +2846,10 @@
           "name": "Atlético Madrid",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "2021-05-22T16:45:27Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-bar",
@@ -2813,7 +2858,10 @@
           "name": "Barcelona",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "2026-05-10T19:45:21Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-cel",
@@ -2912,7 +2960,10 @@
           "name": "Real Betis",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "1935-05-01T15:00:09Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-rma",
@@ -2921,7 +2972,10 @@
           "name": "Real Madrid",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "2024-05-04T17:15:21Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-rso",
@@ -2930,7 +2984,10 @@
           "name": "Real Sociedad",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "1982-05-01T15:00:25Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-sev",
@@ -2939,7 +2996,10 @@
           "name": "Sevilla",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "1946-05-01T15:00:37Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-val",
@@ -2948,7 +3008,10 @@
           "name": "Valencia",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
           "division": "2026-27 LALIGA",
-          "lastChampionship": null
+          "lastChampionship": "2004-05-09T14:45:11Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "laliga-vil",
@@ -3000,7 +3063,10 @@
           "name": "Bayer Leverkusen",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "2024-04-14T16:15:45Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-mun",
@@ -3009,7 +3075,10 @@
           "name": "Bayern Munich",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "2026-04-19T16:15:27Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-dor",
@@ -3018,7 +3087,10 @@
           "name": "Borussia Dortmund",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "2012-04-21T14:45:51Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-bmg",
@@ -3027,7 +3099,10 @@
           "name": "Borussia Mönchengladbach",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "1977-05-20T15:00:24Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-sge",
@@ -3036,7 +3111,10 @@
           "name": "Eintracht Frankfurt",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "1959-06-15T15:00:05Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-fca",
@@ -3054,7 +3132,10 @@
           "name": "FC Cologne",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "1978-05-20T15:00:10Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-hsv",
@@ -3063,7 +3144,10 @@
           "name": "Hamburg SV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "1983-05-20T15:00:05Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-m05",
@@ -3117,7 +3201,10 @@
           "name": "Schalke 04",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "1958-06-15T15:00:56Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-tsg",
@@ -3135,7 +3222,10 @@
           "name": "VfB Stuttgart",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "2007-05-19T14:45:51Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "bundesliga-svw",
@@ -3144,7 +3234,10 @@
           "name": "Werder Bremen",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
           "division": "2026-27 German Bundesliga",
-          "lastChampionship": null
+          "lastChampionship": "2004-05-08T14:45:33Z",
+          "approx": [
+            "lastChampionship"
+          ]
         }
       ]
     },
@@ -3178,7 +3271,10 @@
           "name": "AC Milan",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2022-05-22T16:45:49Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-roma",
@@ -3187,7 +3283,10 @@
           "name": "AS Roma",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2001-06-17T14:45:23Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-ata",
@@ -3205,7 +3304,10 @@
           "name": "Bologna",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "1964-05-20T15:00:47Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-cag",
@@ -3214,7 +3316,10 @@
           "name": "Cagliari",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "1970-05-20T15:00:45Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-como",
@@ -3232,7 +3337,10 @@
           "name": "Fiorentina",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "1969-05-20T15:00:26Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-fro",
@@ -3250,7 +3358,10 @@
           "name": "Genoa",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "1924-06-01T15:00:22Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-int",
@@ -3259,7 +3370,10 @@
           "name": "Internazionale",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2026-05-03T19:30:18Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-juv",
@@ -3268,7 +3382,10 @@
           "name": "Juventus",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2020-07-26T20:30:33Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-laz",
@@ -3277,7 +3394,10 @@
           "name": "Lazio",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2000-05-14T14:45:36Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-lec",
@@ -3304,7 +3424,10 @@
           "name": "Napoli",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "2025-05-23T19:30:01Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-par",
@@ -3331,7 +3454,10 @@
           "name": "Torino",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
           "division": "2026-2027 Italian Serie A",
-          "lastChampionship": null
+          "lastChampionship": "1976-05-20T15:00:21Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "seriea-udi",
@@ -3392,7 +3518,10 @@
           "name": "AS Monaco",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "2017-05-17T14:45:15Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-ang",
@@ -3437,7 +3566,10 @@
           "name": "Lens",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "1998-05-09T14:45:08Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-lill",
@@ -3446,7 +3578,10 @@
           "name": "Lille",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "2021-05-23T19:45:04Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-lor",
@@ -3464,7 +3599,10 @@
           "name": "Lyon",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "2008-05-17T14:45:24Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-olm",
@@ -3473,7 +3611,10 @@
           "name": "Marseille",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "2010-05-05T14:45:02Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-nice",
@@ -3482,7 +3623,10 @@
           "name": "Nice",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "1959-05-15T15:00:45Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-par",
@@ -3500,7 +3644,10 @@
           "name": "Paris Saint-Germain",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "2026-05-13T19:45:53Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-ren",
@@ -3518,7 +3665,10 @@
           "name": "Strasbourg",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
           "division": "French Ligue 1 2026-27",
-          "lastChampionship": null
+          "lastChampionship": "1979-05-15T15:00:08Z",
+          "approx": [
+            "lastChampionship"
+          ]
         },
         {
           "id": "ligue1-tou",
