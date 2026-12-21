@@ -1626,7 +1626,7 @@
       "short": "WNBA",
       "group": "us-pro",
       "layout": "cards",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -1853,7 +1853,7 @@
       "short": "MLS",
       "group": "us-pro",
       "layout": "cards",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -2299,7 +2299,7 @@
       "short": "NWSL",
       "group": "us-pro",
       "layout": "cards",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
