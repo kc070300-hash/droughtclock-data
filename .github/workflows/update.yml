@@ -2,14 +2,15 @@ name: Update droughts
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
-  workflow_dispatch:
+    - cron: '*/5 * * * *'      # every 5 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:            # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
 
+# All workflows that change the data share this group so they never collide (they queue instead)
 concurrency:
-  group: droughts-update
+  group: droughts-data
   cancel-in-progress: false
 
 jobs:
