@@ -1,7 +1,8 @@
 # Sync teams
 
-- epl: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
-- laliga: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
-- bundesliga: created league, 18 teams from ESPN (18 added, 0 updated), conferences found for 18
-- seriea: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
-- ligue1: created league, 18 teams from ESPN (18 added, 0 updated), conferences found for 18
+- epl: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; status is now "live"
+- laliga: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; status is now "live"
+- bundesliga: 18 teams from ESPN (0 added, 0 updated), conferences found for 18; status is now "live"
+- seriea: 20 teams from ESPN (0 added, 0 updated), conferences found for 20; status is now "live"
+- ligue1: 18 teams from ESPN (0 added, 0 updated), conferences found for 18; status is now "live"
+- titles: 0 club(s) given their last league title from the saved history
