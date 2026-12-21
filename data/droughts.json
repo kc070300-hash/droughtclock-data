@@ -1620,6 +1620,830 @@
           "lastAppearance": "2026-06-15T02:58:49Z"
         }
       ]
+    },
+    "wnba": {
+      "name": "Women's National Basketball Association",
+      "short": "WNBA",
+      "group": "us-pro",
+      "layout": "cards",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last WNBA Championship",
+          "clockLabel": "Since Last WNBA Championship",
+          "thresholds": [
+            730,
+            2190,
+            3650
+          ],
+          "featuredYears": 10
+        },
+        {
+          "key": "seriesWin",
+          "field": "lastSeriesWin",
+          "icon": "🎯",
+          "label": "Last Playoff Series Win",
+          "clockLabel": "Since Last Playoff Series Win",
+          "thresholds": [
+            365,
+            1460,
+            null
+          ],
+          "featuredYears": 6,
+          "short": "Series Win"
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "📅",
+          "label": "Last Playoff Appearance",
+          "clockLabel": "Since Last Playoff Appearance",
+          "thresholds": [
+            365,
+            1095,
+            null
+          ],
+          "featuredYears": 4
+        }
+      ],
+      "teams": [
+        {
+          "id": "wnba-atl",
+          "abbr": "atl",
+          "espnId": "20",
+          "name": "Atlanta Dream",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/atl.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-chi",
+          "abbr": "chi",
+          "espnId": "19",
+          "name": "Chicago Sky",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/chi.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-dal",
+          "abbr": "dal",
+          "espnId": "3",
+          "name": "Dallas Wings",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/dal.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-gs",
+          "abbr": "gs",
+          "espnId": "129689",
+          "name": "Golden State Valkyries",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/gs.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-hou",
+          "abbr": "hou",
+          "espnId": "4",
+          "name": "Houston Comets",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/hou.png",
+          "division": "WNBA",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-ind",
+          "abbr": "ind",
+          "espnId": "5",
+          "name": "Indiana Fever",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/ind.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-lv",
+          "abbr": "lv",
+          "espnId": "17",
+          "name": "Las Vegas Aces",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/lv.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-la",
+          "abbr": "la",
+          "espnId": "6",
+          "name": "Los Angeles Sparks",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/la.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-min",
+          "abbr": "min",
+          "espnId": "8",
+          "name": "Minnesota Lynx",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/min.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-ny",
+          "abbr": "ny",
+          "espnId": "9",
+          "name": "New York Liberty",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/ny.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-phx",
+          "abbr": "phx",
+          "espnId": "11",
+          "name": "Phoenix Mercury",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/phx.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-por",
+          "abbr": "por",
+          "espnId": "132052",
+          "name": "Portland Fire",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/por.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-sea",
+          "abbr": "sea",
+          "espnId": "14",
+          "name": "Seattle Storm",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/sea.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-tor",
+          "abbr": "tor",
+          "espnId": "131935",
+          "name": "Toronto Tempo",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/tor.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "wnba-wsh",
+          "abbr": "wsh",
+          "espnId": "16",
+          "name": "Washington Mystics",
+          "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/wsh.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        }
+      ]
+    },
+    "mls": {
+      "name": "Major League Soccer",
+      "short": "MLS",
+      "group": "us-pro",
+      "layout": "cards",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last MLS Cup",
+          "clockLabel": "Since Last MLS Cup",
+          "thresholds": [
+            730,
+            2190,
+            3650
+          ],
+          "featuredYears": 10
+        },
+        {
+          "key": "seriesWin",
+          "field": "lastSeriesWin",
+          "icon": "🎯",
+          "label": "Last Playoff Round Win",
+          "clockLabel": "Since Last Playoff Round Win",
+          "thresholds": [
+            365,
+            1460,
+            null
+          ],
+          "featuredYears": 6,
+          "short": "Round Win"
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "📅",
+          "label": "Last Playoff Appearance",
+          "clockLabel": "Since Last Playoff Appearance",
+          "thresholds": [
+            365,
+            1095,
+            null
+          ],
+          "featuredYears": 4
+        }
+      ],
+      "teams": [
+        {
+          "id": "mls-atl",
+          "abbr": "atl",
+          "espnId": "18418",
+          "name": "Atlanta United FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18418.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-atx",
+          "abbr": "atx",
+          "espnId": "20906",
+          "name": "Austin FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20906.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-mtl",
+          "abbr": "mtl",
+          "espnId": "9720",
+          "name": "CF Montréal",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9720.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-clt",
+          "abbr": "clt",
+          "espnId": "21300",
+          "name": "Charlotte FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-chi",
+          "abbr": "chi",
+          "espnId": "182",
+          "name": "Chicago Fire FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/182.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-col",
+          "abbr": "col",
+          "espnId": "184",
+          "name": "Colorado Rapids",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/184.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-clb",
+          "abbr": "clb",
+          "espnId": "183",
+          "name": "Columbus Crew",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/183.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-dc",
+          "abbr": "dc",
+          "espnId": "193",
+          "name": "D.C. United",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/193.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-cin",
+          "abbr": "cin",
+          "espnId": "18267",
+          "name": "FC Cincinnati",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-dal",
+          "abbr": "dal",
+          "espnId": "185",
+          "name": "FC Dallas",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/185.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-hou",
+          "abbr": "hou",
+          "espnId": "6077",
+          "name": "Houston Dynamo FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6077.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-mia",
+          "abbr": "mia",
+          "espnId": "20232",
+          "name": "Inter Miami CF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-la",
+          "abbr": "la",
+          "espnId": "187",
+          "name": "LA Galaxy",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/187.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-lafc",
+          "abbr": "lafc",
+          "espnId": "18966",
+          "name": "LAFC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18966.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-min",
+          "abbr": "min",
+          "espnId": "17362",
+          "name": "Minnesota United FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17362.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-nsh",
+          "abbr": "nsh",
+          "espnId": "18986",
+          "name": "Nashville SC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18986.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-ne",
+          "abbr": "ne",
+          "espnId": "189",
+          "name": "New England Revolution",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-nyc",
+          "abbr": "nyc",
+          "espnId": "17606",
+          "name": "New York City FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17606.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-orl",
+          "abbr": "orl",
+          "espnId": "12011",
+          "name": "Orlando City SC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12011.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-phi",
+          "abbr": "phi",
+          "espnId": "10739",
+          "name": "Philadelphia Union",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-por",
+          "abbr": "por",
+          "espnId": "9723",
+          "name": "Portland Timbers",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9723.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-rsl",
+          "abbr": "rsl",
+          "espnId": "4771",
+          "name": "Real Salt Lake",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4771.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-rbny",
+          "abbr": "rbny",
+          "espnId": "190",
+          "name": "Red Bull New York",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/190.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-sd",
+          "abbr": "sd",
+          "espnId": "22529",
+          "name": "San Diego FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22529.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-sj",
+          "abbr": "sj",
+          "espnId": "191",
+          "name": "San Jose Earthquakes",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-sea",
+          "abbr": "sea",
+          "espnId": "9726",
+          "name": "Seattle Sounders FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9726.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-skc",
+          "abbr": "skc",
+          "espnId": "186",
+          "name": "Sporting Kansas City",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/186.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-stl",
+          "abbr": "stl",
+          "espnId": "21812",
+          "name": "St. Louis CITY SC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-tor",
+          "abbr": "tor",
+          "espnId": "7318",
+          "name": "Toronto FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
+          "division": "Eastern Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "mls-van",
+          "abbr": "van",
+          "espnId": "9727",
+          "name": "Vancouver Whitecaps",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+          "division": "Western Conference",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        }
+      ]
+    },
+    "nwsl": {
+      "name": "National Women's Soccer League",
+      "short": "NWSL",
+      "group": "us-pro",
+      "layout": "cards",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last NWSL Championship",
+          "clockLabel": "Since Last NWSL Championship",
+          "thresholds": [
+            730,
+            2190,
+            3650
+          ],
+          "featuredYears": 8
+        },
+        {
+          "key": "seriesWin",
+          "field": "lastSeriesWin",
+          "icon": "🎯",
+          "label": "Last Playoff Round Win",
+          "clockLabel": "Since Last Playoff Round Win",
+          "thresholds": [
+            365,
+            1460,
+            null
+          ],
+          "featuredYears": 5,
+          "short": "Round Win"
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "📅",
+          "label": "Last Playoff Appearance",
+          "clockLabel": "Since Last Playoff Appearance",
+          "thresholds": [
+            365,
+            1095,
+            null
+          ],
+          "featuredYears": 4
+        }
+      ],
+      "teams": [
+        {
+          "id": "nwsl-la",
+          "abbr": "la",
+          "espnId": "21422",
+          "name": "Angel City FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21422.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-bay",
+          "abbr": "bay",
+          "espnId": "22187",
+          "name": "Bay FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22187.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-bos",
+          "abbr": "bos",
+          "espnId": "131562",
+          "name": "Boston Legacy FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131562.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-chi",
+          "abbr": "chi",
+          "espnId": "15360",
+          "name": "Chicago Stars FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15360.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-den",
+          "abbr": "den",
+          "espnId": "131563",
+          "name": "Denver Summit FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131563.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-gfc",
+          "abbr": "gfc",
+          "espnId": "15364",
+          "name": "Gotham FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15364.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-hou",
+          "abbr": "hou",
+          "espnId": "17346",
+          "name": "Houston Dash",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17346.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-kc",
+          "abbr": "kc",
+          "espnId": "20907",
+          "name": "Kansas City Current",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20907.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-nc",
+          "abbr": "nc",
+          "espnId": "15366",
+          "name": "North Carolina Courage",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15366.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-orl",
+          "abbr": "orl",
+          "espnId": "18206",
+          "name": "Orlando Pride",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18206.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-por",
+          "abbr": "por",
+          "espnId": "15362",
+          "name": "Portland Thorns FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15362.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-lou",
+          "abbr": "lou",
+          "espnId": "20905",
+          "name": "Racing Louisville FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20905.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-sd",
+          "abbr": "sd",
+          "espnId": "21423",
+          "name": "San Diego Wave FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21423.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-sea",
+          "abbr": "sea",
+          "espnId": "15363",
+          "name": "Seattle Reign FC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15363.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-uta",
+          "abbr": "uta",
+          "espnId": "19141",
+          "name": "Utah Royals",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19141.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "nwsl-was",
+          "abbr": "was",
+          "espnId": "15365",
+          "name": "Washington Spirit",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15365.png",
+          "division": "NWSL Regular Season",
+          "lastChampionship": null,
+          "lastSeriesWin": null,
+          "lastAppearance": null
+        }
+      ]
     }
   }
 }
