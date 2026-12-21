@@ -1,5 +1,7 @@
 # Sync teams
 
-- wnba: 15 teams from ESPN (0 added, 0 updated), conferences found for 15; kept off the site: Houston Comets; status is now "live"
-- mls: 30 teams from ESPN (0 added, 0 updated), conferences found for 30; status is now "live"
-- nwsl: 16 teams from ESPN (0 added, 0 updated), conferences found for 16; status is now "live"
+- epl: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
+- laliga: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
+- bundesliga: created league, 18 teams from ESPN (18 added, 0 updated), conferences found for 18
+- seriea: created league, 20 teams from ESPN (20 added, 0 updated), conferences found for 20
+- ligue1: created league, 18 teams from ESPN (18 added, 0 updated), conferences found for 18
