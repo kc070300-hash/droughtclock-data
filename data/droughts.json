@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T00:01:44Z",
+  "updatedAt": "2026-12-21T02:20:45Z",
   "leagues": {
     "nfl": {
       "name": "NFL",
@@ -1999,11 +1999,12 @@
           "name": "D.C. United",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/193.png",
           "division": "Eastern Conference",
-          "lastChampionship": null,
+          "lastChampionship": "2004-11-14T22:30:49Z",
           "lastSeriesWin": "2015-10-29T01:37:52Z",
           "lastAppearance": "2019-10-19T23:55:23Z",
           "approx": [
-            "lastAppearance"
+            "lastAppearance",
+            "lastChampionship"
           ]
         },
         {
