@@ -121,7 +121,7 @@ test('Audit: each season shows how many tournament games were found against how 
   const fj = async url => { if (url.includes('dates=20240408')) return { events: [lastDay] }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
   const out = await runAudit({ db, fetchJson: fj, years: [2024], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'] });
   const md = renderReport(out, { nowMs: Date.parse('2026-12-20T00:00:00Z'), years: [2024], leagues: ['ncaab'] });
-  assert.match(md, /\| 2024 \|[^|]*\| 1 \(expect 67\) \|.*UConn Huskies.*expected about 67 tournament games, found 1/);
+  assert.match(md, /\| 2024 \|[^|]*\| 1 \(expect 67\) \|.*UConn Huskies.*expected 67 tournament games, found 1/);
   assert.ok(out.report.coverage.ncaab[2024].champions.includes('UConn Huskies'));
 });
 test('Audit: old seasons whose rounds are labelled loosely use the last game of the tournament as the title game', async () => {
@@ -141,9 +141,9 @@ test('Sync: 365-style team list becomes programs with their conference and schoo
   const db = { updatedAt: '2026-12-20T00:00:00Z', leagues: {} };
   const { lines } = await runSync({ db, fetchJson: async u => (u === teamsUrl('ncaab') ? teams : u === standingsUrl('ncaab') ? standings : (() => { throw new Error('404'); })()), leagues: ['ncaab'] });
   const L = db.leagues.ncaab;
-  assert.equal(L.status, 'soon'); assert.equal(L.droughts.length, 2); assert.equal(L.teams.length, 3);
+  assert.equal(L.status, 'soon'); assert.equal(L.droughts.length, 2); assert.equal(L.teams.length, 4);          // 3 from ESPN + Saint Francis from the config
   assert.deepEqual([L.teams[0].division, L.teams[0].school, L.teams[1].school], ['Atlantic Coast Conference', 'Duke', 'UConn']);
-  assert.equal(new Set(L.teams.map(t => t.id)).size, 3);
+  assert.equal(new Set(L.teams.map(t => t.id)).size, 4);
   assert.match(lines.join(' '), /created league/);
   validateDb(db);
 });
@@ -212,4 +212,39 @@ test('Audit: in a short season, tournament-looking games that were not counted a
   const out = await runAudit({ db, fetchJson: fj, years: [2017], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'] });
   const md = renderReport(out, { nowMs: Date.parse('2026-12-20T00:00:00Z'), years: [2017], leagues: ['ncaab'] });
   assert.match(md, /Games ESPN returned in short seasons that were NOT counted[\s\S]*Some unfamiliar label/);
+});
+
+// ---------------- after the first real audit ----------------
+test('Audit: a saved-list ESTIMATE that is newer than the game is replaced by the better estimate; a value that is not an estimate is never guessed over', async () => {
+  const db = mkDb(); const duke = T(db, 'duke'), pur = T(db, 'pur'), msu = T(db, 'msu');
+  duke.lastAppearance = '2024-03-20T00:00:00Z'; duke.approx = ['lastAppearance'];          // a guess from the saved list
+  pur.lastAppearance = '2024-03-20T00:00:00Z';                                             // real (entered by hand): its game is not in this replay
+  const g = cev({ id: 1, date: '2024-03-16T23:00:00Z', headline: "Men's Basketball Championship - East Region - 1st Round", a: 'DUKE', b: 'MSU', aId: 150, bId: 127, aName: 'Duke Blue Devils', bName: 'Michigan State Spartans', sa: 70, sb: 60 });
+  const fj = async url => { if (url.includes('dates=20240316')) return { events: [g] }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  await runAudit({ db, fetchJson: fj, years: [2024], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'], apply: true, allowEstimates: true });
+  assert.equal(duke.lastAppearance.slice(0, 10), '2024-03-17');                             // the guess became the game's estimated end (23:00 UTC + 130 minutes)
+  assert.deepEqual(duke.approx, ['lastAppearance']);                                        // and is still marked as an estimate
+  assert.equal(msu.lastAppearance.slice(0, 10), '2024-03-17');                              // the opponent was empty: filled with the same stamp
+  assert.equal(pur.lastAppearance, '2024-03-20T00:00:00Z');                                 // not guessed over
+});
+test('Audit: games ESPN is known to lack are not flagged; any OTHER shortfall still is', async () => {
+  const db = mkDb(); const NOWX = Date.parse('2026-12-20T00:00:00Z');
+  const g = (id, y) => cev({ id, date: `${y}-03-21T23:00:00Z`, headline: "Men's Basketball Championship - East Region - 1st Round", a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers' });
+  const events = (y, n) => Array.from({ length: n }, (_, i) => cev({ id: `${y}${i}`, date: `${y}-03-21T23:00:00Z`, headline: "Men's Basketball Championship - East Region - 1st Round", a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers' }));
+  const fj = async url => { if (url.includes('dates=20170321')) return { events: events(2017, 65) }; if (url.includes('dates=20180321')) return { events: events(2018, 65) }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  const out = await runAudit({ db, fetchJson: fj, years: [2017, 2018], nowMs: NOWX, leagues: ['ncaab'] });
+  const md = renderReport(out, { nowMs: NOWX, years: [2017, 2018], leagues: ['ncaab'] });
+  assert.match(md, /\| 2017 \|[^|]*\| 65 \(expect 67, ESPN lacks 2\) \|(?![^\n]*expected 6)/);   // 65 found, 2 known to be missing: fine
+  assert.match(md, /\| 2018 \|[^|]*\| 65 \(expect 67\) \|[^\n]*expected 67 tournament games, found 65/);   // an unexplained shortfall is flagged
+});
+test('Sync: a Division I program missing from ESPN\'s team list but named in its games is added from the config', async () => {
+  const mk = (id, abbr, name, loc) => ({ team: { id, abbreviation: abbr, displayName: name, location: loc, logos: [{ href: 'x' }] } });
+  const teams = { sports: [{ leagues: [{ teams: [mk('150', 'DUKE', 'Duke Blue Devils', 'Duke')] }] }] };
+  const db = { updatedAt: '2026-12-20T00:00:00Z', leagues: {} };
+  await runSync({ db, fetchJson: async u => (u === teamsUrl('ncaab') ? teams : u === standingsUrl('ncaab') ? { children: [] } : (() => { throw new Error('404'); })()), leagues: ['ncaab'] });
+  const sf = db.leagues.ncaab.teams.find(t => t.espnId === '2598');
+  assert.deepEqual([sf.name, sf.school, sf.division], ['Saint Francis Red Wolves', 'Saint Francis', 'Northeast Conference']);
+  await runSync({ db, fetchJson: async u => (u === teamsUrl('ncaab') ? teams : u === standingsUrl('ncaab') ? { children: [] } : (() => { throw new Error('404'); })()), leagues: ['ncaab'] });
+  assert.equal(db.leagues.ncaab.teams.filter(t => t.espnId === '2598').length, 1);      // not added twice
+  validateDb(db);
 });

@@ -139,7 +139,12 @@ export const LEAGUES = {
     // Old seasons label the rounds loosely: the title game is the last game of the tournament (only trusted when most of the tournament is there)
     finalIsLastGameBefore: 2010, minPlayoffGames: 60,
     // 63 games (64 teams) 1985-2000, 65 with the 2001-2010 opening-round game, 67 since the First Four (2011). Used to spot missing coverage in the audit.
-    expectedGames: y => (y === 2020 ? 0 : y === 2021 ? 66 : y >= 2011 ? 67 : y >= 2001 ? 64 : y >= 1985 ? 63 : null), expectedTolerance: 1,   // 2001-2010: 65 teams = 64 games; 2021: VCU forfeited
+    expectedGames: y => (y === 2020 ? 0 : y === 2021 ? 66 : y >= 2011 ? 67 : y >= 2001 ? 64 : y >= 1985 ? 63 : null), expectedTolerance: 0,
+    // Games the NCAA played that ESPN does not have: the play-in game of 2002-2008, and two First Four games in 2017. (The official list covers the teams involved.)
+    espnMissing: { 2002: 1, 2003: 1, 2004: 1, 2005: 1, 2006: 1, 2007: 1, 2008: 1, 2017: 2 },
+    knownGaps: { 2013: "the NCAA vacated Louisville's 2013 title, so no champion is recorded for that year" },
+    // A current Division I program that ESPN's team list leaves out (it plays in the tournament, so its games name it)
+    extraTeams: [{ id: '2598', abbr: 'sfpa', name: 'Saint Francis Red Wolves', location: 'Saint Francis', conference: 'Northeast Conference', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2598.png' }],   // 2001-2010: 65 teams = 64 games; 2021: VCU forfeited
     // ESPN has no games for 2001 and only the Sweet 16 onward for 1985-2000: older appearances come from the NCAA's official list instead
     partialCoverageThrough: 2001, partialNote: 'ESPN is incomplete before 2002 (no 2001 games; only the Sweet 16 onward before that). Appearances for these years come from the NCAA list',
     vacatedTitles: { 2013: 'Louisville' },          // the NCAA vacated Louisville's 2013 title: it counts as an appearance, not a championship
@@ -150,7 +155,7 @@ export const LEAGUES = {
     // names in the NCAA list that ESPN spells differently ("location" in ESPN's team data)
     schoolAliases: { 'Miami (FL)': ['Miami'], 'UMass': ['Massachusetts'], 'Cal Baptist': ['California Baptist'], 'IU Indy': ['IU Indianapolis'], 'LIU': ['Long Island University', 'LIU Brooklyn'], 'Louisiana-Monroe': ['UL Monroe'],
       'Loyola (MD)': ['Loyola Maryland'], 'Albany': ['UAlbany'], 'American': ['American University'], 'Appalachian State': ['App State'], 'Queens': ['Queens University'], 'Southeastern Louisiana': ['SE Louisiana'],
-      'Seattle': ['Seattle U'], 'Grambling State': ['Grambling'], 'New Orleans': ['UNO', 'LSU New Orleans'], 'Saint Francis': ['Saint Francis (PA)'], 'Hawaii': ["Hawai'i"] },
+      'Seattle': ['Seattle U'], 'San Jose State': ['San José State'], 'FIU': ['Florida International'], 'Grambling State': ['Grambling'], 'New Orleans': ['UNO', 'LSU New Orleans'], 'Saint Francis': ['Saint Francis (PA)'], 'Hawaii': ["Hawai'i"] },
     seed: [
       { file: 'ncaab-champions.json', field: 'lastChampionship', kind: 'champions' },
       { file: 'ncaab-appearances.json', field: 'lastAppearance', kind: 'lastYear' },        // the NCAA's official "most recent bid" for every school
@@ -166,7 +171,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 14;
+export const VERSION = 15;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

@@ -151,6 +151,7 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
         if (cur && cur > windowEnd[league]) { report.ok++; continue; }
         if (ref && cur && cur > ref) {
           if (preciseMs) report.mismatches.push({ ...row, note: 'site is later than ESPN\'s end time' });
+          else if ((team.approx || []).includes(f)) report.mismatches.push({ ...row, note: 'site date is an estimate from a saved list' });   // a guess is replaced by a better estimate
           else report.newerOnSite.push(row);
           continue;
         }
@@ -238,8 +239,9 @@ function coverageSection(report) {
       else { verdict = `⚠ ${c.champions.length} champions detected: ${c.champions.join(', ')}`; warnings++; }
       const types = Object.entries(c.types).map(([k, n]) => `type ${k}: ${n}`).join(', ');
       const exp = cfg.expectedGames ? cfg.expectedGames(Number(y)) : null;
-      if (exp != null && !none && Math.abs(c.games - exp) > (cfg.expectedTolerance ?? 1)) { verdict += ` ⚠ expected about ${exp} tournament games, found ${c.games}`; warnings++; }
-      return `| ${y} | ${c.finals} (${types || 'none'}) | ${c.games}${exp != null ? ` (expect ${exp})` : ''} | ${verdict} |`;
+      const lacks = (cfg.espnMissing || {})[y] || 0;
+      if (exp != null && !none && Math.abs(c.games - (exp - lacks)) > (cfg.expectedTolerance ?? 1)) { verdict += ` ⚠ expected ${exp - lacks} tournament games${lacks ? ` (the NCAA played ${exp}; ESPN lacks ${lacks})` : ''}, found ${c.games}`; warnings++; }
+      return `| ${y} | ${c.finals} (${types || 'none'}) | ${c.games}${exp != null ? ` (expect ${exp}${lacks ? `, ESPN lacks ${lacks}` : ''})` : ''} | ${verdict} |`;
     });
     let block = `### ${cfg.name}\n| Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |\n|---|---|---|---|\n${lines.join('\n')}`;
 
@@ -248,7 +250,7 @@ function coverageSection(report) {
       const lines2 = [];
       for (const y of ys) {
         const exp = cfg.expectedGames(Number(y)), c = years[y];
-        if (!exp || (cfg.partialCoverageThrough && Number(y) <= cfg.partialCoverageThrough) || exp - c.games <= (cfg.expectedTolerance ?? 1)) continue;
+        if (!exp || (cfg.partialCoverageThrough && Number(y) <= cfg.partialCoverageThrough) || (exp - ((cfg.espnMissing || {})[y] || 0)) - c.games <= (cfg.expectedTolerance ?? 1)) continue;
         for (const g of c.skipped.filter(g => (g.seasonType === 3 && !g.excluded) || (cfg.tournamentIds || []).includes(g.tournamentId)).slice(0, 8)) {
           lines2.push(`| ${y} | ${etDay(g.startsAt)} | ${names(g)} | season type ${g.seasonType}, tournament id ${g.tournamentId || 'none'} | ${short(g.labels.join(' ; '), 160)} |`);
         }

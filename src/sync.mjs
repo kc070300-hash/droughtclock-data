@@ -57,6 +57,14 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       }
       seen.add(t);
     }
+    for (const x of cfg.extraTeams || []) {                 // programs ESPN's team list leaves out but its games name
+      const have = L.teams.find(t => t.espnId === x.id);
+      if (have) { seen.add(have); continue; }
+      let id = `${lk}-${x.abbr}`; if (L.teams.some(t => t.id === id)) id = `${id}-${x.id}`;
+      const t = { id, abbr: x.abbr, espnId: x.id, name: x.name, logo: x.logo, division: x.conference || cfg.meta.short, school: x.location };
+      for (const f of fields) t[f] = null;
+      L.teams.push(t); seen.add(t); added++;
+    }
     const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
     // League tables (World Soccer): clubs on ESPN's list are in the league this season; the rest are kept as "former" (still searchable, hidden from the default table)
     let membership = '';

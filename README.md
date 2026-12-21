@@ -124,7 +124,7 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (114 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (117 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).
 
 
@@ -182,7 +182,8 @@ Two clocks per program: **last national championship** and **last NCAA Tournamen
    The report names any program or champion it could not match to a team (a spelling difference: send it to me).
 2. **Audit / backfill**, leagues `ncaab`, from_year `2002`, both boxes unchecked. Read the season table: games found against games expected (64 for 2001-2010, 67 since 2011, 66 in 2021).
    The report also compares ESPN's last-appearance year for each program with the NCAA's official list, and lists any tournament-looking games ESPN returned that were not counted.
-3. The same audit with **apply** and **allow_estimates** checked: it puts ESPN's exact times in, then reconciles with the NCAA list automatically.
+3. The same audit with **apply** and **allow_estimates** checked: it puts ESPN's exact times in (and replaces the 20 March placeholder dates with the best estimate where ESPN has no game clock), then reconciles with the NCAA list automatically.
+   A handful of programs differ between ESPN and the NCAA list because ESPN lacks a few games (the 2002-2008 play-in games and two 2017 First Four games): the NCAA list is right for those and is applied.
 4. Look at it with `ncaab.html?showsoon=1`, then **Sync teams** with status `live`.
 
 ## Updating the code: how to be sure it landed
