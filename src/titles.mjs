@@ -14,7 +14,7 @@ export function applyTitles(db, titles, leagueKeys) {
     for (const t of L.teams) {
       const k = clubKey(t.name);
       const e = k ? latest.get(k) : null;                       // an empty key (a name that reduces to nothing) never matches
-      if (!e) { if (!t.lastChampionship) never[lk].push(t.name); continue; }
+      if (!e) { if (!t.lastChampionship && !t.former) never[lk].push(t.name); continue; }
       used.add(e.key);
       if (t.lastChampionship && t.lastChampionship >= e.at) continue;      // a newer value (set live this season) wins
       changes.push({ league: lk, team: t.name, before: t.lastChampionship || null, after: e.at, season: e.y });

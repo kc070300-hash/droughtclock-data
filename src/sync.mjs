@@ -2,8 +2,9 @@
 // It creates the league if it is new (status "soon"), adds missing teams with empty drought dates, and refreshes names/logos.
 // It never touches existing drought dates. Run the Audit afterwards to fill the dates in.
 import { LEAGUES } from './config.mjs';
-import { fetchTeamList, fetchGroups } from './espn.mjs';
+import { fetchTeamList, fetchTeamListFor, fetchGroups } from './espn.mjs';
 import { norm } from './engine.mjs';
+import { clubKey } from './names.mjs';
 
 export async function runSync({ db, fetchJson, leagues, status = null }) {
   const lines = [];
@@ -37,7 +38,8 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const seen = new Set();
     let added = 0, updated = 0;
     for (const e of list) {
-      let t = byEspn.get(e.id) || byAbbr.get(e.abbr) || byName.get(norm(e.name));
+      const sameAbbr = byAbbr.get(e.abbr);
+      let t = byEspn.get(e.id) || (sameAbbr && sameAbbr.espnId && sameAbbr.espnId !== e.id ? null : sameAbbr) || byName.get(norm(e.name));   // the same abbreviation on a different ESPN id is a different club
       const division = groups.get(e.id) || cfg.meta.short;
       if (!t) {
         t = { id: `${lk}-${e.abbr}`, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division };
@@ -53,13 +55,40 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       seen.add(t);
     }
     const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
+    // League tables (World Soccer): clubs on ESPN's list are in the league this season; the rest are kept as "former" (still searchable, hidden from the default table)
+    let membership = '';
+    if (cfg.format === 'table') {
+      if (list.length < 14) membership = `; ESPN listed only ${list.length} clubs, so who is in the league was left unchanged`;
+      else {
+        const left = [], back = [];
+        for (const t of L.teams) {
+          if (seen.has(t)) { if (t.former) { delete t.former; back.push(t.name); } }
+          else if (!t.former) { t.former = true; left.push(t.name); }
+        }
+        let below = 0, belowError = null;
+        if (cfg.secondTier) {
+          try {
+            for (const e of await fetchTeamListFor(fetchJson, cfg.secondTier)) {
+              const k = clubKey(e.name);
+              if (L.teams.some(t => (t.espnId && t.espnId === e.id) || (k && clubKey(t.name) === k))) continue;
+              let id = `${lk}-${e.abbr}`; if (L.teams.some(t => t.id === id)) id = `${lk}-${e.abbr}-${e.id}`;
+              const t = { id, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division: cfg.meta.short, former: true };
+              for (const f of fields) t[f] = null;
+              L.teams.push(t); below++;
+            }
+          } catch (err) { belowError = err.message; }
+        }
+        membership = `; ${left.length ? `left the league: ${left.join(', ')}` : 'no club left the league'}${back.length ? `; back in the league: ${back.join(', ')}` : ''}` +
+          `${cfg.secondTier ? (belowError ? `; could not read the division below (${belowError})` : `; ${below} club(s) from the division below added as "not in the league this season"`) : ''}`;
+      }
+    }
     const hide = (cfg.hiddenTeams || []).map(norm);
     const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
     hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
     lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated)` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
-      `${missing.length ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}` +
+      `${missing.length && cfg.format !== 'table' ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}${membership}` +
       `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +
       `${status ? `; status is now "${L.status}"` : ''}`);
   }

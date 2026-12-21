@@ -4,11 +4,43 @@ import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndTime 
 import { evaluateGame, applyResult, indexTeams, crossGroup } from './engine.mjs';
 import { etDate, MIN, toIso } from './time.mjs';
 import { checkTables } from './tablelive.mjs';
+import { runSync } from './sync.mjs';
+import { fetchTeamList } from './espn.mjs';
+import { applyTitles } from './titles.mjs';
 
 // If ESPN gives no end time, assume the game ended about half a polling interval ago.
 const FALLBACK_LAG_MS = 3 * MIN;
 
-export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => {}, force = false }) {
+// Once a day, per table league: promoted clubs come in, relegated clubs become "not in the league this season" (still searchable). Reuses Sync teams.
+async function checkMembership({ db, state, fetchJson, nowMs, titles, warnings, changes, log }) {
+  const day = new Date(nowMs).toISOString().slice(0, 10);
+  state.membership ||= {};
+  for (const lk of Object.keys(LEAGUES)) {
+    if (LEAGUES[lk].format !== 'table') continue;
+    const L = db.leagues[lk];
+    if (!L || !(L.teams || []).length || state.membership[lk] === day) continue;
+    let list;
+    try { list = await fetchTeamList(fetchJson, lk); }
+    catch (e) { warnings.push(`${lk}: could not read ESPN's team list (${e.message}); will try again`); continue; }
+    const members = L.teams.filter(t => !t.former).length;
+    if (list.length < 14 || Math.abs(list.length - members) > 4) {                    // a half-loaded list must never hide half the league
+      warnings.push(`${lk}: ESPN lists ${list.length} clubs but the site has ${members} in the league; membership not changed (run Sync teams by hand if a new season has started)`);
+      state.membership[lk] = day; continue;
+    }
+    const was = new Map(L.teams.map(t => [t.id, !!t.former]));
+    await runSync({ db, fetchJson, leagues: [lk] });
+    if (titles) applyTitles(db, titles, [lk]);
+    for (const t of L.teams) {
+      const w = was.get(t.id);
+      if (w === undefined && !t.former) changes.push({ league: lk, team: t.name, field: 'membership', before: 'not listed', after: 'in the league', endSource: "ESPN's team list", detectedAt: new Date(nowMs).toISOString() });
+      else if (w !== undefined && w !== !!t.former) changes.push({ league: lk, team: t.name, field: 'membership', before: w ? 'not in the league' : 'in the league', after: t.former ? 'not in the league' : 'in the league', endSource: "ESPN's team list", detectedAt: new Date(nowMs).toISOString() });
+    }
+    state.membership[lk] = day;
+    log(`${lk}: membership checked`);
+  }
+}
+
+export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => {}, force = false, titles = null }) {
   const idx = indexTeams(db);
   const processed = new Set(state.processed || []);
   const allChanges = [];
@@ -42,6 +74,7 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
   }
 
   await checkTables({ db, state, fetchJson, nowMs, rng, dates, warnings, changes: allChanges, log });
+  await checkMembership({ db, state, fetchJson, nowMs, titles, warnings, changes: allChanges, log });
 
   if (allChanges.length > MAX_FIELD_CHANGES_PER_RUN && !force) {
     throw new Error(`Refusing to apply ${allChanges.length} changes in one run (limit ${MAX_FIELD_CHANGES_PER_RUN}). Look at the log, then re-run with --force if it is correct.`);

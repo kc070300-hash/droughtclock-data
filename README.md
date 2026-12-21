@@ -28,6 +28,7 @@ Cost: free (a public GitHub repository gets unlimited Actions minutes).
 | **Sync teams (run by hand)** | when you add a league | Reads a league's teams, logos and conferences from ESPN into `droughts.json`. Never touches drought dates |
 | **Audit / backfill (run by hand)** | when you add a league, or to double-check | Replays past seasons and compares with the data. Can fix differences and fill in history |
 | **Build World Soccer titles (run by hand)** | to add or refresh the five leagues | Works out when each league title was clinched (results files from 1993-94 on; estimated dates before that) and puts each club's last title on the site data. The report ends with a live check that ESPN's table is being read correctly |
+| **Probe ESPN (run by hand)** | before adding a new league | Asks ESPN what it has for a league (teams, conferences, what a game day looks like, how rounds are labelled) and writes `reports/probe-latest.md`. Changes nothing |
 | **Set a date by hand (run by hand)** | when a fact is in no data feed | Sets or clears one team's date. You type US Eastern time, for example `2004-11-14 17:30`; it handles daylight saving, and can mark the time of day as an estimate |
 | *(the website)* | | Reads `data/droughts.json` from here |
 
@@ -123,7 +124,7 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (93 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (98 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).
 
 
@@ -147,3 +148,14 @@ Where the dates come from:
 - **Promoted clubs** get their old title automatically the next time *Sync teams* runs (the history is saved in `data/history/titles.json`).
 - **Next April and May:** the 5-minute updater reads ESPN's table on any day a league match has finished. When the leader cannot be caught, it starts that club's clock by itself.
   If the top two finish level on points, it does nothing and warns you instead; use *Set a date by hand*.
+
+### Promotion and relegation
+
+Handled automatically, once a day, inside the normal 5-minute update (you do not need to do anything):
+- A club that is on ESPN's list for the league is **in the league**. A club that was and no longer is becomes **"not in the league this season"**: it is left out of the default table,
+  but still found by search (with its title clock), and its club page says so. Nothing is ever deleted.
+- The division below each league is loaded the same way (England `eng.2`, Spain `esp.2`, Germany `ger.2`, Italy `ita.2`, France `fra.2`). That is why a relegated club such as Leicester City can be searched,
+  and why a promoted club is already in the data when ESPN moves it up. It then gets its old title back automatically.
+- Safety: if ESPN's list looks wrong (fewer than 14 clubs, or very different from the current size) it is ignored and the update log says so.
+- ESPN usually updates the list when the new season's fixtures load (July or August). Until then last season's clubs stay in the league. *Sync teams* does the same thing by hand.
+- Clubs further down than the second division are not loaded. If you want a specific one searchable, tell me.

@@ -2,6 +2,7 @@
 //   node src/run.mjs update [--dry] [--force]
 //   node src/run.mjs sync-teams [--league wnba,mls,nwsl] [--status live|soon]
 //   node src/run.mjs build-titles [--league epl,laliga,bundesliga,seriea,ligue1] [--from 1994]
+//   node src/run.mjs probe --espn basketball/mens-college-basketball --dates 20260406,20260319
 //   node src/run.mjs set --league mls --team "D.C. United" --field championship --date "2004-11-14 17:30" [--approx] [--clear]
 //   node src/run.mjs audit [--league mls,wnba] [--from 1996 | --years 2025,2026] [--apply [--min-gap MINUTES] [--allow-estimates]]
 import fs from 'node:fs';
@@ -12,6 +13,7 @@ import { runSync } from './sync.mjs';
 import { validateDb } from './validate.mjs';
 import { applyManualDate } from './manual.mjs';
 import { buildTitleHistory } from './tables.mjs';
+import { runProbe } from './probe.mjs';
 import { applyTitles } from './titles.mjs';
 import { parseStandings, detectClinch } from './tablelive.mjs';
 import { standingsUrl } from './espn.mjs';
@@ -60,7 +62,8 @@ const rng = () => randomInt(0, 60);
 if (cmd === 'update') {
   const db = read(DATA), state = read(STATE);
   const before = JSON.stringify(db);
-  const out = await runUpdate({ db, state, fetchJson, nowMs, rng, log: m => console.log(m), force: flag('--force') });
+  let titles = null; try { titles = read('../data/history/titles.json'); } catch { /* not built yet */ }
+  const out = await runUpdate({ db, state, fetchJson, nowMs, rng, log: m => console.log(m), force: flag('--force'), titles });
   out.warnings.forEach(w => console.warn('WARNING:', w));
   validateDb(out.db, nowMs);
   if (flag('--dry')) { console.log(`dry run: ${out.changes.length} change(s)`); process.exit(0); }
@@ -93,6 +96,11 @@ if (cmd === 'update') {
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
   console.log(md);
+} else if (cmd === 'probe') {
+  const lines = await runProbe({ fetchJson, espn: opt('--espn'), dates: list(opt('--dates')) });
+  fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
+  fs.writeFileSync(new URL('../reports/probe-latest.md', import.meta.url), lines.join('\n') + '\n');
+  console.log(lines.join('\n'));
 } else if (cmd === 'build-titles') {
   const champions = read('../data/history/champions.json');
   const leagues = list(opt('--league')).length ? list(opt('--league')) : ['epl', 'laliga', 'bundesliga', 'seriea', 'ligue1'];

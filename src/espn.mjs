@@ -3,7 +3,8 @@
 import { LEAGUES, ESPN_BASE, ESPN_V2 } from './config.mjs';
 
 export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}&limit=300`;
-export const teamsUrl = league => `${ESPN_BASE}/${LEAGUES[league].espn}/teams?limit=100`;
+export const teamsUrlFor = path => `${ESPN_BASE}/${path}/teams?limit=100`;
+export const teamsUrl = league => teamsUrlFor(LEAGUES[league].espn);
 export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
@@ -170,8 +171,9 @@ export async function lookupEndTime(fetchJson, game, nowMs) {
 }
 
 // Every team ESPN lists for a league: [{ abbr, name, id, logo }]. Used by the audit and by "Sync teams".
-export async function fetchTeamList(fetchJson, league) {
-  const json = await fetchJson(teamsUrl(league));
+export async function fetchTeamList(fetchJson, league) { return fetchTeamListFor(fetchJson, LEAGUES[league].espn); }
+export async function fetchTeamListFor(fetchJson, espnPath) {
+  const json = await fetchJson(teamsUrlFor(espnPath));
   const teams = json?.sports?.[0]?.leagues?.[0]?.teams || [];
   return teams.map(t => ({
     abbr: String(t.team?.abbreviation || '').toLowerCase(),

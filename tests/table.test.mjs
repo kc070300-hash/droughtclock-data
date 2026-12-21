@@ -261,3 +261,91 @@ test('Sync: a table league is created with exactly one clock, and clubs get thei
   assert.deepEqual(r.never.epl, ['Brighton & Hove Albion']);
   validateDb(db);
 });
+
+// ---------------- promotion and relegation ----------------
+const NAMES16 = ['Arsenal', 'Aston Villa', 'Brentford', 'Chelsea', 'Everton', 'Fulham', 'Liverpool', 'Newcastle United', 'Tottenham Hotspur', 'West Ham United', 'Wolverhampton Wanderers', 'Burnley', 'Crystal Palace', 'Sunderland', 'Leeds United', 'Nottingham Forest'];
+const mkT = (id, abbr, name) => ({ team: { id: String(id), abbreviation: abbr, displayName: name, logos: [{ href: `https://logo/${abbr}.png` }] } });
+const teamsOf = (arr) => ({ sports: [{ leagues: [{ teams: arr }] }] });
+const idOf = n => (n === 'Leicester City' ? 500 : 100 + NAMES16.indexOf(n));                      // ESPN ids are stable per club
+const topTier = names => teamsOf(names.map(n => mkT(idOf(n), n === 'Leicester City' ? 'LEI' : n.slice(0, 3).toUpperCase() + idOf(n), n)));
+const dbWith = names => { const db = { updatedAt: '2026-12-20T00:00:00Z', leagues: { epl: { name: 'Premier League', short: 'EPL', group: 'table', layout: 'table', status: 'live', droughts: LEAGUES.epl.meta.droughts.map(d => ({ ...d })), teams: [] } } }; return db; };
+const syncFeed = (top, below = teamsOf([])) => async url => { if (url === teamsUrl('epl')) return top; if (url.includes('eng.2/teams')) return below; if (url === standingsUrl('epl')) return { children: [] }; throw new Error('404 ' + url); };
+
+test('Sync: clubs that drop off ESPN\'s list become "not in the league this season", the division below is loaded, nothing is deleted', async () => {
+  const db = dbWith();
+  const below = teamsOf([mkT(500, 'LEI', 'Leicester City'), mkT(501, 'DER', 'Derby County'), mkT(502, 'ARS', 'Arsenal Town')]);     // Arsenal Town shares an abbreviation with Arsenal
+  await runSync({ db, fetchJson: syncFeed(topTier(NAMES16), below), leagues: ['epl'] });
+  const T = n => db.leagues.epl.teams.find(t => t.name === n);
+  assert.equal(db.leagues.epl.teams.filter(t => !t.former).length, 16);
+  assert.ok(T('Leicester City').former && T('Derby County').former && T('Arsenal Town').former);
+  assert.notEqual(T('Arsenal Town').id, T('Arsenal').id);                          // different clubs, never merged by abbreviation
+  assert.equal(T('Arsenal').former, undefined);
+  // relegation: Burnley go down, Leicester come up; nobody is deleted
+  const names2 = NAMES16.filter(n => n !== 'Burnley').concat('Leicester City');
+  const top2 = topTier(names2);
+  const { lines } = await runSync({ db, fetchJson: syncFeed(top2, below), leagues: ['epl'] });
+  assert.equal(T('Leicester City').former, undefined);                             // promoted: back in the league, same record
+  assert.equal(T('Burnley').former, true);                                         // relegated: kept
+  assert.equal(db.leagues.epl.teams.filter(t => !t.former).length, 16);
+  assert.match(lines.join(' '), /left the league: Burnley/); assert.match(lines.join(' '), /back in the league: Leicester City/);
+  assert.equal(db.leagues.epl.teams.filter(t => t.name === 'Leicester City').length, 1);   // not duplicated
+  validateDb(db);
+});
+test('Sync: a half-loaded ESPN list never hides the league; a failing division-below list is reported, not fatal', async () => {
+  const db = dbWith();
+  await runSync({ db, fetchJson: syncFeed(topTier(NAMES16)), leagues: ['epl'] });
+  const { lines } = await runSync({ db, fetchJson: syncFeed(topTier(NAMES16.slice(0, 5))), leagues: ['epl'] });
+  assert.equal(db.leagues.epl.teams.filter(t => !t.former).length, 16);
+  assert.match(lines.join(' '), /ESPN listed only 5 clubs/);
+  const { lines: l2 } = await runSync({ db: dbWith(), fetchJson: async url => { if (url === teamsUrl('epl')) return topTier(NAMES16); if (url.includes('eng.2')) throw new Error('HTTP 404'); return { children: [] }; }, leagues: ['epl'] });
+  assert.match(l2.join(' '), /could not read the division below \(HTTP 404\)/);
+});
+test('Updater: once a day the league membership is checked; promoted clubs arrive with their old title, relegated ones stay searchable', async () => {
+  const db = dbWith();
+  await runSync({ db, fetchJson: syncFeed(topTier(NAMES16), teamsOf([mkT(500, 'LEI', 'Leicester City')])), leagues: ['epl'] });
+  const titles = { leagues: { epl: [{ y: 2016, club: 'Leicester City', key: clubKey('Leicester City'), at: '2016-05-02T20:00:09Z', approx: true }] } };
+  const top2 = topTier(NAMES16.filter(n => n !== 'Burnley').concat('Leicester City'));
+  let teamCalls = 0;
+  const fj = async url => { if (url === teamsUrl('epl')) { teamCalls++; return top2; } if (url.includes('eng.2/teams')) return teamsOf([mkT(idOf('Burnley'), 'BUR', 'Burnley')]); if (url.includes('/scoreboard')) return { events: [] }; if (url === standingsUrl('epl')) return { children: [] }; throw new Error('404 ' + url); };
+  const state = { processed: [], series: {} };
+  const out = await runUpdate({ db, state, fetchJson: fj, nowMs: NOW, rng, titles });
+  const T = n => db.leagues.epl.teams.find(t => t.name === n);
+  assert.equal(T('Leicester City').former, undefined);
+  assert.equal(T('Leicester City').lastChampionship, '2016-05-02T20:00:09Z');       // promoted club gets its title back
+  assert.equal(T('Burnley').former, true);
+  assert.deepEqual(out.changes.map(c => `${c.team}: ${c.before} -> ${c.after}`).sort(), ['Burnley: in the league -> not in the league', 'Leicester City: not in the league -> in the league']);
+  const calls = teamCalls;
+  await runUpdate({ db, state, fetchJson: fj, nowMs: NOW + 5 * 60000, rng, titles });
+  assert.equal(teamCalls, calls, 'checked once per day, not every 5 minutes');
+  validateDb(db, NOW);
+});
+test('Updater: an implausible team list is ignored with a warning (and not retried all day)', async () => {
+  const db = dbWith();
+  await runSync({ db, fetchJson: syncFeed(topTier(NAMES16)), leagues: ['epl'] });
+  const state = { processed: [], series: {} };
+  const fj = async url => { if (url === teamsUrl('epl')) return topTier(NAMES16.slice(0, 9)); if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  const out = await runUpdate({ db, state, fetchJson: fj, nowMs: NOW, rng });
+  assert.equal(db.leagues.epl.teams.filter(t => !t.former).length, 16);
+  assert.match(out.warnings.join(' '), /ESPN lists 9 clubs but the site has 16/);
+  assert.equal(state.membership.epl, new Date(NOW).toISOString().slice(0, 10));
+});
+
+// ---------------- the ESPN probe ----------------
+import { runProbe } from '../src/probe.mjs';
+test('Probe: reports team counts, conferences, and per-day game counts, round labels and season labels; failures are reported, not fatal', async () => {
+  const ev = (name, type, slug, headline, done) => ({ name, season: { type, slug }, status: { type: { completed: done, description: done ? 'Final' : 'Scheduled' } }, competitions: [{ tournamentId: 22, notes: [{ headline }], competitors: [{ team: { abbreviation: 'UCONN' }, score: '75' }, { team: { abbreviation: 'PUR' }, score: '60' }] }] });
+  const fj = async url => {
+    if (url.includes('/teams?groups=50')) return { sports: [{ leagues: [{ teams: [mkT(41, 'CONN', 'UConn Huskies'), mkT(2, 'AUB', 'Auburn Tigers')] }] }] };
+    if (url.includes('/teams?limit=500')) throw new Error('HTTP 500');
+    if (url.includes('/standings')) return { children: [{ name: 'Big East Conference', standings: { entries: [{}, {}] } }, { name: 'SEC', standings: { entries: [{}] } }] };
+    if (url.includes('dates=20240408') && url.includes('groups=100')) return { events: [ev('UConn vs Purdue', 3, 'post-season', "NCAA Men's Basketball Championship - National Championship", true), ev('x', 3, 'post-season', "NCAA Men's Basketball Championship - National Championship", true)] };
+    if (url.includes('dates=20240408')) return { events: [] };
+    throw new Error('HTTP 404');
+  };
+  const md = (await runProbe({ fetchJson: fj, espn: 'basketball/mens-college-basketball', dates: ['20240408'] })).join('\n');
+  assert.match(md, /no filter: FAILED \(HTTP 500\)/);
+  assert.match(md, /Division I \(groups=50\): 2 teams; for example UConn Huskies \(id 41, conn\)/i);
+  assert.match(md, /2 groups, 3 team rows; for example Big East Conference, SEC/);
+  assert.match(md, /20240408, tournament filter \(groups=100\)\*\*: 2 games, 2 finished; season type\(s\) 3; season slug\(s\) post-season; tournament id\(s\) 22; round labels: NCAA Men's Basketball Championship - National Championship \(2\)/);
+  assert.match(md, /20240408, all Division I \(groups=50\)\*\*: 0 games/);
+});
