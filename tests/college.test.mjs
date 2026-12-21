@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { LEAGUES } from '../src/config.mjs';
+import { scoreboardUrl, normalizeEvent, countsAsPlayoffGame, teamsUrl, standingsUrl } from '../src/espn.mjs';
+import { runUpdate } from '../src/update.mjs';
+import { runAudit, renderReport } from '../src/audit.mjs';
+import { runSync } from '../src/sync.mjs';
+import { applySeed, championSeed } from '../src/titles.mjs';
+import { validateDb } from '../src/validate.mjs';
+import { etDate } from '../src/time.mjs';
+
+const rng = () => 7;
+const champs = JSON.parse(fs.readFileSync(new URL('../data/history/ncaab-champions.json', import.meta.url), 'utf8'));
+
+// ---- helpers ----
+const cev = ({ id, date, tid = '22', headline, a, b, sa = 70, sb = 60, type = 3, aId, bId, aName, bName }) => ({
+  id: String(id), date, name: `${bName} at ${aName}`, shortName: `${b} @ ${a}`,
+  season: { year: 2027, type, slug: type === 3 ? 'post-season' : 'regular-season' },
+  status: { type: { completed: true } },
+  competitions: [{ ...(tid === null ? {} : { tournamentId: tid }), status: { type: { completed: true } }, notes: headline ? [{ headline }] : [],
+    competitors: [
+      { id: String(aId), homeAway: 'home', team: { id: String(aId), abbreviation: a, displayName: aName }, score: String(sa), winner: sa > sb },
+      { id: String(bId), homeAway: 'away', team: { id: String(bId), abbreviation: b, displayName: bName }, score: String(sb), winner: sb > sa },
+    ] }],
+});
+const TEAMS = [['150', 'DUKE', 'Duke Blue Devils', 'Duke'], ['97', 'LOU', 'Louisville Cardinals', 'Louisville'], ['130', 'MICH', 'Michigan Wolverines', 'Michigan'], ['127', 'MSU', 'Michigan State Spartans', 'Michigan State'], ['41', 'CONN', 'UConn Huskies', 'UConn'], ['2509', 'PUR', 'Purdue Boilermakers', 'Purdue']];
+const mkDb = () => ({ updatedAt: '2026-12-20T00:00:00Z', leagues: { ncaab: { name: "Men's College Basketball", short: 'NCAAB', group: 'college', layout: 'table', status: 'live',
+  droughts: LEAGUES.ncaab.meta.droughts.map(d => ({ ...d })),
+  teams: TEAMS.map(([id, abbr, name, school]) => ({ id: `ncaab-${abbr.toLowerCase()}`, abbr: abbr.toLowerCase(), espnId: id, name, school, logo: 'x', division: 'Conf', lastChampionship: null, lastAppearance: null })) } } });
+const T = (db, abbr) => db.leagues.ncaab.teams.find(t => t.abbr === abbr);
+const feedOf = routes => async url => { if (url in routes) return routes[url]; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404 ' + url); };
+const NCHAMP = "NCAA Men's Basketball Championship - National Championship";
+
+// ---------------- the champions file ----------------
+test('Champions file: 87 seasons (1939-2026, no 2020), programs have the right number of titles', () => {
+  const c = champs.champions;
+  assert.equal(c.length, 87);
+  assert.deepEqual(c.map(r => r[0]), [...Array(88).keys()].map(i => 1939 + i).filter(y => y !== 2020));
+  const n = s => c.filter(r => r[1] === s).length;
+  assert.deepEqual(['UCLA', 'Kentucky', 'North Carolina', 'UConn', 'Duke', 'Indiana', 'Kansas', 'Louisville', 'Villanova', 'Florida', 'Michigan', 'Michigan State'].map(n), [11, 8, 6, 6, 5, 5, 4, 3, 3, 3, 2, 2]);
+  assert.equal(c.find(r => r[0] === 2026)[1], 'Michigan');            // from ESPN: Michigan 69, UConn 63
+  assert.deepEqual(c.find(r => r[0] === 2013), [2013, 'Louisville', 'vacated']);
+});
+test('Seeding: programs are matched by school (Michigan is not Michigan State), the newest title wins, vacated and non-Division-I are handled', () => {
+  const db = mkDb();
+  const r = applySeed(db, 'ncaab', championSeed(champs), 'lastChampionship');
+  assert.equal(T(db, 'mich').lastChampionship, '2026-03-20T00:00:00Z');
+  assert.equal(T(db, 'msu').lastChampionship, '2000-03-20T00:00:00Z');
+  assert.equal(T(db, 'conn').lastChampionship, '2024-03-20T00:00:00Z');
+  assert.equal(T(db, 'lou').lastChampionship, '1986-03-20T00:00:00Z');   // 2013 vacated
+  assert.equal(T(db, 'pur').lastChampionship, null);                      // never
+  assert.deepEqual(T(db, 'duke').approx, ['lastChampionship']);
+  assert.ok(!r.unmatched.some(u => /CCNY/.test(u)));                      // silently skipped
+  assert.ok(r.unmatched.includes('UCLA (1995)'));                         // not in this 6-team test data: reported so a misspelling is noticed
+  validateDb(db);
+  db.leagues.ncaab.teams[0].lastChampionship = '2027-04-05T03:00:00Z';   // a real, newer value is never overwritten
+  applySeed(db, 'ncaab', championSeed(champs), 'lastChampionship');
+  assert.equal(db.leagues.ncaab.teams[0].lastChampionship, '2027-04-05T03:00:00Z');
+});
+
+// ---------------- which games count ----------------
+test('Only NCAA Tournament games count: not the NIT, the Crown, conference tournaments or the regular season', () => {
+  const base = { date: '2027-03-19T23:00:00Z', a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers' };
+  const counts = o => countsAsPlayoffGame(normalizeEvent('ncaab', cev({ id: 1, ...base, ...o })));
+  assert.equal(counts({ tid: '22', headline: "NCAA Men's Basketball Championship - East Region - 1st Round" }), true);
+  assert.equal(counts({ tid: '22', headline: "NCAA Men's Basketball Championship - West Region - First Four" }), true);      // the First Four is an appearance
+  assert.equal(counts({ tid: '21', headline: 'NIT - 1st Round' }), false);
+  assert.equal(counts({ tid: '161', headline: 'College Basketball Crown - Semifinals' }), false);
+  assert.equal(counts({ tid: '22', type: 2, headline: 'whatever' }), false);                                                  // regular season
+  assert.equal(counts({ tid: null, headline: 'NCAA CHAMPIONSHIP' }), true);                                                   // older seasons: no id, the label decides
+  assert.equal(counts({ tid: null, headline: 'ACC Tournament - Quarterfinals' }), false);
+  assert.equal(counts({ tid: null, headline: 'NIT - 2nd Round' }), false);
+});
+test('The scoreboard is always asked for all of Division I (older seasons are empty without it)', () => {
+  assert.match(scoreboardUrl('ncaab', '20240408'), /basketball\/mens-college-basketball\/scoreboard\?dates=20240408&groups=50&limit=300/);
+  assert.doesNotMatch(scoreboardUrl('nfl', '20250209'), /groups/);
+});
+
+// ---------------- live updates during the tournament ----------------
+const NOW = Date.parse('2027-03-20T05:00:00Z');
+test('Live: every tournament game gives both programs an appearance; no third clock is written; the title game crowns the winner', async () => {
+  const db = mkDb(), YEST = etDate(NOW - 864e5), TODAY = etDate(NOW);
+  const r1 = cev({ id: 1, date: '2027-03-19T23:00:00Z', headline: "NCAA Men's Basketball Championship - East Region - 1st Round", a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers', sa: 80, sb: 61 });
+  const nit = cev({ id: 2, date: '2027-03-19T23:00:00Z', tid: '21', headline: 'NIT - 1st Round', a: 'MSU', b: 'LOU', aId: 127, bId: 97, aName: 'Michigan State Spartans', bName: 'Louisville Cardinals' });
+  const out = await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaab', YEST)]: { events: [r1, nit] } }), nowMs: NOW, rng });
+  assert.ok(T(db, 'duke').lastAppearance && T(db, 'pur').lastAppearance);
+  assert.equal(T(db, 'duke').lastChampionship, null);
+  assert.equal(T(db, 'msu').lastAppearance, null);                      // NIT: nothing
+  assert.equal('lastSeriesWin' in T(db, 'duke'), false);                // only this league's two clocks
+  validateDb(db, NOW);
+  const NOW2 = Date.parse('2027-04-06T05:00:00Z');
+  const fin = cev({ id: 9, date: '2027-04-06T01:20:00Z', headline: NCHAMP, a: 'MICH', b: 'CONN', aId: 130, bId: 41, aName: 'Michigan Wolverines', bName: 'UConn Huskies', sa: 69, sb: 63 });
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaab', etDate(NOW2 - 864e5))]: { events: [fin] } }), nowMs: NOW2, rng });
+  assert.ok(T(db, 'mich').lastChampionship && T(db, 'mich').lastAppearance);
+  assert.equal(T(db, 'conn').lastChampionship, null);                   // the runner-up appears, does not win
+  assert.ok(T(db, 'conn').lastAppearance);
+});
+test('Live: a title the NCAA vacated (Louisville 2013) counts as an appearance, not a championship', async () => {
+  const db = mkDb(), N = Date.parse('2013-04-09T05:00:00Z');
+  const fin = cev({ id: 5, date: '2013-04-09T01:20:00Z', headline: NCHAMP, a: 'LOU', b: 'MICH', aId: 97, bId: 130, aName: 'Louisville Cardinals', bName: 'Michigan Wolverines', sa: 82, sb: 76 });
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaab', etDate(N - 864e5))]: { events: [fin] }, [scoreboardUrl('ncaab', etDate(N))]: { events: [] } }), nowMs: N, rng });
+  assert.equal(T(db, 'lou').lastChampionship, null);
+  assert.ok(T(db, 'lou').lastAppearance);
+});
+test('The 5-minute updater ignores college basketball outside the tournament window (no requests at all)', async () => {
+  const db = mkDb(); const urls = [];
+  const june = Date.parse('2027-06-15T12:00:00Z');
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: async u => { urls.push(u); return { events: [] }; }, nowMs: june, rng });
+  assert.equal(urls.filter(u => u.includes('mens-college-basketball')).length, 0);
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: async u => { urls.push(u); return { events: [] }; }, nowMs: NOW, rng });
+  assert.ok(urls.filter(u => u.includes('mens-college-basketball')).length >= 2);
+});
+
+// ---------------- the audit ----------------
+test('Audit: each season shows how many tournament games were found against how many there should be; a thin season is flagged', async () => {
+  const db = mkDb();
+  const lastDay = cev({ id: 7, date: '2024-04-09T01:20:00Z', headline: "Men's Basketball Championship - National Championship", a: 'CONN', b: 'PUR', aId: 41, bId: 2509, aName: 'UConn Huskies', bName: 'Purdue Boilermakers', sa: 75, sb: 60 });
+  const fj = async url => { if (url.includes('dates=20240408')) return { events: [lastDay] }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  const out = await runAudit({ db, fetchJson: fj, years: [2024], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'] });
+  const md = renderReport(out, { nowMs: Date.parse('2026-12-20T00:00:00Z'), years: [2024], leagues: ['ncaab'] });
+  assert.match(md, /\| 2024 \|[^|]*\| 1 \(expect 67\) \|.*UConn Huskies.*expected about 67 tournament games, found 1/);
+  assert.ok(out.report.coverage.ncaab[2024].champions.includes('UConn Huskies'));
+});
+test('Audit: old seasons whose rounds are labelled loosely use the last game of the tournament as the title game', async () => {
+  const db = mkDb(); const evs = [];
+  for (let i = 0; i < 62; i++) evs.push(cev({ id: 100 + i, date: `2005-03-${String(17 + Math.floor(i / 8)).padStart(2, '0')}T23:00:00Z`, tid: '22', headline: 'NCAA CHAMPIONSHIP', a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers' }));
+  const finalG = cev({ id: 999, date: '2005-04-05T01:20:00Z', tid: '22', headline: 'NCAA CHAMPIONSHIP', a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers', sa: 75, sb: 70 });
+  const fj = async url => { const m = /dates=(\d{8})/.exec(url); if (m && m[1].startsWith('200503')) return { events: evs.filter(e => e.date.slice(0, 10).replaceAll('-', '') === m[1]) }; if (m && m[1] === '20050404') return { events: [finalG] }; return { events: [] }; };
+  const out = await runAudit({ db, fetchJson: fj, years: [2005], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'] });
+  assert.equal(out.report.coverage.ncaab[2005].champions.length, 1);    // every game says "NCAA CHAMPIONSHIP": still exactly one champion
+});
+
+// ---------------- syncing the programs ----------------
+test('Sync: 365-style team list becomes programs with their conference and school name; duplicate abbreviations get distinct ids', async () => {
+  const mk = (id, abbr, name, loc) => ({ team: { id, abbreviation: abbr, displayName: name, location: loc, logos: [{ href: `https://logo/${id}.png` }] } });
+  const teams = { sports: [{ leagues: [{ teams: [mk('150', 'DUKE', 'Duke Blue Devils', 'Duke'), mk('41', 'CONN', 'UConn Huskies', 'UConn'), mk('9001', 'DUKE', 'Duke Imposters', 'Duke Imposters')] }] }] };
+  const standings = { children: [{ name: 'Atlantic Coast Conference', standings: { entries: [{ team: { id: '150' } }] } }, { name: 'Big East Conference', standings: { entries: [{ team: { id: '41' } }] } }] };
+  const db = { updatedAt: '2026-12-20T00:00:00Z', leagues: {} };
+  const { lines } = await runSync({ db, fetchJson: async u => (u === teamsUrl('ncaab') ? teams : u === standingsUrl('ncaab') ? standings : (() => { throw new Error('404'); })()), leagues: ['ncaab'] });
+  const L = db.leagues.ncaab;
+  assert.equal(L.status, 'soon'); assert.equal(L.droughts.length, 2); assert.equal(L.teams.length, 3);
+  assert.deepEqual([L.teams[0].division, L.teams[0].school, L.teams[1].school], ['Atlantic Coast Conference', 'Duke', 'UConn']);
+  assert.equal(new Set(L.teams.map(t => t.id)).size, 3);
+  assert.match(lines.join(' '), /created league/);
+  validateDb(db);
+});

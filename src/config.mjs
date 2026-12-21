@@ -123,6 +123,34 @@ export const LEAGUES = {
     overrides: { 2020: { at: '2020-04-30T15:00:00Z', how: 'season stopped by COVID-19; PSG were awarded the title on 30 April 2020' } },
     meta: { name: 'Ligue 1', short: 'Ligue 1', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
   },
+
+  // ---------------- College: men's basketball (365 Division I programs; two clocks: last national title, last NCAA Tournament appearance) ----------------
+  // Only the NCAA Tournament counts: ESPN tournament id 22. The NIT (21), the College Basketball Crown (161), the CBI and conference tournaments do not.
+  // ESPN only returns older seasons when the all-Division-I filter (groups=50) is on.
+  ncaab: {
+    name: "NCAA Men's Basketball", espn: 'basketball/mens-college-basketball', scoreboardQuery: 'groups=50',
+    format: 'single', defaultBestOf: null,
+    tournamentIds: ['22'],
+    tournamentLabel: /\bncaa\b|national championship|final four|first four|regional (semi)?final|sweet (16|sixteen)|elite (8|eight)/i,   // used only when ESPN gives no tournament id (older seasons)
+    finalRound: /national championship(?!s)/i,
+    exclude: /\bnit\b|national invitation|college basketball crown|collegeinsider|college basketball invitational|\bcbi\b|\bcit\b|women/i,
+    typicalMinutes: 130, minMinutes: 90, maxMinutes: 220, firstSeason: 1939, noPlayoffYears: [2020],
+    windows: [['03-09', '04-12']],
+    // Old seasons label the rounds loosely: the title game is the last game of the tournament (only trusted when most of the tournament is there)
+    finalIsLastGameBefore: 2010, minPlayoffGames: 60,
+    // 63 games (64 teams) 1985-2000, 65 with the 2001-2010 opening-round game, 67 since the First Four (2011). Used to spot missing coverage in the audit.
+    expectedGames: y => (y === 2020 ? 0 : y >= 2011 ? 67 : y >= 2001 ? 65 : y >= 1985 ? 63 : null), expectedTolerance: 1,
+    vacatedTitles: { 2013: 'Louisville' },          // the NCAA vacated Louisville's 2013 title: it counts as an appearance, not a championship
+    liveOnlyInWindows: true,                        // the 5-minute updater only looks at college basketball during the tournament
+    seed: { file: 'ncaab-champions.json', field: 'lastChampionship' },
+    meta: {
+      name: "Men's College Basketball", short: 'NCAAB', group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been. Click a program for its live clocks.',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last National Championship',       clockLabel: 'Since Last National Championship',       thresholds: [1825, 7300, 14600], featuredYears: 10, short: 'Championship' },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '🏀', label: 'Last NCAA Tournament Appearance',  clockLabel: 'Since Last NCAA Tournament Appearance',  thresholds: [365, 1825, 5475],  featuredYears: 5,  short: 'Tournament' },
+      ],
+    },
+  },
 };
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';

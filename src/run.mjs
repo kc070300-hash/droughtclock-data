@@ -14,7 +14,7 @@ import { validateDb } from './validate.mjs';
 import { applyManualDate } from './manual.mjs';
 import { buildTitleHistory } from './tables.mjs';
 import { runProbe } from './probe.mjs';
-import { applyTitles } from './titles.mjs';
+import { applyTitles, applySeed, championSeed } from './titles.mjs';
 import { parseStandings, detectClinch } from './tablelive.mjs';
 import { standingsUrl } from './espn.mjs';
 import { LEAGUES } from './config.mjs';
@@ -90,6 +90,14 @@ if (cmd === 'update') {
     const tl = leagues.filter(l => LEAGUES[l] && LEAGUES[l].format === 'table');
     if (tl.length) { const r = applyTitles(db, titles, tl); lines.push(`titles: ${r.changes.length} club(s) given their last league title from the saved history`); }
   } catch { /* no saved history yet: run "Build World Soccer titles" */ }
+  for (const lk of leagues) {                            // leagues with a saved history (men's college basketball: the national champions)
+    const seed = LEAGUES[lk] && LEAGUES[lk].seed;
+    if (!seed || !db.leagues[lk]) continue;
+    try {
+      const r = applySeed(db, lk, championSeed(read(`../data/history/${seed.file}`)), seed.field);
+      lines.push(`${lk}: ${r.changes.length} program(s) given their last national title from the saved history` + (r.unmatched.length ? `; NOT matched to a team (check the spelling): ${r.unmatched.join(', ')}` : ''));
+    } catch (e) { lines.push(`${lk}: could not read the saved history (${e.message})`); }
+  }
   validateDb(db, nowMs);
   if (JSON.stringify(db) !== before) write(DATA, db);
   const md = `# Sync teams\n\n${lines.map(l => '- ' + l).join('\n')}\n`;

@@ -92,7 +92,12 @@ export function evaluateGame(game, state, opts = {}) {
   const loser = game.teams.find(t => t !== winner);
   if (!winner || !loser) return null;
   const clinched = cfg.format === 'series' ? seriesClinched(game, state, winner, loser, opts) : true;
-  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion: clinched && game.isFinalRound };
+  let champion = clinched && game.isFinalRound;
+  if (champion && cfg.vacatedTitles) {                                  // e.g. Louisville 2013: the NCAA vacated the title
+    const school = cfg.vacatedTitles[new Date(game.startsAt).getUTCFullYear()];
+    if (school && norm(winner.name).startsWith(norm(school))) champion = false;
+  }
+  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion };
 }
 
 // Apply one game's result to the data. Only ever moves a date FORWARD.
@@ -102,7 +107,9 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
   const changes = [];
   const unknown = [];
   const unknownDetail = [];
+  const clocks = ((db.leagues[game.league] || {}).droughts || []).map(d => d.field);   // a league with only two clocks gets only those two
   for (const rule of RULES) {
+    if (clocks.length && !clocks.includes(rule.field)) continue;
     for (const abbr of rule.teams(result)) {
       const team = resolveTeam(teamIdx, game.league, game.teams.find(t => t.abbr === abbr) || { abbr });
       if (!team) {

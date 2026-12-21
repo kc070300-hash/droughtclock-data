@@ -2,7 +2,7 @@
 // If ESPN changes, this is the only file to fix. Everything else works on the "normalized game" it returns.
 import { LEAGUES, ESPN_BASE, ESPN_V2 } from './config.mjs';
 
-export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}&limit=300`;
+export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}${LEAGUES[league].scoreboardQuery ? '&' + LEAGUES[league].scoreboardQuery : ''}&limit=300`;
 export const teamsUrlFor = path => `${ESPN_BASE}/${path}/teams?limit=100`;
 export const teamsUrl = league => teamsUrlFor(LEAGUES[league].espn);
 export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
@@ -17,6 +17,13 @@ function namedWinner(labels) {
     if (m && !/^(tied|level)/i.test(m[1].trim())) return m[1].trim();
   }
   return null;
+}
+
+// College basketball: season type 3 also holds the NIT, the CBI, the Crown ...; only the NCAA Tournament (ESPN tournament id 22) is a playoff game for us.
+// Older seasons have no tournament id: then the round labels decide.
+function onlyTournament(cfg, tournamentId, labels, isPost) {
+  if (!cfg.tournamentIds) return isPost;
+  return isPost && (cfg.tournamentIds.includes(tournamentId) || (tournamentId === '' && cfg.tournamentLabel.test(labels.join(' | '))));
 }
 
 function inferBestOf(cfg, text, year) {
@@ -52,6 +59,7 @@ export function normalizeEvent(league, ev) {
     aggregate: c.aggregateScore != null ? Number(c.aggregateScore) : null,
   }));
   const named = namedWinner(labels);
+  const tournamentId = String(comp.tournamentId ?? ev.tournamentId ?? '');
   if (cfg.format === 'soccer') {
     // Old soccer records often carry no (or wrong) winner flag. Decide from the score, then the shootout, then the notes; ESPN's flag is the last resort.
     const flagged = teams.find(t => t.winner) || null;
@@ -96,9 +104,11 @@ export function normalizeEvent(league, ev) {
     named,
     labels,
     rawInfo: JSON.stringify({ season: ev.season, type: comp.type, notes: comp.notes, name: ev.name, seriesTitle: comp.series?.title, seriesSummary: comp.series?.summary }).slice(0, 600),
-    postseason: seasonType === 3 || /post|playoff/i.test(slug) ||
+    tournamentId,
+    postseason: onlyTournament(cfg, tournamentId, labels,
+      seasonType === 3 || /post|playoff/i.test(slug) ||
       (!!cfg.postseasonSlug && cfg.postseasonSlug.test(slug) && !/^(regular|pre-?season|off-?season)/i.test(slug)) ||
-      (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text))),
+      (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text)))),
     playIn: seasonType === 5 || /play-?in/i.test(text),
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
@@ -178,6 +188,7 @@ export async function fetchTeamListFor(fetchJson, espnPath) {
   return teams.map(t => ({
     abbr: String(t.team?.abbreviation || '').toLowerCase(),
     name: String(t.team?.displayName || ''),
+    location: String(t.team?.location || ''),
     id: String(t.team?.id ?? ''),
     logo: t.team?.logos?.[0]?.href || '',
   })).filter(t => t.abbr);

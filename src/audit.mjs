@@ -38,7 +38,8 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
     const yrs = years.filter(y => y >= (cfg.firstSeason || 0));
     if (!yrs.length) continue;
     const blank = JSON.parse(JSON.stringify({ leagues: { [league]: db.leagues[league] } }));
-    for (const t of blank.leagues[league].teams) FIELDS.forEach(f => (t[f] = null));
+    const leagueFields = (db.leagues[league].droughts || []).map(d => d.field); const LF = leagueFields.length ? leagueFields : FIELDS;
+    for (const t of blank.leagues[league].teams) LF.forEach(f => (t[f] = null));
     const idx = indexTeams(blank);
     const state = { series: {} };
     const dates = [];
@@ -120,7 +121,7 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
   for (const [league, blank] of Object.entries(replayed)) {
     for (const exp of blank.leagues[league].teams) {
       const team = teamById.get(exp.id);
-      for (const f of FIELDS) {
+      for (const f of ((db.leagues[league].droughts || []).map(d => d.field).length ? (db.leagues[league].droughts || []).map(d => d.field) : FIELDS)) {
         const cur = team[f] ? Date.parse(team[f]) : null;
         const est = exp[f] ? Date.parse(exp[f]) : null;
         const g = gameByTeamField[`${exp.id}:${f}`];
@@ -220,7 +221,9 @@ function coverageSection(report) {
       else if (!c.champions.length) { verdict = '⚠ games found but no champion detected'; warnings++; }
       else { verdict = `⚠ ${c.champions.length} champions detected: ${c.champions.join(', ')}`; warnings++; }
       const types = Object.entries(c.types).map(([k, n]) => `type ${k}: ${n}`).join(', ');
-      return `| ${y} | ${c.finals} (${types || 'none'}) | ${c.games} | ${verdict} |`;
+      const exp = cfg.expectedGames ? cfg.expectedGames(Number(y)) : null;
+      if (exp != null && !none && Math.abs(c.games - exp) > (cfg.expectedTolerance ?? 1)) { verdict += ` ⚠ expected about ${exp} tournament games, found ${c.games}`; warnings++; }
+      return `| ${y} | ${c.finals} (${types || 'none'}) | ${c.games}${exp != null ? ` (expect ${exp})` : ''} | ${verdict} |`;
     });
     let block = `### ${cfg.name}\n| Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |\n|---|---|---|---|\n${lines.join('\n')}`;
 

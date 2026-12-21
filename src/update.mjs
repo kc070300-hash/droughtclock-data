@@ -1,5 +1,5 @@
 // Live mode: look at today's and yesterday's finished playoff games and apply any we haven't seen.
-import { LEAGUES, MAX_FIELD_CHANGES_PER_RUN } from './config.mjs';
+import { LEAGUES, MAX_FIELD_CHANGES_PER_RUN, windowsFor } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndTime } from './espn.mjs';
 import { evaluateGame, applyResult, indexTeams, crossGroup } from './engine.mjs';
 import { etDate, MIN, toIso } from './time.mjs';
@@ -50,6 +50,10 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
   for (const league of Object.keys(LEAGUES)) {
     if (LEAGUES[league].format === 'table') continue;          // league tables have no playoffs: handled by checkTables below
     if (!db.leagues[league] || !(db.leagues[league].teams || []).length) continue;
+    if (LEAGUES[league].liveOnlyInWindows) {                    // big leagues with a short postseason (college basketball): skip the other 10 months
+      const y = new Date(nowMs).getUTCFullYear();
+      if (!windowsFor(LEAGUES[league], y).some(([a, b]) => nowMs >= Date.parse(`${y}-${a}`) - 864e5 && nowMs <= Date.parse(`${y}-${b}`) + 2 * 864e5)) continue;
+    }
     let games = [];
     for (const d of dates) {
       try { games.push(...normalizeScoreboard(league, await fetchJson(scoreboardUrl(league, d)))); }

@@ -27,7 +27,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const groups = await fetchGroups(fetchJson, lk);
 
     const created = !db.leagues[lk];
-    const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [] });
+    const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}) });
     if (!L.droughts || !L.droughts.length) L.droughts = cfg.meta.droughts.map(d => ({ ...d }));
     L.teams ||= [];
     const fields = L.droughts.map(d => d.field);
@@ -42,12 +42,15 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       let t = byEspn.get(e.id) || (sameAbbr && sameAbbr.espnId && sameAbbr.espnId !== e.id ? null : sameAbbr) || byName.get(norm(e.name));   // the same abbreviation on a different ESPN id is a different club
       const division = groups.get(e.id) || cfg.meta.short;
       if (!t) {
-        t = { id: `${lk}-${e.abbr}`, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division };
+        let id = `${lk}-${e.abbr}`; if (L.teams.some(x => x.id === id)) id = `${id}-${e.id}`;       // two programs can share an abbreviation
+        t = { id, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division };
+        if (cfg.meta.group === 'college') t.school = e.location;
         for (const f of fields) t[f] = null;
         L.teams.push(t); added++;
       } else {
         const before = JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]);
         t.espnId = e.id; t.name = e.name || t.name; t.abbr = e.abbr || t.abbr;
+        if (cfg.meta.group === 'college' && e.location) t.school = e.location;
         if (e.logo) t.logo = e.logo;
         if (groups.get(e.id)) t.division = groups.get(e.id); else t.division ||= division;
         if (JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]) !== before) updated++;
