@@ -18,6 +18,9 @@
 //   finalIsLastGameBefore / minPlayoffGames: for old seasons whose rounds are not labelled, the title game is the last game of the season (backfill only)
 //   hiddenTeams: teams kept in the data but kept off the site (set by "Sync teams")
 //   meta:        what "Sync teams" writes into droughts.json for a league that is new to the data file
+// The single clock for the table leagues (World Soccer)
+const TITLE_CLOCK = { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last League Title', clockLabel: 'Since Last League Title', thresholds: [1095, 3650, 7300], featuredYears: 10, short: 'League Title' };
+
 export const LEAGUES = {
   nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, minMinutes: 120, maxMinutes: 270, windows: [['01-01', '02-28']] },
   mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, minMinutes: 105, maxMinutes: 480, windows: [['09-25', '11-10']],
@@ -87,6 +90,37 @@ export const LEAGUES = {
         { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Playoff Appearance',  clockLabel: 'Since Last Playoff Appearance',  thresholds: [365, 1095, null], featuredYears: 4 },
       ],
     },
+  },
+
+  // ---------------- World Soccer: league tables (one clock each: time since the last league title) ----------------
+  // format 'table': no playoffs. The title is won when it is mathematically clinched. tz = where the league plays (for kickoff times in the results files).
+  // footballData = the results file code on football-data.co.uk (1993-94 onward). overrides = seasons that did not end normally.
+  epl: {
+    name: 'Premier League', espn: 'soccer/eng.1', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    tz: 'Europe/London', footballData: 'E0', pointsForWin: () => 3, seasonEnd: [5, 1],
+    meta: { name: 'Premier League', short: 'EPL', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
+  },
+  laliga: {
+    name: 'La Liga', espn: 'soccer/esp.1', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    tz: 'Europe/Madrid', footballData: 'SP1', pointsForWin: y => (y <= 1995 ? 2 : 3), seasonEnd: [5, 1],
+    meta: { name: 'La Liga', short: 'La Liga', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
+  },
+  bundesliga: {
+    name: 'Bundesliga', espn: 'soccer/ger.1', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    tz: 'Europe/Berlin', footballData: 'D1', pointsForWin: y => (y <= 1995 ? 2 : 3), seasonEnd: [5, 20], seasonEndBefore1964: [6, 15],
+    meta: { name: 'Bundesliga', short: 'Bundesliga', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
+  },
+  seriea: {
+    name: 'Serie A', espn: 'soccer/ita.1', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    tz: 'Europe/Rome', footballData: 'I1', pointsForWin: y => (y <= 1994 ? 2 : 3), seasonEnd: [5, 20], seasonEndBefore1930: [6, 1],
+    overrides: { 2006: { at: '2006-07-26T15:00:00Z', how: 'title awarded to Inter on 26 July 2006 after the Calciopoli ruling' } },
+    meta: { name: 'Serie A', short: 'Serie A', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
+  },
+  ligue1: {
+    name: 'Ligue 1', espn: 'soccer/fra.1', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    tz: 'Europe/Paris', footballData: 'F1', pointsForWin: y => (y <= 1994 ? 2 : 3), seasonEnd: [5, 15],
+    overrides: { 2020: { at: '2020-04-30T15:00:00Z', how: 'season stopped by COVID-19; PSG were awarded the title on 30 April 2020' } },
+    meta: { name: 'Ligue 1', short: 'Ligue 1', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
   },
 };
 

@@ -27,6 +27,7 @@ Cost: free (a public GitHub repository gets unlimited Actions minutes).
 | **Update droughts** | by itself, every 5 minutes | Looks at today's and yesterday's games and restarts clocks |
 | **Sync teams (run by hand)** | when you add a league | Reads a league's teams, logos and conferences from ESPN into `droughts.json`. Never touches drought dates |
 | **Audit / backfill (run by hand)** | when you add a league, or to double-check | Replays past seasons and compares with the data. Can fix differences and fill in history |
+| **Build World Soccer titles (run by hand)** | to add or refresh the five leagues | Works out when each league title was clinched (results files from 1993-94 on; estimated dates before that) and puts each club's last title on the site data. The report ends with a live check that ESPN's table is being read correctly |
 | **Set a date by hand (run by hand)** | when a fact is in no data feed | Sets or clears one team's date. You type US Eastern time, for example `2004-11-14 17:30`; it handles daylight saving, and can mark the time of day as an estimate |
 | *(the website)* | | Reads `data/droughts.json` from here |
 
@@ -122,5 +123,27 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (75 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (93 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).
+
+
+## World Soccer (Premier League, La Liga, Bundesliga, Serie A, Ligue 1)
+
+One clock per club: **time since its last league title**. The clock restarts at the final whistle of the match that mathematically clinched the title
+(the leader has more points than any rival can still reach), not on the last day of the season.
+
+1. **Sync teams** with leagues `epl,laliga,bundesliga,seriea,ligue1` (status stays `soon`). This adds the clubs and logos from ESPN.
+2. **Build World Soccer titles** (defaults are fine). Read `reports/titles-latest.md`:
+   - "Clubs that will show NEVER": every club on that list must truly never have won its league. If a club that has won appears here, its name is spelled differently from the champion list: send me the report.
+   - "Live table check": confirms ESPN's current table is being read (club count, leader, status).
+3. Look at it on the real site with `droughtclock.com/world-soccer.html?showsoon=1`.
+4. **Sync teams** again with status `live` to publish.
+
+Where the dates come from:
+- **1993-94 onward:** match results from football-data.co.uk. The clinch match is found by replaying the season; its end is kickoff time + about 105 minutes (the file has kickoff times for recent seasons, otherwise 15:00 local is assumed).
+- **Before that:** the champion lists are from RSSSF (the football statistics archive, updated June 2026) and the date is an estimated end of that season.
+  Both are marked as estimates on the club page.
+- **Two seasons that did not end normally** are set by hand in `config.mjs`: Ligue 1 2019-20 (PSG awarded the title on 30 April 2020) and Serie A 2005-06 (Inter awarded the title on 26 July 2006).
+- **Promoted clubs** get their old title automatically the next time *Sync teams* runs (the history is saved in `data/history/titles.json`).
+- **Next April and May:** the 5-minute updater reads ESPN's table on any day a league match has finished. When the leader cannot be caught, it starts that club's clock by itself.
+  If the top two finish level on points, it does nothing and warns you instead; use *Set a date by hand*.

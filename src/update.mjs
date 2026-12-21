@@ -3,6 +3,7 @@ import { LEAGUES, MAX_FIELD_CHANGES_PER_RUN } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndTime } from './espn.mjs';
 import { evaluateGame, applyResult, indexTeams, crossGroup } from './engine.mjs';
 import { etDate, MIN, toIso } from './time.mjs';
+import { checkTables } from './tablelive.mjs';
 
 // If ESPN gives no end time, assume the game ended about half a polling interval ago.
 const FALLBACK_LAG_MS = 3 * MIN;
@@ -15,6 +16,7 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
   const dates = [...new Set([etDate(nowMs), etDate(nowMs - 24 * 3600 * 1000)])];
 
   for (const league of Object.keys(LEAGUES)) {
+    if (LEAGUES[league].format === 'table') continue;          // league tables have no playoffs: handled by checkTables below
     if (!db.leagues[league] || !(db.leagues[league].teams || []).length) continue;
     let games = [];
     for (const d of dates) {
@@ -38,6 +40,8 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
       log(`${league} ${g.headline} (${g.teams.map(t => t.abbr).join(' v ')}): ${changes.length} change(s) at ${at} [${source}]`);
     }
   }
+
+  await checkTables({ db, state, fetchJson, nowMs, rng, dates, warnings, changes: allChanges, log });
 
   if (allChanges.length > MAX_FIELD_CHANGES_PER_RUN && !force) {
     throw new Error(`Refusing to apply ${allChanges.length} changes in one run (limit ${MAX_FIELD_CHANGES_PER_RUN}). Look at the log, then re-run with --force if it is correct.`);

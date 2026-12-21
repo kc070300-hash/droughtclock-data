@@ -1,6 +1,7 @@
 // Command line entry point:
 //   node src/run.mjs update [--dry] [--force]
 //   node src/run.mjs sync-teams [--league wnba,mls,nwsl] [--status live|soon]
+//   node src/run.mjs build-titles [--league epl,laliga,bundesliga,seriea,ligue1] [--from 1994]
 //   node src/run.mjs set --league mls --team "D.C. United" --field championship --date "2004-11-14 17:30" [--approx] [--clear]
 //   node src/run.mjs audit [--league mls,wnba] [--from 1996 | --years 2025,2026] [--apply [--min-gap MINUTES] [--allow-estimates]]
 import fs from 'node:fs';
@@ -10,6 +11,12 @@ import { runAudit, renderReport } from './audit.mjs';
 import { runSync } from './sync.mjs';
 import { validateDb } from './validate.mjs';
 import { applyManualDate } from './manual.mjs';
+import { buildTitleHistory } from './tables.mjs';
+import { applyTitles } from './titles.mjs';
+import { parseStandings, detectClinch } from './tablelive.mjs';
+import { standingsUrl } from './espn.mjs';
+import { LEAGUES } from './config.mjs';
+import { formatET } from './time.mjs';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const write = (p, o) => fs.writeFileSync(new URL(p, import.meta.url), JSON.stringify(o, null, 2) + '\n');
@@ -25,6 +32,20 @@ async function fetchJson(url, tries = 3) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (e) { err = e; await new Promise(r => setTimeout(r, 800 * (i + 1))); }
+  }
+  throw err;
+}
+
+async function fetchText(url, tries = 3) {
+  let err;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 30000);
+      const res = await fetch(url, { signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; droughtclock-updater/1.0)', accept: 'text/csv,text/plain,*/*' } });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (e) { err = e; await new Promise(r => setTimeout(r, 1000 * (i + 1))); }
   }
   throw err;
 }
@@ -61,12 +82,51 @@ if (cmd === 'update') {
   if (status && !['live', 'soon'].includes(status)) { console.error('--status must be live or soon'); process.exit(2); }
   const before = JSON.stringify(db);
   const { lines } = await runSync({ db, fetchJson, leagues, status });
+  try {                                                  // table leagues (World Soccer): new clubs get their title history straight away
+    const titles = read('../data/history/titles.json');
+    const tl = leagues.filter(l => LEAGUES[l] && LEAGUES[l].format === 'table');
+    if (tl.length) { const r = applyTitles(db, titles, tl); lines.push(`titles: ${r.changes.length} club(s) given their last league title from the saved history`); }
+  } catch { /* no saved history yet: run "Build World Soccer titles" */ }
   validateDb(db, nowMs);
   if (JSON.stringify(db) !== before) write(DATA, db);
   const md = `# Sync teams\n\n${lines.map(l => '- ' + l).join('\n')}\n`;
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
   console.log(md);
+} else if (cmd === 'build-titles') {
+  const champions = read('../data/history/champions.json');
+  const leagues = list(opt('--league')).length ? list(opt('--league')) : ['epl', 'laliga', 'bundesliga', 'seriea', 'ligue1'];
+  const built = await buildTitleHistory({ champions, fetchText, leagues, fromYear: Number(opt('--from') || 1994), nowMs, rng, log: m => console.log(m) });
+  let existing = { leagues: {} }; try { existing = read('../data/history/titles.json'); } catch {}
+  const titles = { generatedAt: built.generatedAt, leagues: { ...existing.leagues, ...built.leagues } };
+  write('../data/history/titles.json', titles);
+  const db = read(DATA);
+  const applied = applyTitles(db, titles, leagues);
+  validateDb(db, nowMs);
+  write(DATA, db);
+  const md = ['# World Soccer: league titles', '', `Built ${built.generatedAt}. A date marked "estimated" means the exact day or minute is unknown; the team page says so.`, '', '## What happened', ...built.lines.map(l => '- ' + l), ''];
+  for (const lk of leagues) {
+    const list = (built.leagues[lk] || []).slice(-14).reverse();
+    if (!list.length) continue;
+    md.push(`## ${LEAGUES[lk].name}: most recent titles`, '', '| Season ended | Champion | Clock starts (ET) | How |', '|---|---|---|---|', ...list.map(e => `| ${e.y} | ${e.club} | ${formatET(e.at)} | ${e.how} |`), '');
+  }
+  md.push('## Clubs in your data that will show NEVER (check this list: every club here should truly never have won the league)', '');
+  for (const lk of leagues) if (applied.never[lk]) md.push(`- **${LEAGUES[lk].name}**: ${applied.never[lk].join(', ') || '(none)'}`);
+  md.push('', '## Past champions that are not in your data right now (relegated or defunct; they get their date back automatically if they return)', '');
+  for (const lk of leagues) if (applied.unmatched[lk]) md.push(`- **${LEAGUES[lk].name}**: ${applied.unmatched[lk].join(', ') || '(none)'}`);
+  md.push('', '## Live table check (is ESPN\'s league table being read correctly right now?)', '');
+  for (const lk of leagues) {
+    try {
+      const entries = parseStandings(await fetchJson(standingsUrl(lk)));
+      const det = detectClinch(entries, { pointsForWin: 3 });
+      const top = [...entries].sort((a, b) => b.pts - a.pts).slice(0, 2).map(e => `${e.name} ${e.pts} pts (${e.gp} played)`).join(', ');
+      md.push(`- **${LEAGUES[lk].name}**: read ${entries.length} clubs; top: ${top || 'n/a'}; status: ${det.status}${det.reason ? ' (' + det.reason + ')' : ''}`);
+    } catch (e) { md.push(`- **${LEAGUES[lk].name}**: could not read ESPN's table (${e.message})`); }
+  }
+  md.push('', `## Dates written to the site: ${applied.changes.length}`, '', ...applied.changes.map(c => `- ${c.league}: ${c.team} (${c.season} title) -> ${formatET(c.after)}`), '');
+  fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
+  fs.writeFileSync(new URL('../reports/titles-latest.md', import.meta.url), md.join('\n'));
+  console.log(md.join('\n'));
 } else if (cmd === 'set') {
   try {
     const db = read(DATA);
