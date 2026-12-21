@@ -1,5 +1,12 @@
 {
   "version": 1,
   "processed": [],
-  "series": {}
+  "series": {},
+  "membership": {
+    "epl": "2026-12-21",
+    "laliga": "2026-12-21",
+    "bundesliga": "2026-12-21",
+    "seriea": "2026-12-21",
+    "ligue1": "2026-12-21"
+  }
 }
