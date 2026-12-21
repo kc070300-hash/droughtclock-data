@@ -15,7 +15,7 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
   const dates = [...new Set([etDate(nowMs), etDate(nowMs - 24 * 3600 * 1000)])];
 
   for (const league of Object.keys(LEAGUES)) {
-    if (!db.leagues[league]) continue;
+    if (!db.leagues[league] || !(db.leagues[league].teams || []).length) continue;
     let games = [];
     for (const d of dates) {
       try { games.push(...normalizeScoreboard(league, await fetchJson(scoreboardUrl(league, d)))); }

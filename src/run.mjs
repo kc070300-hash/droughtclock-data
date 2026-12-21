@@ -1,10 +1,13 @@
 // Command line entry point:
 //   node src/run.mjs update [--dry] [--force]
-//   node src/run.mjs audit [--years 2025,2026] [--apply [--min-gap MINUTES]]
+//   node src/run.mjs sync-teams [--league wnba,mls,nwsl] [--status live|soon]
+//   node src/run.mjs audit [--league mls,wnba] [--from 1996 | --years 2025,2026] [--apply [--min-gap MINUTES] [--allow-estimates]]
 import fs from 'node:fs';
 import { randomInt } from 'node:crypto';
 import { runUpdate } from './update.mjs';
 import { runAudit, renderReport } from './audit.mjs';
+import { runSync } from './sync.mjs';
+import { validateDb } from './validate.mjs';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const write = (p, o) => fs.writeFileSync(new URL(p, import.meta.url), JSON.stringify(o, null, 2) + '\n');
@@ -24,18 +27,10 @@ async function fetchJson(url, tries = 3) {
   throw err;
 }
 
-function validate(db) {
-  if (!db?.leagues) throw new Error('droughts.json has no leagues');
-  for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams) for (const f of ['lastChampionship', 'lastSeriesWin', 'lastAppearance']) {
-    const v = t[f];
-    if (v !== null && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(v)) throw new Error(`Bad date for ${lk} ${t.name} ${f}: ${v}`);
-    if (v && Date.parse(v) > Date.now() + 10 * 60000) throw new Error(`Future date for ${lk} ${t.name} ${f}: ${v}`);
-  }
-}
-
 const [cmd, ...args] = process.argv.slice(2);
 const flag = n => args.includes(n);
-const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+const opt = n => { const i = args.indexOf(n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : null; };
+const list = v => (v || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 const nowMs = Date.now();
 const rng = () => randomInt(0, 60);
 
@@ -44,7 +39,7 @@ if (cmd === 'update') {
   const before = JSON.stringify(db);
   const out = await runUpdate({ db, state, fetchJson, nowMs, rng, log: m => console.log(m), force: flag('--force') });
   out.warnings.forEach(w => console.warn('WARNING:', w));
-  validate(out.db);
+  validateDb(out.db, nowMs);
   if (flag('--dry')) { console.log(`dry run: ${out.changes.length} change(s)`); process.exit(0); }
   if (JSON.stringify(out.db) !== before) write(DATA, out.db);
   write(STATE, out.state);
@@ -57,17 +52,34 @@ if (cmd === 'update') {
   let beat = ''; try { beat = fs.readFileSync(new URL(BEAT, import.meta.url), 'utf8').trim(); } catch {}
   if (beat !== today) fs.writeFileSync(new URL(BEAT, import.meta.url), today + '\n');
   console.log(`done: ${out.changes.length} change(s)`);
+} else if (cmd === 'sync-teams') {
+  const db = read(DATA);
+  const leagues = list(opt('--league')).length ? list(opt('--league')) : ['wnba', 'mls', 'nwsl'];
+  const status = opt('--status');
+  if (status && !['live', 'soon'].includes(status)) { console.error('--status must be live or soon'); process.exit(2); }
+  const before = JSON.stringify(db);
+  const { lines } = await runSync({ db, fetchJson, leagues, status });
+  validateDb(db, nowMs);
+  if (JSON.stringify(db) !== before) write(DATA, db);
+  const md = `# Sync teams\n\n${lines.map(l => '- ' + l).join('\n')}\n`;
+  fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
+  fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
+  console.log(md);
 } else if (cmd === 'audit') {
   const db = read(DATA);
   const thisYear = new Date(nowMs).getUTCFullYear();
-  const years = (opt('--years') || `${thisYear - 1},${thisYear}`).split(',').map(Number);
-  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: Number(opt('--min-gap') ?? 0), log: m => console.log(m) });
-  const md = renderReport(result, { nowMs, years });
+  let years;
+  if (opt('--years')) years = opt('--years').split(',').map(Number);
+  else if (opt('--from')) { years = []; for (let y = Number(opt('--from')); y <= thisYear; y++) years.push(y); }
+  else years = [thisYear - 1, thisYear];
+  const leagues = list(opt('--league'));
+  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: Number(opt('--min-gap') ?? 0), allowEstimates: flag('--allow-estimates'), leagues, log: m => console.log(m) });
+  const md = renderReport(result, { nowMs, years, leagues: leagues.length ? leagues : null });
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/audit-latest.md', import.meta.url), md);
-  if (flag('--apply') && result.applied.length) { validate(db); write(DATA, db); }
+  if (flag('--apply') && result.applied.length) { validateDb(db, nowMs); write(DATA, db); }
   console.log(md);
 } else {
-  console.log('usage: node src/run.mjs update [--dry] [--force] | audit [--years 2025,2026] [--apply]');
+  console.log('usage: node src/run.mjs update [--dry] [--force] | sync-teams [--league a,b] [--status live|soon] | audit [--league a,b] [--from YEAR | --years Y1,Y2] [--apply] [--min-gap N] [--allow-estimates]');
   process.exit(2);
 }

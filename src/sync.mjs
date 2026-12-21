@@ -1,0 +1,53 @@
+// "Sync teams": make droughts.json know about a league's teams (names, logos, conferences) straight from ESPN.
+// It creates the league if it is new (status "soon"), adds missing teams with empty drought dates, and refreshes names/logos.
+// It never touches existing drought dates. Run the Audit afterwards to fill the dates in.
+import { LEAGUES } from './config.mjs';
+import { fetchTeamList, fetchGroups } from './espn.mjs';
+import { norm } from './engine.mjs';
+
+export async function runSync({ db, fetchJson, leagues, status = null }) {
+  const lines = [];
+  for (const lk of leagues) {
+    const cfg = LEAGUES[lk];
+    if (!cfg || !cfg.meta) { lines.push(`${lk}: no sync settings in config.mjs (skipped)`); continue; }
+    let list;
+    try { list = await fetchTeamList(fetchJson, lk); } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
+    if (!list.length) { lines.push(`${lk}: ESPN returned no teams (skipped)`); continue; }
+    const groups = await fetchGroups(fetchJson, lk);
+
+    const created = !db.leagues[lk];
+    const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [] });
+    if (!L.droughts || !L.droughts.length) L.droughts = cfg.meta.droughts.map(d => ({ ...d }));
+    L.teams ||= [];
+    const fields = L.droughts.map(d => d.field);
+
+    const byEspn = new Map(L.teams.filter(t => t.espnId).map(t => [t.espnId, t]));
+    const byAbbr = new Map(L.teams.map(t => [t.abbr, t]));
+    const byName = new Map(L.teams.map(t => [norm(t.name), t]));
+    const seen = new Set();
+    let added = 0, updated = 0;
+    for (const e of list) {
+      let t = byEspn.get(e.id) || byAbbr.get(e.abbr) || byName.get(norm(e.name));
+      const division = groups.get(e.id) || cfg.meta.short;
+      if (!t) {
+        t = { id: `${lk}-${e.abbr}`, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division };
+        for (const f of fields) t[f] = null;
+        L.teams.push(t); added++;
+      } else {
+        const before = JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]);
+        t.espnId = e.id; t.name = e.name || t.name; t.abbr = e.abbr || t.abbr;
+        if (e.logo) t.logo = e.logo;
+        if (groups.get(e.id)) t.division = groups.get(e.id); else t.division ||= division;
+        if (JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]) !== before) updated++;
+      }
+      seen.add(t);
+    }
+    const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
+    if (status) L.status = status;
+    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated)` +
+      `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
+      `${missing.length ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}` +
+      `${status ? `; status is now "${L.status}"` : ''}`);
+  }
+  return { db, lines };
+}

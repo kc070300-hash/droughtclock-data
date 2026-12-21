@@ -1,12 +1,14 @@
 // The only file that knows what ESPN's data looks like.
 // If ESPN changes, this is the only file to fix. Everything else works on the "normalized game" it returns.
-import { LEAGUES, ESPN_BASE } from './config.mjs';
+import { LEAGUES, ESPN_BASE, ESPN_V2 } from './config.mjs';
 
 export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}&limit=300`;
 export const teamsUrl = league => `${ESPN_BASE}/${LEAGUES[league].espn}/teams?limit=100`;
+export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
-function inferBestOf(text) {
+function inferBestOf(cfg, text) {
+  if (cfg.inferBestOf) return cfg.inferBestOf(text);
   if (/wild ?card/i.test(text)) return 3;
   if (/division|alds|nlds/i.test(text)) return 5;
   return 7;
@@ -29,37 +31,43 @@ export function normalizeEvent(league, ev) {
     name: String(c.team?.displayName || c.team?.name || ''),
     score: Number(c.score),
     winner: c.winner === true,
+    advance: c.advance === true,                                   // soccer: the team that goes through a two-legged tie
+    aggregate: c.aggregateScore != null ? Number(c.aggregateScore) : null,
   }));
   if (!teams.some(t => t.winner) && teams[0].score !== teams[1].score && !Number.isNaN(teams[0].score)) {
     (teams[0].score > teams[1].score ? teams[0] : teams[1]).winner = true;
   }
 
   let series = null;
-  if (comp.series && cfg.format === 'series') {
+  if (comp.series && (cfg.format === 'series' || cfg.format === 'soccer')) {
     const wins = {};
     for (const sc of comp.series.competitors || []) {
       const t = teams.find(x => x.id === String(sc.id));
       if (t && sc.wins != null) wins[t.abbr] = Number(sc.wins);
     }
     series = {
-      bestOf: Number(comp.series.totalCompetitions) || cfg.defaultBestOf || inferBestOf(text),
+      bestOf: Number(comp.series.totalCompetitions) || cfg.defaultBestOf || (cfg.format === 'series' ? inferBestOf(cfg, text) : 1),
       wins: Object.keys(wins).length === 2 ? wins : null,
       completed: !!comp.series.completed,
     };
   } else if (cfg.format === 'series') {
-    series = { bestOf: cfg.defaultBestOf || inferBestOf(text), wins: null, completed: false };
+    series = { bestOf: cfg.defaultBestOf || inferBestOf(cfg, text), wins: null, completed: false };
   }
+
+  // two-legged ties (soccer): ESPN gives the leg number, or it is in the headline
+  const leg = comp.leg?.value ?? (/\b(1st|first) leg\b/i.test(text) ? 1 : /\b(2nd|second) leg\b/i.test(text) ? 2 : null);
 
   return {
     id: String(ev.id),
     league,
     startsAt: ev.date || comp.date,
     final: st.completed === true,
-    postseason: seasonType === 3 || /post/i.test(slug),
+    postseason: seasonType === 3 || /post|playoff/i.test(slug) || (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text))),
     playIn: seasonType === 5 || /play-?in/i.test(text),
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
     isFinalRound: cfg.finalRound.test(text),
+    leg,
     teams,
     series,
   };
@@ -81,7 +89,7 @@ export const countsAsPlayoffGame = g => g.final && g.postseason && !g.playIn && 
 //      shortest realistic game (an "end game" entry 29 minutes after kickoff, seen in a real NFL playoff game, is not the end).
 //      Otherwise use the latest remaining play.
 // Returns { endMs, method, tail } or null. `tail` = the last few plays seen (shown in the audit for diagnosis).
-const END_OF_GAME = /end of game|end game|game end|game over|^final$/i;
+const END_OF_GAME = /end of game|end game|game end|game over|full time|match end|^final$/i;
 
 export async function lookupEndDetail(fetchJson, game, nowMs) {
   try {
@@ -126,9 +134,30 @@ export async function lookupEndTime(fetchJson, game, nowMs) {
   return (await lookupEndDetail(fetchJson, game, nowMs))?.endMs ?? null;
 }
 
-// Every team ESPN lists for a league: [{ abbr, name }]. Used by the audit to catch name/abbreviation mismatches early.
+// Every team ESPN lists for a league: [{ abbr, name, id, logo }]. Used by the audit and by "Sync teams".
 export async function fetchTeamList(fetchJson, league) {
   const json = await fetchJson(teamsUrl(league));
   const teams = json?.sports?.[0]?.leagues?.[0]?.teams || [];
-  return teams.map(t => ({ abbr: String(t.team?.abbreviation || '').toLowerCase(), name: String(t.team?.displayName || '') })).filter(t => t.abbr);
+  return teams.map(t => ({
+    abbr: String(t.team?.abbreviation || '').toLowerCase(),
+    name: String(t.team?.displayName || ''),
+    id: String(t.team?.id ?? ''),
+    logo: t.team?.logos?.[0]?.href || '',
+  })).filter(t => t.abbr);
+}
+
+// Which conference/division each team is in: Map(teamId -> "Eastern Conference"). Best effort; empty if ESPN has none.
+export async function fetchGroups(fetchJson, league) {
+  const out = new Map();
+  try {
+    const json = await fetchJson(standingsUrl(league));
+    (function walk(node, group) {
+      if (!node || typeof node !== 'object') return;
+      const kids = Array.isArray(node.children) ? node.children : [];
+      kids.forEach(c => walk(c, c.name || group));
+      const entries = node.standings?.entries;
+      if (Array.isArray(entries) && group) entries.forEach(e => out.set(String(e.team?.id), group));
+    })(json, null);
+  } catch { /* conferences are a nice-to-have */ }
+  return out;
 }

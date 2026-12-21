@@ -1,21 +1,77 @@
-// One entry per league. To add a league: add an entry here, add its teams to data/droughts.json.
+// One entry per league. To add a league: add an entry here, run "Sync teams" (it fills in the teams), then run the Audit.
 //   espn:        ESPN's path for the league
 //   format:      'single' = every playoff game is its own round (NFL)
-//                'series' = best-of-N series (NBA, NHL, MLB)
+//                'series' = best-of-N series (NBA, NHL, MLB, WNBA)
+//                'soccer' = single matches, two-legged ties, or short series (MLS, NWSL); draws are possible
 //   finalRound:  text that appears in the game's headline only for the championship round
-//   exclude:     games that look like playoffs but must not count (e.g. the Pro Bowl)
+//   exclude:     games that look like playoffs but must not count (e.g. the Pro Bowl, other cups)
+//   postseasonHint: headline text that marks a playoff game when ESPN's season type is missing (soccer)
 //   typicalMinutes / windows: only used by the audit (rough game length, and when playoffs happen)
+//   windowsByYear: playoff dates that differ in particular years (pandemic seasons)
 //   minMinutes / maxMinutes: shortest and longest plausible game. An "End of Game" entry earlier than start + min is
 //                not believed; any ESPN timestamp later than start + max is ignored
+//   firstSeason: first year the audit looks at; noPlayoffYears: years with no playoffs at all
+//   meta:        what "Sync teams" writes into droughts.json for a league that is new to the data file
 export const LEAGUES = {
   nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, minMinutes: 120, maxMinutes: 270, windows: [['01-01', '02-28']] },
-  mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, minMinutes: 105, maxMinutes: 480, windows: [['09-25', '11-10']] },
-  nba: { name: 'NBA', espn: 'basketball/nba', format: 'series', defaultBestOf: 7,    finalRound: /nba finals/i,         exclude: /all-star/i, typicalMinutes: 150, minMinutes: 105, maxMinutes: 240, windows: [['04-10', '06-30']] },
-  nhl: { name: 'NHL', espn: 'hockey/nhl',     format: 'series', defaultBestOf: 7,    finalRound: /stanley cup final/i,  exclude: null,        typicalMinutes: 155, minMinutes: 110, maxMinutes: 270, windows: [['04-10', '07-05']] },
+  mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, minMinutes: 105, maxMinutes: 480, windows: [['09-25', '11-10']],
+         windowsByYear: { 2020: [['09-29', '10-30']] } },
+  nba: { name: 'NBA', espn: 'basketball/nba', format: 'series', defaultBestOf: 7,    finalRound: /nba finals/i,         exclude: /all-star/i, typicalMinutes: 150, minMinutes: 105, maxMinutes: 240, windows: [['04-10', '06-30']],
+         windowsByYear: { 2020: [['08-15', '10-15']], 2021: [['05-18', '07-23']] } },
+  nhl: { name: 'NHL', espn: 'hockey/nhl',     format: 'series', defaultBestOf: 7,    finalRound: /stanley cup final/i,  exclude: null,        typicalMinutes: 155, minMinutes: 110, maxMinutes: 270, windows: [['04-10', '07-05']],
+         windowsByYear: { 2020: [['08-01', '09-30']], 2021: [['05-15', '07-08']] } },
+
+  wnba: {
+    name: 'WNBA', espn: 'basketball/wnba', format: 'series', defaultBestOf: null,
+    finalRound: /wnba finals/i, exclude: /all-star|commissioner|skills/i,
+    typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 1997, windows: [['08-15', '10-25']],
+    // ESPN usually states the length of each series; this is only the fallback: finals and semifinals best-of-5, earlier rounds best-of-3
+    inferBestOf: text => (/finals|semifinal/i.test(text) ? 5 : 3),
+    meta: {
+      name: "Women's National Basketball Association", short: 'WNBA', group: 'us-pro', layout: 'cards',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last WNBA Championship',    clockLabel: 'Since Last WNBA Championship',    thresholds: [730, 2190, 3650], featuredYears: 10 },
+        { key: 'seriesWin',    field: 'lastSeriesWin',    icon: '🎯', label: 'Last Playoff Series Win',   clockLabel: 'Since Last Playoff Series Win',   thresholds: [365, 1460, null], featuredYears: 6, short: 'Series Win' },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Playoff Appearance',   clockLabel: 'Since Last Playoff Appearance',   thresholds: [365, 1095, null], featuredYears: 4 },
+      ],
+    },
+  },
+  mls: {
+    name: 'MLS', espn: 'soccer/usa.1', format: 'soccer', defaultBestOf: null,
+    finalRound: /\bmls cup\b/i, exclude: /leagues cup|open cup|all-star|campeones|concacaf|skills/i,
+    postseasonHint: /round one|wild card|conference (semi)?finals?|eastern conference|western conference|mls cup|playoff/i,
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-20']],
+    meta: {
+      name: 'Major League Soccer', short: 'MLS', group: 'us-pro', layout: 'cards',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last MLS Cup',             clockLabel: 'Since Last MLS Cup',             thresholds: [730, 2190, 3650], featuredYears: 10 },
+        { key: 'seriesWin',    field: 'lastSeriesWin',    icon: '🎯', label: 'Last Playoff Round Win',   clockLabel: 'Since Last Playoff Round Win',   thresholds: [365, 1460, null], featuredYears: 6, short: 'Round Win' },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Playoff Appearance',  clockLabel: 'Since Last Playoff Appearance',  thresholds: [365, 1095, null], featuredYears: 4 },
+      ],
+    },
+  },
+  nwsl: {
+    name: 'NWSL', espn: 'soccer/usa.nwsl', format: 'soccer', defaultBestOf: null,
+    finalRound: /\bnwsl championship\b|^championship$|championship (game|final)/i, exclude: /challenge cup|summer cup|fall series|community shield|nwsl x|all-star|concacaf/i,
+    postseasonHint: /quarterfinal|semifinal|championship|playoff/i,
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020], windows: [['08-15', '11-30']],
+    meta: {
+      name: "National Women's Soccer League", short: 'NWSL', group: 'us-pro', layout: 'cards',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last NWSL Championship',   clockLabel: 'Since Last NWSL Championship',   thresholds: [730, 2190, 3650], featuredYears: 8 },
+        { key: 'seriesWin',    field: 'lastSeriesWin',    icon: '🎯', label: 'Last Playoff Round Win',   clockLabel: 'Since Last Playoff Round Win',   thresholds: [365, 1460, null], featuredYears: 5, short: 'Round Win' },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Playoff Appearance',  clockLabel: 'Since Last Playoff Appearance',  thresholds: [365, 1095, null], featuredYears: 4 },
+      ],
+    },
+  },
 };
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
+export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';
+
+// Playoff date windows for one league in one year
+export const windowsFor = (cfg, year) => (cfg.windowsByYear && cfg.windowsByYear[year]) || cfg.windows;
 
 // Safety limits
-export const SAME_GAME_WINDOW_MIN = 90;   // a new result within 90 min of the stored time is treated as the same game
+export const SAME_GAME_WINDOW_MIN = 90;   // a new result within 90 minutes of the stored time is treated as the same game
 export const MAX_FIELD_CHANGES_PER_RUN = 60;

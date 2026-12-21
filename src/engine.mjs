@@ -4,49 +4,77 @@ import { MIN, stampWithSeconds } from './time.mjs';
 
 export const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-// Teams can be found by their abbreviation, by an optional "espn" alias in droughts.json (for when ESPN's
-// abbreviation differs from the one in your data), or by team name.
+// Teams can be found by ESPN's team id (best), abbreviation, an optional "espn" alias in droughts.json
+// (for when ESPN's abbreviation differs from the one in your data), or team name.
 export function indexTeams(db) {
   const m = new Map();
-  for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams) {
+  for (const [lk, L] of Object.entries(db.leagues)) for (const t of L.teams || []) {
     m.set(`${lk}:${t.abbr}`, t);
     if (t.espn) m.set(`${lk}:${t.espn}`, t);
+    if (t.espnId) m.set(`${lk}:id:${t.espnId}`, t);
     m.set(`${lk}:name:${norm(t.name)}`, t);
   }
   return m;
 }
 
 export function resolveTeam(idx, league, gameTeam) {
-  return idx.get(`${league}:${gameTeam.abbr}`) || (gameTeam.name ? idx.get(`${league}:name:${norm(gameTeam.name)}`) : undefined);
+  return (gameTeam.id && idx.get(`${league}:id:${gameTeam.id}`)) ||
+         idx.get(`${league}:${gameTeam.abbr}`) ||
+         (gameTeam.name ? idx.get(`${league}:name:${norm(gameTeam.name)}`) : undefined);
+}
+
+// Has this game won a best-of-N series? `state.series` remembers series scores between games and between runs.
+function seriesClinched(game, state, winner, loser, opts) {
+  const year = new Date(game.startsAt).getUTCFullYear();
+  const key = `${game.league}:${year}:${[winner.abbr, loser.abbr].sort().join('-')}`;
+  state.series ||= {};
+  const rec = (state.series[key] ||= { wins: {}, ids: [], t: Date.parse(game.startsAt) });
+  if (!rec.ids.includes(game.id)) {
+    rec.ids.push(game.id);
+    rec.wins[winner.abbr] = (rec.wins[winner.abbr] || 0) + 1;
+  }
+  // Live mode: ESPN's own series score (taken right after the game) is the most reliable.
+  const snap = opts.trustSnapshot ? game.series?.wins : null;
+  const wins = snap && snap[winner.abbr] != null && snap[loser.abbr] != null ? snap : rec.wins;
+  const bestOf = game.series?.bestOf;
+  return bestOf
+    ? (wins[winner.abbr] || 0) >= Math.floor(bestOf / 2) + 1
+    : !!(opts.trustSnapshot && game.series?.completed);
+}
+
+function evaluateSoccer(game, state, opts, teams, flagged) {
+  const other = t => game.teams.find(x => x !== t);
+  const res = { winner: null, loser: null, teams, clinched: false, champion: false };
+  const setWinner = t => { res.winner = t.abbr; res.loser = other(t).abbr; };
+  const bestOf = game.series?.bestOf || 1;
+  if (bestOf > 1) {                                   // short series, e.g. a best-of-three first round
+    if (flagged) { setWinner(flagged); res.clinched = seriesClinched(game, state, flagged, other(flagged), opts); }
+  } else if (game.leg === 1) {                        // first leg of a two-legged tie: appearance only
+    if (flagged) setWinner(flagged);
+  } else if (game.leg === 2) {                        // second leg: decides who goes through
+    const [a, b] = game.teams;
+    const byAgg = a.aggregate != null && b.aggregate != null && a.aggregate !== b.aggregate ? (a.aggregate > b.aggregate ? a : b) : null;
+    const adv = game.teams.find(t => t.advance) || byAgg || flagged;
+    if (adv) { setWinner(adv); res.clinched = true; }
+  } else if (flagged) {                               // single knockout match (penalty winners are flagged by ESPN too)
+    setWinner(flagged); res.clinched = true;
+  }
+  res.champion = res.clinched && !!game.isFinalRound;
+  return res;
 }
 
 // Work out what a finished playoff game means: who won, did it end a series, did it win the title.
-// `state.series` remembers series scores so we can tell when a series is clinched.
 export function evaluateGame(game, state, opts = {}) {
   const cfg = LEAGUES[game.league];
-  const winner = game.teams.find(t => t.winner);
+  const teams = game.teams.map(t => t.abbr);
+  const flagged = game.teams.find(t => t.winner) || null;
+  if (cfg.format === 'soccer') return evaluateSoccer(game, state, opts, teams, flagged);
+
+  const winner = flagged;
   const loser = game.teams.find(t => t !== winner);
   if (!winner || !loser) return null;
-
-  let clinched = true;
-  if (cfg.format === 'series') {
-    const year = new Date(game.startsAt).getUTCFullYear();
-    const key = `${game.league}:${year}:${[winner.abbr, loser.abbr].sort().join('-')}`;
-    state.series ||= {};
-    const rec = (state.series[key] ||= { wins: {}, ids: [], t: Date.parse(game.startsAt) });
-    if (!rec.ids.includes(game.id)) {
-      rec.ids.push(game.id);
-      rec.wins[winner.abbr] = (rec.wins[winner.abbr] || 0) + 1;
-    }
-    // Live mode: ESPN's own series score (taken right after the game) is the most reliable.
-    const snap = opts.trustSnapshot ? game.series?.wins : null;
-    const wins = snap && snap[winner.abbr] != null && snap[loser.abbr] != null ? snap : rec.wins;
-    const bestOf = game.series?.bestOf;
-    clinched = bestOf
-      ? (wins[winner.abbr] || 0) >= Math.floor(bestOf / 2) + 1
-      : !!(opts.trustSnapshot && game.series?.completed);
-  }
-  return { winner: winner.abbr, loser: loser.abbr, clinched, champion: clinched && game.isFinalRound };
+  const clinched = cfg.format === 'series' ? seriesClinched(game, state, winner, loser, opts) : true;
+  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion: clinched && game.isFinalRound };
 }
 
 // Apply one game's result to the data. Only ever moves a date FORWARD.
@@ -63,6 +91,7 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
       if (cur !== null && Date.parse(at) - cur < SAME_GAME_WINDOW_MIN * MIN) continue; // not newer (or same game)
       changes.push({ league: game.league, teamId: team.id, team: team.name, field: rule.field, from: team[rule.field], to: at, gameId: game.id, headline: game.headline });
       team[rule.field] = at;
+      if (team.approx) { team.approx = team.approx.filter(f => f !== rule.field); if (!team.approx.length) delete team.approx; }   // a live result carries a real end time
     }
   }
   return { changes, unknown, at };
