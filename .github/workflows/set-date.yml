@@ -1,0 +1,70 @@
+name: Set a date by hand (run by hand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'League: nfl, mlb, nba, nhl, wnba, mls or nwsl'
+        required: true
+      team:
+        description: 'Team name as shown on the site, for example D.C. United'
+        required: true
+      field:
+        description: 'Which clock'
+        type: choice
+        options:
+          - championship
+          - seriesWin
+          - appearance
+        default: championship
+      date_et:
+        description: 'When that game ended, US Eastern time, like 2004-11-14 17:30 (leave empty only if "clear" is ticked)'
+        default: ''
+      approx:
+        description: 'The time of day is a guess (the team page will say so)'
+        type: boolean
+        default: true
+      clear:
+        description: 'Erase this date instead (the clock will show NEVER)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: droughts-data
+  cancel-in-progress: false
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set the date
+        env:
+          LEAGUE: ${{ inputs.league }}
+          TEAM: ${{ inputs.team }}
+          FIELD: ${{ inputs.field }}
+          DATE_ET: ${{ inputs.date_et }}
+          APPROX: ${{ inputs.approx }}
+          CLEAR: ${{ inputs.clear }}
+        run: |
+          ARGS=(--league "$LEAGUE" --team "$TEAM" --field "$FIELD")
+          if [ "$CLEAR" = "true" ]; then ARGS+=(--clear); else ARGS+=(--date "$DATE_ET"); fi
+          if [ "$APPROX" = "true" ]; then ARGS+=(--approx); fi
+          node src/run.mjs set "${ARGS[@]}"
+      - name: Save
+        run: |
+          git config user.name  "droughtclock-bot"
+          git config user.email "droughtclock-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes."; else
+            git commit -m "Set a date by hand"
+            git pull --rebase
+            git push
+          fi
