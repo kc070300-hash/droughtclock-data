@@ -5916,7 +5916,10 @@
           "division": "Mountain West Conference",
           "school": "San José State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "1996-03-20T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "ncaab-usa",
@@ -7079,7 +7082,10 @@
           "division": "Conference USA",
           "school": "Florida International",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "1995-03-20T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "ncaab-for",
@@ -9814,6 +9820,20 @@
           "school": "Youngstown State",
           "lastChampionship": null,
           "lastAppearance": null
+        },
+        {
+          "id": "ncaab-sfpa",
+          "abbr": "sfpa",
+          "espnId": "2598",
+          "name": "Saint Francis Red Wolves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2598.png",
+          "division": "Northeast Conference",
+          "school": "Saint Francis",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-20T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         }
       ],
       "intro": "Every Division I program, ranked by how long it has been. Click a program for its live clocks."
