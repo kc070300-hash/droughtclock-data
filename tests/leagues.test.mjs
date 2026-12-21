@@ -19,9 +19,9 @@ const mkDb = () => ({ leagues: {
 const find = (db, lk, abbr) => db.leagues[lk].teams.find(t => t.abbr === abbr);
 
 // ESPN-shaped event. type: season type (3 = postseason), winner: abbr or null (draw)
-function ev({ id, start, headline, a, b, winner = null, scoreA = 1, scoreB = 0, type = 3, leg, advance, agg, series, aId, bId, aName, bName }) {
+function ev({ id, start, headline, a, b, winner = null, scoreA = 1, scoreB = 0, type = 3, slug, leg, advance, agg, series, aId, bId, aName, bName }) {
   return {
-    id, date: start, name: headline, season: { year: 2024, type, slug: type === 3 ? 'postseason' : 'regular-season' },
+    id, date: start, name: headline, season: { year: 2024, type, slug: slug || (type === 3 ? 'postseason' : 'regular-season') },
     competitions: [{
       status: { type: { completed: true } }, notes: [{ headline }], ...(leg ? { leg: { value: leg } } : {}),
       competitors: [
@@ -333,4 +333,81 @@ test('Audit lists unmatched ESPN teams with their name and id so franchise moves
   const g = ev({ id: 'u1', start: '2024-12-07T01:00Z', headline: 'MLS Cup', a: 'chv', b: 'ccc', winner: 'ccc', aId: 777, bId: 3, aName: 'Chivas USA' });
   const out = await runAudit({ db, fetchJson: feed({ [MLS('20241207')]: { events: [g] } }), years: [2024], nowMs: NOW, leagues: ['mls'] });
   assert.ok([...out.report.unknownTeams].some(t => t.includes('Chivas USA') && t.includes('777')));
+});
+
+// ---------------- Soccer phases come from ESPN's season slug ----------------
+test('MLS: ESPN gives soccer odd numeric season types; the slug "mls-cup" marks the title game, "regular-season" never counts', async () => {
+  const db = mkDb();
+  const cup = ev({ id: 's1', start: '2024-12-08T01:00Z', headline: 'New England Revolution at Vancouver Whitecaps', a: 'ccc', b: 'aaa', winner: 'ccc', aId: 3, bId: 1, type: 12312, slug: 'mls-cup' });
+  const reg = ev({ id: 's2', start: '2024-12-07T01:00Z', headline: 'Team at Team', a: 'bbb', b: 'ccc', winner: 'bbb', aId: 2, bId: 3, type: 13846, slug: 'regular-season' });
+  const { changes } = await run(db, { [MLS(TODAY)]: { events: [cup] }, [MLS(YESTERDAY)]: { events: [reg] } });
+  assert.notEqual(find(db, 'mls', 'ccc').lastChampionship, null);
+  assert.equal(find(db, 'mls', 'bbb').lastAppearance, null);                     // the regular-season game was ignored
+  assert.equal(changes.length, 4);                                               // 3 for the winner (title, round win, appearance) + 1 for the runner-up
+});
+
+test('MLS conference finals slugs count as playoffs but are not the title game', async () => {
+  const db = mkDb();
+  const g = ev({ id: 's3', start: '2024-12-07T01:00Z', headline: 'Team at Team', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 1, bId: 2, type: 8620, slug: 'eastern-conference-playoffs---finals' });
+  await run(db, { [MLS(TODAY)]: { events: [g] } });
+  assert.notEqual(find(db, 'mls', 'aaa').lastSeriesWin, null);
+  assert.equal(find(db, 'mls', 'aaa').lastChampionship, null);
+});
+
+test('NWSL: the old slugs "semifinals" and "finals" are playoff games; "finals" is the championship', async () => {
+  const db = mkDb();
+  const semi = ev({ id: 'w1', start: '2013-08-24T23:00Z', headline: 'Team at Team', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 21, bId: 22, type: 4612, slug: 'semifinals' });
+  const fin = ev({ id: 'w2', start: '2013-08-31T23:00Z', headline: 'Team at Team', a: 'aaa', b: 'bbb', winner: 'bbb', aId: 21, bId: 22, type: 4613, slug: 'finals' });
+  const reg = ev({ id: 'w3', start: '2013-08-17T23:00Z', headline: 'Team at Team', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 21, bId: 22, type: 4611, slug: 'regular-season' });
+  const out = await runAudit({ db, fetchJson: feed({ [scoreboardUrl('nwsl', '20130824')]: { events: [semi] }, [scoreboardUrl('nwsl', '20130831')]: { events: [fin] }, [scoreboardUrl('nwsl', '20130817')]: { events: [reg] } }), years: [2013], nowMs: NOW, leagues: ['nwsl'] });
+  assert.deepEqual(out.report.coverage.nwsl[2013].champions, ['BBB FC']);
+  assert.equal(out.report.coverage.nwsl[2013].games, 2);
+});
+
+test('Old WNBA seasons label every game "PLAYOFFS": the title game is the last game of the season, so there is exactly one champion', async () => {
+  const db = mkDb();
+  db.leagues.wnba.teams.push(team('wnba', 'ccc', 13));
+  const games = Array.from({ length: 11 }, (_, i) => ev({ id: `p${i}`, start: `2005-09-${String(1 + i).padStart(2, '0')}T23:00Z`, headline: 'PLAYOFFS', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 11, bId: 12 }));
+  const boards = {};
+  for (const g of games) boards[scoreboardUrl('wnba', g.date.slice(0, 10).replaceAll('-', ''))] = { events: [g] };
+  const out = await runAudit({ db, fetchJson: feed(boards), years: [2005], nowMs: NOW, leagues: ['wnba'] });
+  assert.deepEqual(out.report.coverage.wnba[2005].champions, ['AAA FC']);       // one, not one per series game
+  // a thin season (too few games to trust) is NOT guessed
+  const db2 = mkDb();
+  const out2 = await runAudit({ db: db2, fetchJson: feed({ [scoreboardUrl('wnba', '20010826')]: { events: [ev({ id: 'q1', start: '2001-08-26T23:00Z', headline: 'PLAYOFFS', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 11, bId: 12 })] } }), years: [2001], nowMs: NOW, leagues: ['wnba'] });
+  assert.deepEqual(out2.report.coverage.wnba[2001].champions, []);
+});
+
+test('Sync teams keeps configured teams off the site (Houston Comets) and says so', async () => {
+  const db = { leagues: {} };
+  const tj = { sports: [{ leagues: [{ teams: [
+    { team: { id: '6', abbreviation: 'HOU', displayName: 'Houston Comets', logos: [{ href: 'https://x/hou.png' }] } },
+    { team: { id: '20', abbreviation: 'SEA', displayName: 'Seattle Storm', logos: [{ href: 'https://x/sea.png' }] } },
+  ] }] }] };
+  const { lines } = await runSync({ db, fetchJson: feed({ [teamsUrl('wnba')]: tj }), leagues: ['wnba'] });
+  const L = db.leagues.wnba;
+  assert.equal(L.teams.find(t => t.name === 'Houston Comets').hidden, true);
+  assert.equal(L.teams.find(t => t.name === 'Seattle Storm').hidden, undefined);
+  assert.match(lines[0], /kept off the site: Houston Comets/);
+  validateDb(db);
+});
+
+test('Sync teams on a big-four league only refreshes logos: no teams added, no dates touched, no strict matching switched on', async () => {
+  const db = { leagues: { nfl: { droughts: [], teams: [
+    { id: 'nfl-no', abbr: 'no', name: 'New Orleans Saints', logo: 'https://a.espncdn.com/i/teamlogos/nhl/500/no.png', lastChampionship: '2010-02-07T23:00:00Z', lastSeriesWin: '2019-01-01T00:00:00Z', lastAppearance: '2020-01-01T00:00:00Z' },
+    { id: 'nfl-gb', abbr: 'gb', name: 'Green Bay Packers', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', lastChampionship: null, lastSeriesWin: null, lastAppearance: null },
+  ] } } };
+  const tj = { sports: [{ leagues: [{ teams: [
+    { team: { id: '18', abbreviation: 'NO', displayName: 'New Orleans Saints', logos: [{ href: 'https://a.espncdn.com/i/teamlogos/nfl/500/no.png' }] } },
+    { team: { id: '9', abbreviation: 'GB', displayName: 'Green Bay Packers', logos: [{ href: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png' }] } },
+    { team: { id: '99', abbreviation: 'XYZ', displayName: 'Expansion Team', logos: [{ href: 'https://x/xyz.png' }] } },
+  ] }] }] };
+  const before = JSON.stringify(db.leagues.nfl.teams[0]);
+  const { lines } = await runSync({ db, fetchJson: feed({ [teamsUrl('nfl')]: tj }), leagues: ['nfl'] });
+  const [no, gb] = db.leagues.nfl.teams;
+  assert.equal(no.logo, 'https://a.espncdn.com/i/teamlogos/nfl/500/no.png');
+  assert.equal(no.lastChampionship, '2010-02-07T23:00:00Z');
+  assert.equal(db.leagues.nfl.teams.length, 2);                // the unknown ESPN team was not added
+  assert.equal(no.espnId, undefined);
+  assert.match(lines[0], /refreshed 1 logo/);
 });

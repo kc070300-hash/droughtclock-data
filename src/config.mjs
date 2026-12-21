@@ -12,6 +12,9 @@
 //                not believed; any ESPN timestamp later than start + max is ignored
 //   firstSeason: first year the audit looks at; noPlayoffYears: years with no playoffs at all
 //   finalWhenCrossGroup: the title game is the only playoff game between teams from different conferences (MLS)
+//   postseasonSlug / finalSlug: ESPN's season "slug" says which phase a soccer game belongs to; these patterns pick out playoff and title games
+//   finalIsLastGameBefore / minPlayoffGames: for old seasons whose rounds are not labelled, the title game is the last game of the season (backfill only)
+//   hiddenTeams: teams kept in the data but kept off the site (set by "Sync teams")
 //   meta:        what "Sync teams" writes into droughts.json for a league that is new to the data file
 export const LEAGUES = {
   nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, minMinutes: 120, maxMinutes: 270, windows: [['01-01', '02-28']] },
@@ -26,6 +29,9 @@ export const LEAGUES = {
     name: 'WNBA', espn: 'basketball/wnba', format: 'series', defaultBestOf: null,
     finalRound: /^(?!.*(conference|semi|round)).*\bfinals?\b/i, exclude: /all-star|commissioner|skills/i,
     typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 1997, windows: [['08-15', '11-15']],
+    finalIsLastGameBefore: 2008, minPlayoffGames: 10,
+    // Houston: the Connecticut Sun franchise moves there in 2027 and takes the old Comets name; whether it keeps the Sun's (or the old Comets') history is undecided, so the team stays off the site for now
+    hiddenTeams: ['Houston Comets'],
     // ESPN usually states the length of each series; this is only the fallback: finals and semifinals best-of-5, earlier rounds best-of-3
     // Series length by round and year (finals were best-of-3 until 2004, best-of-5 after; best-of-7 from 2025 is taken from ESPN)
     inferBestOf: (text, year) => {
@@ -47,6 +53,9 @@ export const LEAGUES = {
   mls: {
     name: 'MLS', espn: 'soccer/usa.1', format: 'soccer', defaultBestOf: null,
     finalRound: /\bmls cup\b/i, finalWhenCrossGroup: true, exclude: /all-star|skills/i,
+    // ESPN gives soccer games odd numeric season types; the phase name is in the season "slug" (regular-season, mls-cup, western-conference-playoffs---final ...)
+    postseasonSlug: /playoff|final|semifinal|quarterfinal|round-one|knockout|wild-?card|first-round|second-round|mls-cup|conference/i,
+    finalSlug: /^(mls-cup|final|finals)$/i,
     postseasonHint: /round one|wild card|conference (semi)?finals?|eastern conference|western conference|mls cup|playoff/i,
     typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-31']],
     meta: {
@@ -61,6 +70,8 @@ export const LEAGUES = {
   nwsl: {
     name: 'NWSL', espn: 'soccer/usa.nwsl', format: 'soccer', defaultBestOf: null,
     finalRound: /\bchampionship\b/i, exclude: /all-star/i,
+    postseasonSlug: /playoff|final|semifinal|quarterfinal|first-round|championship/i,
+    finalSlug: /^(final|finals|championship)$/i,
     postseasonHint: /quarterfinal|semifinal|championship|playoff/i,
     typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020], windows: [['08-15', '12-10']],
     meta: {

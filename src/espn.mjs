@@ -69,11 +69,13 @@ export function normalizeEvent(league, ev) {
     seasonType,
     labels,
     rawInfo: JSON.stringify({ season: ev.season, type: comp.type, notes: comp.notes, name: ev.name, seriesTitle: comp.series?.title, seriesSummary: comp.series?.summary }).slice(0, 600),
-    postseason: seasonType === 3 || /post|playoff/i.test(slug) || (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text))),
+    postseason: seasonType === 3 || /post|playoff/i.test(slug) ||
+      (!!cfg.postseasonSlug && cfg.postseasonSlug.test(slug) && !/^(regular|pre-?season|off-?season)/i.test(slug)) ||
+      (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text))),
     playIn: seasonType === 5 || /play-?in/i.test(text),
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
-    isFinalRound: [text, ...labels].some(l => cfg.finalRound.test(l)),
+    isFinalRound: [text, ...labels].some(l => cfg.finalRound.test(l)) || !!(cfg.finalSlug && cfg.finalSlug.test(slug)),
     leg,
     teams,
     series,

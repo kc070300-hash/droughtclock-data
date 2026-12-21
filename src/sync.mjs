@@ -9,10 +9,20 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
   const lines = [];
   for (const lk of leagues) {
     const cfg = LEAGUES[lk];
-    if (!cfg || !cfg.meta) { lines.push(`${lk}: no sync settings in config.mjs (skipped)`); continue; }
+    const logosOnly = !!cfg && !cfg.meta && !!db.leagues[lk];          // the big four: refresh logos, never touch teams or dates
+    if (!cfg || (!cfg.meta && !logosOnly)) { lines.push(`${lk}: no sync settings in config.mjs (skipped)`); continue; }
     let list;
     try { list = await fetchTeamList(fetchJson, lk); } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
     if (!list.length) { lines.push(`${lk}: ESPN returned no teams (skipped)`); continue; }
+    if (logosOnly) {
+      let fixed = 0;
+      for (const t of db.leagues[lk].teams) {
+        const e = list.find(x => x.abbr === t.abbr || norm(x.name) === norm(t.name));
+        if (e && e.logo && e.logo !== t.logo) { t.logo = e.logo; fixed++; }
+      }
+      lines.push(`${lk}: refreshed ${fixed} logo(s) from ESPN's team list (teams and drought dates untouched)`);
+      continue;
+    }
     const groups = await fetchGroups(fetchJson, lk);
 
     const created = !db.leagues[lk];
@@ -43,10 +53,14 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       seen.add(t);
     }
     const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
+    const hide = (cfg.hiddenTeams || []).map(norm);
+    const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
+    hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
     lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated)` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
       `${missing.length ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}` +
+      `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +
       `${status ? `; status is now "${L.status}"` : ''}`);
   }
   return { db, lines };

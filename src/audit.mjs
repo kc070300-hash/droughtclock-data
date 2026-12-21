@@ -66,6 +66,15 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
       if (!countsAsPlayoffGame(g)) c.skipped.push(g);
     }
     const games = everything.filter(countsAsPlayoffGame).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    // Old seasons with unlabelled rounds: the title game is the last game of the season (only trusted when the season looks complete)
+    if (cfg.finalIsLastGameBefore) {
+      const lastId = {}, count = {};
+      for (const g of games) { const y = new Date(g.startsAt).getUTCFullYear(); lastId[y] = g.id; count[y] = (count[y] || 0) + 1; }
+      for (const g of games) {
+        const y = new Date(g.startsAt).getUTCFullYear();
+        if (y < cfg.finalIsLastGameBefore) g.isFinalRound = g.id === lastId[y] && count[y] >= (cfg.minPlayoffGames || 1);
+      }
+    }
     const seen = new Set();
     for (const g of games) {
       if (seen.has(g.id)) continue; seen.add(g.id); report.games++;

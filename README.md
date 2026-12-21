@@ -58,6 +58,16 @@ From then on the **Update droughts** workflow keeps the league current by itself
 
 ---
 
+## Keeping a team off the site (Houston Comets)
+
+`hiddenTeams` in `src/config.mjs` lists teams that stay in the data but never appear on the site. *Sync teams* sets `"hidden": true` on them.
+Houston (the Connecticut Sun franchise, moving in 2027) is hidden because whether it inherits the Sun's or the old Comets' history is undecided.
+To show it, delete `"hidden": true` from the team in `data/droughts.json` and remove its name from `hiddenTeams`.
+
+## Refreshing logos
+
+*Sync teams* with leagues `nfl,mlb,nba,nhl` only refreshes logo links from ESPN's team lists. It adds no teams and touches no dates.
+
 ## When a team moves, renames, or has a defunct predecessor
 
 Teams in synced leagues (WNBA, MLS, NWSL) are matched to ESPN games **strictly by ESPN's team id**, so a folded team with the same name
@@ -79,6 +89,16 @@ Your fix sticks: the updater only ever moves a date *forward* and ignores any re
   GitHub may still pause scheduled runs after long inactivity and will email you. If so, open the Actions tab and click **Enable workflow**.
 - Team field `approx`: the clocks whose time of day is an estimate (the site shows a small note).
 
+## Where the data comes from
+
+| League | Source | Notes |
+|---|---|---|
+| NFL, MLB, NBA, NHL, WNBA | ESPN | Full history to the early 2000s; exact end times from ESPN's game clock |
+| MLS (from 2002), NWSL (from 2013) | ESPN | ESPN labels soccer playoff games with a season "slug" (for example `mls-cup`, `finals`), which is what the code reads |
+| MLS before 2002 | Not in ESPN | Only Chicago Fire's 1998 title matters; enter it by hand if the backfill leaves it empty |
+| European soccer leagues | Planned: ESPN, with the free `openfootball` dataset on GitHub as a backup | Titles are decided by the table, not playoffs |
+| IPL, NLL, some college sports | To be decided league by league | Each is first tried against ESPN with the audit; if ESPN falls short, another source gets its own small adapter |
+
 ## Honest limits
 
 - **The data source is ESPN's unofficial public feed.** Free and widely used, but undocumented and could change.
@@ -98,5 +118,5 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (58 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (64 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).
