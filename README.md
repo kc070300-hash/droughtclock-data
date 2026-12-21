@@ -124,7 +124,7 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (108 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (114 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).
 
 
@@ -164,18 +164,32 @@ Handled automatically, once a day, inside the normal 5-minute update (you do not
 
 Two clocks per program: **last national championship** and **last NCAA Tournament appearance** (the First Four counts as an appearance). All 365 Division I programs, grouped by conference.
 
-What counts: only the NCAA Tournament (ESPN tournament id 22). The NIT (21), the College Basketball Crown (161), the CBI and conference tournaments never count.
-ESPN returns older seasons only for the "all Division I" view, so every request uses it.
+**Where the data comes from, and why**
+- **2002 to now: ESPN.** Complete, with exact game-end times. Only the NCAA Tournament counts (ESPN tournament id 22); the NIT (21), the College Basketball Crown (161), the CBI and conference tournaments never do.
+  ESPN only returns older seasons for the "all Division I" view, so every request uses it. The 2002-2008 files lack the one opening-round game; 2001 is missing entirely.
+- **Before 2002: the NCAA's official records.** ESPN has only the Sweet 16 onward for 1985-2000, so each program's last appearance before 2002 comes from the NCAA's "most recent bid" list
+  (`data/history/ncaab-appearances.json`, from Wikipedia's *bids by school* table, which follows the NCAA record book and leaves out vacated appearances) and the champions from `ncaab-champions.json`.
+  Dates from these lists are estimates (20 March of that year), and the program page says so.
+- **After a tournament**, the live updater (9 March to 12 April only) keeps both clocks current to the minute.
 
-1. **Sync teams** with leagues `ncaab` (status stays `soon`). It adds the 365 programs and conferences, and fills each program's last national title from the saved champions list (`data/history/ncaab-champions.json`, 1939-2026).
-   The report names any champion it could not match to a team (a spelling problem).
-2. **Audit / backfill**, leagues `ncaab`, from_year `1985`, both boxes unchecked. Read the season table: for each year it shows tournament games found against the number there should be (63 for 1985-2000, 65 for 2001-2010, 67 since 2011).
-   A year with far fewer games means ESPN's coverage is thin there; that decides how far back appearance dates can be trusted.
-3. Fill the history: the audit again with **apply** and **allow_estimates**.
+**What counts**
+- Vacated appearances do not count, as in the NCAA record book (for example Kansas 2018, Stephen F. Austin 2015/2016/2018). They are listed in `vacatedAppearances` in `config.mjs`.
+- **Louisville's 2013 title** was vacated, so it counts as neither a championship nor an appearance (Louisville's last title is 1986). To change that, remove `vacatedTitles` and `vacatedAppearances` for 2013.
+- Old seasons label the rounds loosely, so before 2010 the title game is the last game of the tournament (only trusted when at least 60 games were found that year).
+
+**To set it up**
+1. **Sync teams** with leagues `ncaab` (status stays `soon`). It adds all 365 programs and conferences, then fills the last national title and the official last-appearance year for every program.
+   The report names any program or champion it could not match to a team (a spelling difference: send it to me).
+2. **Audit / backfill**, leagues `ncaab`, from_year `2002`, both boxes unchecked. Read the season table: games found against games expected (64 for 2001-2010, 67 since 2011, 66 in 2021).
+   The report also compares ESPN's last-appearance year for each program with the NCAA's official list, and lists any tournament-looking games ESPN returned that were not counted.
+3. The same audit with **apply** and **allow_estimates** checked: it puts ESPN's exact times in, then reconciles with the NCAA list automatically.
 4. Look at it with `ncaab.html?showsoon=1`, then **Sync teams** with status `live`.
 
-Rules worth knowing:
-- Old seasons label the rounds loosely, so before 2010 the title game is the last game of the tournament (only trusted when at least 60 games were found that year).
-- **Louisville's 2013 title** was vacated by the NCAA, so it counts as an appearance, not a championship (Louisville's last title is 1986). To change that, remove `vacatedTitles` in `config.mjs`.
-- Title dates before the first season ESPN covers are estimates (20 March of that year); the program page says so.
-- The 5-minute updater only looks at college basketball between 9 March and 12 April.
+## Updating the code: how to be sure it landed
+
+Every sync and audit report starts with **"code version N"**. After uploading an update, run *Sync teams* (any league) and look at that line in `reports/sync-latest.md`: if it shows the version from the update's name, the new code is running.
+If it does not, the upload did not reach the **main** branch. Check that:
+- you chose **"Commit directly to the main branch"** (not "Create a new branch");
+- the repo's top level shows the `src` and `tests` folders directly (not inside another folder such as `repo-update-14`);
+- on the repo's main page, the branch selector says `main`.
+You can also open `src/config.mjs` on main and search for `VERSION`.

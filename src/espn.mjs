@@ -3,7 +3,7 @@
 import { LEAGUES, ESPN_BASE, ESPN_V2 } from './config.mjs';
 
 export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}${LEAGUES[league].scoreboardQuery ? '&' + LEAGUES[league].scoreboardQuery : ''}&limit=300`;
-export const teamsUrlFor = path => `${ESPN_BASE}/${path}/teams?limit=100`;
+export const teamsUrlFor = path => `${ESPN_BASE}/${path}/teams?limit=500`;     // college basketball alone has 365 teams
 export const teamsUrl = league => teamsUrlFor(LEAGUES[league].espn);
 export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
@@ -23,7 +23,8 @@ function namedWinner(labels) {
 // Older seasons have no tournament id: then the round labels decide.
 function onlyTournament(cfg, tournamentId, labels, isPost) {
   if (!cfg.tournamentIds) return isPost;
-  return isPost && (cfg.tournamentIds.includes(tournamentId) || (tournamentId === '' && cfg.tournamentLabel.test(labels.join(' | '))));
+  if (cfg.tournamentIds.includes(tournamentId)) return true;                       // ESPN's own tournament id is conclusive, whatever the season type says
+  return isPost && tournamentId === '' && cfg.tournamentLabel.test(labels.join(' | '));
 }
 
 function inferBestOf(cfg, text, year) {

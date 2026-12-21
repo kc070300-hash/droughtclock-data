@@ -139,10 +139,22 @@ export const LEAGUES = {
     // Old seasons label the rounds loosely: the title game is the last game of the tournament (only trusted when most of the tournament is there)
     finalIsLastGameBefore: 2010, minPlayoffGames: 60,
     // 63 games (64 teams) 1985-2000, 65 with the 2001-2010 opening-round game, 67 since the First Four (2011). Used to spot missing coverage in the audit.
-    expectedGames: y => (y === 2020 ? 0 : y >= 2011 ? 67 : y >= 2001 ? 65 : y >= 1985 ? 63 : null), expectedTolerance: 1,
+    expectedGames: y => (y === 2020 ? 0 : y === 2021 ? 66 : y >= 2011 ? 67 : y >= 2001 ? 64 : y >= 1985 ? 63 : null), expectedTolerance: 1,   // 2001-2010: 65 teams = 64 games; 2021: VCU forfeited
+    // ESPN has no games for 2001 and only the Sweet 16 onward for 1985-2000: older appearances come from the NCAA's official list instead
+    partialCoverageThrough: 2001, partialNote: 'ESPN is incomplete before 2002 (no 2001 games; only the Sweet 16 onward before that). Appearances for these years come from the NCAA list',
     vacatedTitles: { 2013: 'Louisville' },          // the NCAA vacated Louisville's 2013 title: it counts as an appearance, not a championship
     liveOnlyInWindows: true,                        // the 5-minute updater only looks at college basketball during the tournament
-    seed: { file: 'ncaab-champions.json', field: 'lastChampionship' },
+    // Appearances the NCAA vacated do not count (the NCAA's own record books leave them out). Keyed by year; school names as ESPN spells them.
+    vacatedAppearances: { 2002: ['Ohio State', "St. John's", 'Georgia'], 2004: ['Louisiana'], 2005: ['Louisiana'], 2008: ['Arizona', 'Memphis', 'USC'], 2010: ['Arkansas-Pine Bluff'], 2011: ['Northern Colorado'],
+      2012: ['Louisville'], 2013: ['Louisville'], 2014: ['Louisville'], 2015: ['Stephen F. Austin'], 2016: ['Stephen F. Austin'], 2017: ['Arizona'], 2018: ['Kansas', 'Arizona', 'Stephen F. Austin'] },
+    // names in the NCAA list that ESPN spells differently ("location" in ESPN's team data)
+    schoolAliases: { 'Miami (FL)': ['Miami'], 'UMass': ['Massachusetts'], 'Cal Baptist': ['California Baptist'], 'IU Indy': ['IU Indianapolis'], 'LIU': ['Long Island University', 'LIU Brooklyn'], 'Louisiana-Monroe': ['UL Monroe'],
+      'Loyola (MD)': ['Loyola Maryland'], 'Albany': ['UAlbany'], 'American': ['American University'], 'Appalachian State': ['App State'], 'Queens': ['Queens University'], 'Southeastern Louisiana': ['SE Louisiana'],
+      'Seattle': ['Seattle U'], 'Grambling State': ['Grambling'], 'New Orleans': ['UNO', 'LSU New Orleans'], 'Saint Francis': ['Saint Francis (PA)'], 'Hawaii': ["Hawai'i"] },
+    seed: [
+      { file: 'ncaab-champions.json', field: 'lastChampionship', kind: 'champions' },
+      { file: 'ncaab-appearances.json', field: 'lastAppearance', kind: 'lastYear' },        // the NCAA's official "most recent bid" for every school
+    ],
     meta: {
       name: "Men's College Basketball", short: 'NCAAB', group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been. Click a program for its live clocks.',
       droughts: [
@@ -152,6 +164,9 @@ export const LEAGUES = {
     },
   },
 };
+
+// Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
+export const VERSION = 14;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

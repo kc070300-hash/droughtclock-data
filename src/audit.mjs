@@ -3,9 +3,9 @@
 // When the clock isn't available it falls back to an estimate (start + typical game length) with a wide tolerance.
 // With apply=true it fixes values where ESPN's real end time is known; with allowEstimates it also fills in values
 // from the estimate (flagged in the data as "approx" so the site can say the time of day is an estimate).
-import { LEAGUES, windowsFor } from './config.mjs';
+import { LEAGUES, windowsFor, VERSION } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList } from './espn.mjs';
-import { evaluateGame, applyResult, indexTeams, resolveTeam, crossGroup } from './engine.mjs';
+import { evaluateGame, applyResult, indexTeams, resolveTeam, crossGroup, norm } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
 const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance'];
@@ -23,9 +23,9 @@ async function pool(items, n, fn) {
   return out;
 }
 
-export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 0, allowEstimates = false, leagues = null, log = () => {} }) {
+export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 0, allowEstimates = false, leagues = null, appearanceLists = {}, log = () => {} }) {
   const report = { mismatches: [], missing: [], newerOnSite: [], ok: 0, okVerified: 0, unknownTeams: new Set(), unreachable: [], games: 0,
-                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [], coverage: {}, headlines: {}, estimatedFilled: 0 };
+                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [], coverage: {}, headlines: {}, estimatedFilled: 0, appearanceCheck: {} };
   const replayed = {};
   const gameByTeamField = {};
   const windowStart = {};
@@ -102,6 +102,20 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
       for (const ch of changes) gameByTeamField[`${ch.teamId}:${ch.field}`] = g;
     }
     replayed[league] = blank;
+    // Cross-check: does ESPN's replay agree with the NCAA's official "most recent bid" for each program?
+    if (appearanceLists[league]) {
+      const al = cfg.schoolAliases || {}, byKey = new Map();
+      for (const e of appearanceLists[league]) for (const n of [e.school, ...(al[e.school] || [])]) byKey.set(norm(n), e.year);
+      const rows = []; let agree = 0, compared = 0;
+      for (const t of blank.leagues[league].teams) {
+        const off = t.school ? byKey.get(norm(t.school)) : undefined;
+        const fy = t.lastAppearance ? new Date(t.lastAppearance).getUTCFullYear() : null;
+        if (!((off !== undefined && off >= yrs[0]) || fy !== null)) continue;       // the replay could not know this one
+        compared++;
+        if (off === fy) agree++; else rows.push({ team: t.name, feed: fy, official: off ?? null });
+      }
+      report.appearanceCheck[league] = { rows, agree, compared, from: yrs[0] };
+    }
   }
 
   // 2) Ask ESPN for the real end time of every game that decided a value (cached, so each game is asked once)
@@ -214,6 +228,8 @@ function coverageSection(report) {
       const c = years[y];
       const none = (cfg.noPlayoffYears || []).includes(Number(y));
       let verdict;
+      const partial = cfg.partialCoverageThrough && Number(y) <= cfg.partialCoverageThrough;
+      if (partial && !none) { const types0 = Object.entries(c.types).map(([k, n]) => `type ${k}: ${n}`).join(', '); return `| ${y} | ${c.finals} (${types0 || 'none'}) | ${c.games} | known gap: ${cfg.partialNote} |`; }
       if (none) verdict = c.games ? `no playoffs expected, but ${c.games} games were found` : 'no playoffs that year';
       else if (c.champions.length !== 1 && cfg.knownGaps && cfg.knownGaps[y]) verdict = `known gap: ${cfg.knownGaps[y]}`;
       else if (!c.games) { verdict = '⚠ no playoff games found'; warnings++; }
@@ -227,6 +243,18 @@ function coverageSection(report) {
     });
     let block = `### ${cfg.name}\n| Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |\n|---|---|---|---|\n${lines.join('\n')}`;
 
+    // Seasons that are short of the expected number of games: which tournament-looking games did ESPN return that we did NOT count?
+    if (cfg.expectedGames) {
+      const lines2 = [];
+      for (const y of ys) {
+        const exp = cfg.expectedGames(Number(y)), c = years[y];
+        if (!exp || (cfg.partialCoverageThrough && Number(y) <= cfg.partialCoverageThrough) || exp - c.games <= (cfg.expectedTolerance ?? 1)) continue;
+        for (const g of c.skipped.filter(g => (g.seasonType === 3 && !g.excluded) || (cfg.tournamentIds || []).includes(g.tournamentId)).slice(0, 8)) {
+          lines2.push(`| ${y} | ${etDay(g.startsAt)} | ${names(g)} | season type ${g.seasonType}, tournament id ${g.tournamentId || 'none'} | ${short(g.labels.join(' ; '), 160)} |`);
+        }
+      }
+      if (lines2.length) block += `\n\n**Games ESPN returned in short seasons that were NOT counted as tournament games** (these may be the missing ones):\n| Year | Date | Game | ESPN type / id | ESPN labels |\n|---|---|---|---|---|\n${lines2.join('\n')}`;
+    }
     // The last playoff game of each season that has no champion: shows what the title game looks like to ESPN
     const noChamp = ys.filter(y => years[y].games && !years[y].champions.length && !(cfg.noPlayoffYears || []).includes(Number(y))).slice(-8);
     if (noChamp.length) {
@@ -254,6 +282,16 @@ function coverageSection(report) {
   return { text: out.join('\n\n'), warnings };
 }
 
+function appearanceSection(report) {
+  const out = [];
+  for (const [league, a] of Object.entries(report.appearanceCheck || {})) {
+    out.push(`## Last appearance: ESPN's replay against the NCAA's official list (${LEAGUES[league].name})\n` +
+      `Compared ${a.compared} programs (replayed from ${a.from}); ${a.agree} agree, ${a.rows.length} differ. A difference is expected for programs whose last appearance is before ${a.from}.` +
+      (a.rows.length ? `\n| Program | ESPN replay | Official list |\n|---|---|---|\n${a.rows.slice(0, 80).map(r => `| ${r.team} | ${r.feed ?? '(none)'} | ${r.official ?? '(none)'} |`).join('\n')}` : '') + '\n');
+  }
+  return out.length ? out.join('\n') + '\n' : '';
+}
+
 export function renderReport({ report, applied }, meta) {
   const clockPct = report.clockTried ? Math.round(100 * report.clockFound / report.clockTried) : 0;
   const cov = coverageSection(report);
@@ -263,7 +301,7 @@ export function renderReport({ report, applied }, meta) {
   }).join('\n\n');
   return `# Audit report
 
-Generated ${formatET(new Date(meta.nowMs).toISOString())}. Seasons replayed: ${meta.years[0]}-${meta.years[meta.years.length - 1]}${meta.leagues ? `. Leagues: ${meta.leagues.join(', ')}` : ''}. Playoff games found: ${report.games}.
+Generated ${formatET(new Date(meta.nowMs).toISOString())} (code version ${VERSION}). Seasons replayed: ${meta.years[0]}-${meta.years[meta.years.length - 1]}${meta.leagues ? `. Leagues: ${meta.leagues.join(', ')}` : ''}. Playoff games found: ${report.games}.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within ${PRECISE_TOLERANCE_MIN} minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
@@ -281,7 +319,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 ## Season-by-season check (each season should have exactly one champion)
 ${cov.text || '_Not run._'}
 
-## Round names ESPN used (to tune the rules)
+${appearanceSection(report)}## Round names ESPN used (to tune the rules)
 ${headlines || '_None._'}
 
 ## Disagreements

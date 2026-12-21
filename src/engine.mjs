@@ -108,6 +108,7 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
   const unknown = [];
   const unknownDetail = [];
   const clocks = ((db.leagues[game.league] || {}).droughts || []).map(d => d.field);   // a league with only two clocks gets only those two
+  const vacated = ((LEAGUES[game.league] || {}).vacatedAppearances || {})[new Date(game.startsAt).getUTCFullYear()] || [];   // the NCAA vacated these programs' appearance that year
   for (const rule of RULES) {
     if (clocks.length && !clocks.includes(rule.field)) continue;
     for (const abbr of rule.teams(result)) {
@@ -118,6 +119,7 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
         if (!unknownDetail.some(d => d.abbr === abbr)) unknownDetail.push({ abbr, id: gt.id, name: gt.name });
         continue;
       }
+      if (rule.field === 'lastAppearance' && team.school && vacated.some(v => norm(v) === norm(team.school))) continue;
       const cur = team[rule.field] ? Date.parse(team[rule.field]) : null;
       if (cur !== null && Date.parse(at) - cur < SAME_GAME_WINDOW_MIN * MIN) continue; // not newer (or same game)
       changes.push({ league: game.league, teamId: team.id, team: team.name, field: rule.field, from: team[rule.field], to: at, gameId: game.id, headline: game.headline });

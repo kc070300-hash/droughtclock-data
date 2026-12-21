@@ -14,10 +14,10 @@ import { validateDb } from './validate.mjs';
 import { applyManualDate } from './manual.mjs';
 import { buildTitleHistory } from './tables.mjs';
 import { runProbe } from './probe.mjs';
-import { applyTitles, applySeed, championSeed } from './titles.mjs';
+import { applyTitles, applySeed, championSeed, applyLastYear, lastYearSeed } from './titles.mjs';
 import { parseStandings, detectClinch } from './tablelive.mjs';
 import { standingsUrl } from './espn.mjs';
-import { LEAGUES } from './config.mjs';
+import { LEAGUES, VERSION } from './config.mjs';
 import { formatET } from './time.mjs';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -50,6 +50,20 @@ async function fetchText(url, tries = 3) {
     } catch (e) { err = e; await new Promise(r => setTimeout(r, 1000 * (i + 1))); }
   }
   throw err;
+}
+
+// Saved histories for a league (men's college basketball: the national champions, and the NCAA's official last-appearance year for every program)
+function runSeeds(db, lk) {
+  const cfg = LEAGUES[lk], lines = [];
+  if (!cfg || !cfg.seed || !db.leagues[lk]) return lines;
+  for (const sd of [].concat(cfg.seed)) {
+    try {
+      const json = read(`../data/history/${sd.file}`);
+      const r = sd.kind === 'lastYear' ? applyLastYear(db, lk, lastYearSeed(json), sd.field, cfg.schoolAliases || {}, json.through) : applySeed(db, lk, championSeed(json), sd.field);
+      lines.push(`${lk}: ${r.changes.length} program(s) updated from ${sd.file}` + (r.unmatched.length ? `; NOT matched to a team (check the spelling): ${r.unmatched.join(', ')}` : ''));
+    } catch (e) { lines.push(`${lk}: could not read ${sd.file} (${e.message})`); }
+  }
+  return lines;
 }
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -90,17 +104,10 @@ if (cmd === 'update') {
     const tl = leagues.filter(l => LEAGUES[l] && LEAGUES[l].format === 'table');
     if (tl.length) { const r = applyTitles(db, titles, tl); lines.push(`titles: ${r.changes.length} club(s) given their last league title from the saved history`); }
   } catch { /* no saved history yet: run "Build World Soccer titles" */ }
-  for (const lk of leagues) {                            // leagues with a saved history (men's college basketball: the national champions)
-    const seed = LEAGUES[lk] && LEAGUES[lk].seed;
-    if (!seed || !db.leagues[lk]) continue;
-    try {
-      const r = applySeed(db, lk, championSeed(read(`../data/history/${seed.file}`)), seed.field);
-      lines.push(`${lk}: ${r.changes.length} program(s) given their last national title from the saved history` + (r.unmatched.length ? `; NOT matched to a team (check the spelling): ${r.unmatched.join(', ')}` : ''));
-    } catch (e) { lines.push(`${lk}: could not read the saved history (${e.message})`); }
-  }
+  for (const lk of leagues) lines.push(...runSeeds(db, lk));       // leagues with saved histories (men's college basketball)
   validateDb(db, nowMs);
   if (JSON.stringify(db) !== before) write(DATA, db);
-  const md = `# Sync teams\n\n${lines.map(l => '- ' + l).join('\n')}\n`;
+  const md = `# Sync teams (code version ${VERSION})\n\n${lines.map(l => '- ' + l).join('\n')}\n`;
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
   console.log(md);
@@ -160,11 +167,16 @@ if (cmd === 'update') {
   else if (opt('--from')) { years = []; for (let y = Number(opt('--from')); y <= thisYear; y++) years.push(y); }
   else years = [thisYear - 1, thisYear];
   const leagues = list(opt('--league'));
-  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: Number(opt('--min-gap') ?? 0), allowEstimates: flag('--allow-estimates'), leagues, log: m => console.log(m) });
-  const md = renderReport(result, { nowMs, years, leagues: leagues.length ? leagues : null });
+  const before = JSON.stringify(db);
+  const appearanceLists = {};
+  for (const lk of Object.keys(LEAGUES)) for (const sd of [].concat(LEAGUES[lk].seed || [])) if (sd.kind === 'lastYear') { try { appearanceLists[lk] = lastYearSeed(read(`../data/history/${sd.file}`)); } catch { /* list not saved yet */ } }
+  const result = await runAudit({ db, fetchJson, years, nowMs, apply: flag('--apply'), minGapMin: Number(opt('--min-gap') ?? 0), allowEstimates: flag('--allow-estimates'), leagues, appearanceLists, log: m => console.log(m) });
+  let seedLines = [];
+  if (flag('--apply')) for (const lk of Object.keys(LEAGUES)) if (LEAGUES[lk].seed && (!leagues.length || leagues.includes(lk))) seedLines.push(...runSeeds(db, lk));   // after ESPN's exact times are in, the official years fill and correct the rest
+  const md = renderReport(result, { nowMs, years, leagues: leagues.length ? leagues : null }) + (seedLines.length ? `\n## Saved histories applied after the audit\n${seedLines.map(l => '- ' + l).join('\n')}\n` : '');
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/audit-latest.md', import.meta.url), md);
-  if (flag('--apply') && result.applied.length) { validateDb(db, nowMs); write(DATA, db); }
+  if (flag('--apply') && JSON.stringify(db) !== before) { validateDb(db, nowMs); write(DATA, db); }
   console.log(md);
 } else {
   console.log('usage: node src/run.mjs update [--dry] [--force] | set --league L --team T --field F --date "YYYY-MM-DD HH:MM" [--approx|--clear] | sync-teams [--league a,b] [--status live|soon] | audit [--league a,b] [--from YEAR | --years Y1,Y2] [--apply] [--min-gap N] [--allow-estimates]');

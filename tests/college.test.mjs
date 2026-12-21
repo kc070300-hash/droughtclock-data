@@ -6,7 +6,7 @@ import { scoreboardUrl, normalizeEvent, countsAsPlayoffGame, teamsUrl, standings
 import { runUpdate } from '../src/update.mjs';
 import { runAudit, renderReport } from '../src/audit.mjs';
 import { runSync } from '../src/sync.mjs';
-import { applySeed, championSeed } from '../src/titles.mjs';
+import { applySeed, championSeed, applyLastYear, lastYearSeed } from '../src/titles.mjs';
 import { validateDb } from '../src/validate.mjs';
 import { etDate } from '../src/time.mjs';
 
@@ -67,7 +67,8 @@ test('Only NCAA Tournament games count: not the NIT, the Crown, conference tourn
   assert.equal(counts({ tid: '22', headline: "NCAA Men's Basketball Championship - West Region - First Four" }), true);      // the First Four is an appearance
   assert.equal(counts({ tid: '21', headline: 'NIT - 1st Round' }), false);
   assert.equal(counts({ tid: '161', headline: 'College Basketball Crown - Semifinals' }), false);
-  assert.equal(counts({ tid: '22', type: 2, headline: 'whatever' }), false);                                                  // regular season
+  assert.equal(counts({ tid: '22', type: 2, headline: 'whatever' }), true);                                                   // ESPN's own tournament id is conclusive, whatever the season type says
+  assert.equal(counts({ tid: null, type: 2, headline: 'Duke at Purdue' }), false);                                            // regular season
   assert.equal(counts({ tid: null, headline: 'NCAA CHAMPIONSHIP' }), true);                                                   // older seasons: no id, the label decides
   assert.equal(counts({ tid: null, headline: 'ACC Tournament - Quarterfinals' }), false);
   assert.equal(counts({ tid: null, headline: 'NIT - 2nd Round' }), false);
@@ -96,12 +97,13 @@ test('Live: every tournament game gives both programs an appearance; no third cl
   assert.equal(T(db, 'conn').lastChampionship, null);                   // the runner-up appears, does not win
   assert.ok(T(db, 'conn').lastAppearance);
 });
-test('Live: a title the NCAA vacated (Louisville 2013) counts as an appearance, not a championship', async () => {
+test('Live: what the NCAA vacated (Louisville 2013: the title AND the appearance) does not count; the opponent still appears', async () => {
   const db = mkDb(), N = Date.parse('2013-04-09T05:00:00Z');
   const fin = cev({ id: 5, date: '2013-04-09T01:20:00Z', headline: NCHAMP, a: 'LOU', b: 'MICH', aId: 97, bId: 130, aName: 'Louisville Cardinals', bName: 'Michigan Wolverines', sa: 82, sb: 76 });
   await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaab', etDate(N - 864e5))]: { events: [fin] }, [scoreboardUrl('ncaab', etDate(N))]: { events: [] } }), nowMs: N, rng });
   assert.equal(T(db, 'lou').lastChampionship, null);
-  assert.ok(T(db, 'lou').lastAppearance);
+  assert.equal(T(db, 'lou').lastAppearance, null);
+  assert.ok(T(db, 'mich').lastAppearance);
 });
 test('The 5-minute updater ignores college basketball outside the tournament window (no requests at all)', async () => {
   const db = mkDb(); const urls = [];
@@ -144,4 +146,70 @@ test('Sync: 365-style team list becomes programs with their conference and schoo
   assert.equal(new Set(L.teams.map(t => t.id)).size, 3);
   assert.match(lines.join(' '), /created league/);
   validateDb(db);
+});
+
+// ---------------- the NCAA's official list ----------------
+const appear = JSON.parse(fs.readFileSync(new URL('../data/history/ncaab-appearances.json', import.meta.url), 'utf8'));
+test('Official list: every school has a most recent bid; vacated-only programs are left out; spot checks', () => {
+  const by = Object.fromEntries(appear.schools.map(r => [r[0], r]));
+  assert.equal(appear.through, 2026);
+  assert.ok(appear.schools.length > 330);
+  assert.equal(by['Kentucky'][2], 2026); assert.equal(by['Pepperdine'][2], 2002); assert.equal(by['Navy'][2], 1998); assert.equal(by['Cal Baptist'][2], 2026);
+  assert.equal(by['Stephen F. Austin'][2], 2014);                              // 2015, 2016 and 2018 were vacated
+  assert.equal(lastYearSeed(appear).some(e => e.school === 'Northern Colorado' || e.school === 'Arkansas-Pine Bluff'), false);
+  for (const [, first, last, bids] of appear.schools) assert.ok(first <= last && bids >= 0);
+});
+test('Last-year reconcile: the official year wins unless an exact date in that year exists; newer-than-the-list values are never touched; aliases and unmatched are handled', () => {
+  const db = mkDb();
+  const [duke, lou, mich, msu, conn, pur] = ['duke', 'lou', 'mich', 'msu', 'conn', 'pur'].map(a => T(db, a));
+  duke.lastAppearance = '2025-03-21T23:11:09Z';        // exact ESPN time in the official year: kept
+  lou.lastAppearance = '1998-03-20T00:00:00Z';         // ESPN only saw the Sweet 16 of 1998, the official list says 2026: official wins
+  mich.lastAppearance = '2027-03-20T22:00:00Z';        // set live after the list was written: never touched
+  conn.lastAppearance = '2018-03-17T20:00:00Z';        // ESPN counts a year the NCAA vacated (official: 2014): official wins
+  const entries = [{ school: 'Duke', year: 2025 }, { school: 'Louisville', year: 2026 }, { school: 'Michigan', year: 2026 }, { school: 'Michigan State', year: 2026 }, { school: 'UConn', year: 2014 }, { school: 'Miami (FL)', year: 2026 }, { school: 'Atlantis', year: 1999 }];
+  const r = applyLastYear(db, 'ncaab', entries, 'lastAppearance', { 'Miami (FL)': ['Miami'] }, 2026);
+  assert.equal(duke.lastAppearance, '2025-03-21T23:11:09Z');
+  assert.equal(lou.lastAppearance, '2026-03-20T00:00:00Z');
+  assert.equal(mich.lastAppearance, '2027-03-20T22:00:00Z');
+  assert.equal(msu.lastAppearance, '2026-03-20T00:00:00Z');        // was empty: filled
+  assert.equal(conn.lastAppearance, '2014-03-20T00:00:00Z');
+  assert.equal(pur.lastAppearance, null);
+  assert.deepEqual(lou.approx, ['lastAppearance']);
+  assert.deepEqual(r.unmatched.sort(), ['Atlantis (1999)', 'Miami (FL) (2026)']);   // no Miami in this 6-team test data; reported, not guessed
+  validateDb(db, Date.parse('2027-12-01T00:00:00Z'));
+});
+test('Vacated appearances are not credited (Kansas 2018), but the opponent still appears', async () => {
+  const db = mkDb(); db.leagues.ncaab.teams.push({ id: 'ncaab-ku', abbr: 'ku', espnId: '2305', name: 'Kansas Jayhawks', school: 'Kansas', logo: 'x', division: 'Big 12', lastChampionship: null, lastAppearance: null });
+  const N = Date.parse('2018-03-24T05:00:00Z');
+  const g = cev({ id: 3, date: '2018-03-24T01:00:00Z', headline: "NCAA Men's Basketball Championship - Midwest Region - 2nd Round", a: 'KU', b: 'PUR', aId: 2305, bId: 2509, aName: 'Kansas Jayhawks', bName: 'Purdue Boilermakers', sa: 80, sb: 70 });
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaab', etDate(N - 864e5))]: { events: [g] } }), nowMs: N, rng });
+  assert.equal(db.leagues.ncaab.teams.find(t => t.abbr === 'ku').lastAppearance, null);
+  assert.ok(T(db, 'pur').lastAppearance);
+});
+test('ESPN lists up to 500 teams per request (college basketball has 365)', () => {
+  assert.match(teamsUrl('ncaab'), /limit=500/);
+});
+
+// ---------------- audit extras ----------------
+test('Audit: pre-2002 seasons are reported as a known gap (not a warning); 2021 expects 66 games; the official-list cross-check names disagreements', async () => {
+  const db = mkDb();
+  const mk = (id, date, a, b, aId, bId, aName, bName, sa) => cev({ id, date, headline: "NCAA Men's Basketball Championship - East Region - 1st Round", a, b, aId, bId, aName, bName, sa, sb: 60 });
+  const fj = async url => { if (url.includes('dates=20240321')) return { events: [mk(1, '2024-03-21T23:00:00Z', 'PUR', 'DUKE', 2509, 150, 'Purdue Boilermakers', 'Duke Blue Devils', 75)] }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  const out = await runAudit({ db, fetchJson: fj, years: [2001, 2021, 2024], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'],
+    appearanceLists: { ncaab: [{ school: 'Duke', year: 2024 }, { school: 'Purdue', year: 2026 }, { school: 'Louisville', year: 1998 }] } });
+  const md = renderReport(out, { nowMs: Date.parse('2026-12-20T00:00:00Z'), years: [2001, 2021, 2024], leagues: ['ncaab'] });
+  assert.match(md, /\| 2001 \|.*known gap: ESPN is incomplete before 2002/);
+  assert.match(md, /\| 2021 \|[^|]*\| 0 \(expect 66\) \|/);
+  const a = out.report.appearanceCheck.ncaab;
+  assert.deepEqual([a.compared, a.agree], [2, 1]);                       // Duke agrees; Purdue's official 2026 is not in the replayed games; Louisville (1998) is before the replay and is not compared
+  assert.deepEqual(a.rows, [{ team: 'Purdue Boilermakers', feed: 2024, official: 2026 }]);
+  assert.match(md, /Last appearance: ESPN's replay against the NCAA's official list/);
+});
+test('Audit: in a short season, tournament-looking games that were not counted are listed so the missing ones can be found', async () => {
+  const db = mkDb();
+  const odd = cev({ id: 5, date: '2017-03-17T23:00:00Z', tid: null, headline: 'Some unfamiliar label', a: 'DUKE', b: 'PUR', aId: 150, bId: 2509, aName: 'Duke Blue Devils', bName: 'Purdue Boilermakers' });
+  const fj = async url => { if (url.includes('dates=20170317')) return { events: [odd] }; if (url.includes('/scoreboard')) return { events: [] }; throw new Error('404'); };
+  const out = await runAudit({ db, fetchJson: fj, years: [2017], nowMs: Date.parse('2026-12-20T00:00:00Z'), leagues: ['ncaab'] });
+  const md = renderReport(out, { nowMs: Date.parse('2026-12-20T00:00:00Z'), years: [2017], leagues: ['ncaab'] });
+  assert.match(md, /Games ESPN returned in short seasons that were NOT counted[\s\S]*Some unfamiliar label/);
 });

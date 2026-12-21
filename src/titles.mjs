@@ -50,3 +50,26 @@ export function applySeed(db, lk, entries, field) {
 // The saved champions file -> entries applySeed understands. The exact day is unknown here, so every title is dated 20 March of that year (an estimate that is
 // always earlier than the real title game, so the audit replaces it wherever ESPN has the real game).
 export const championSeed = json => json.champions.map(([y, school, flag]) => ({ y, school, at: `${y}-03-20T00:00:00Z`, vacated: flag === 'vacated', skip: flag === 'not-d1' }));
+
+// The NCAA's official "most recent bid" for every school -> entries applyLastYear understands. Schools with no official (non-vacated) bid are left out.
+export const lastYearSeed = json => json.schools.filter(r => r[3] > 0).map(([school, , last]) => ({ school, year: last }));
+
+// For a program the official list names a LAST YEAR. If the data already has a date in that year (an exact ESPN time) it is kept; if the year differs (ESPN's coverage is
+// incomplete before 2002, or ESPN counts an appearance the NCAA vacated) the official year wins and the date is marked as an estimate (20 March).
+// A date newer than the list itself (set live after the list was written) is never touched.
+export function applyLastYear(db, lk, entries, field, aliases = {}, through = 9999) {
+  const L = db.leagues[lk], changes = [], unmatched = [];
+  if (!L) return { changes, unmatched };
+  const bySchool = new Map((L.teams || []).filter(t => t.school).map(t => [norm(t.school), t]));
+  for (const e of entries) {
+    const t = [e.school, ...(aliases[e.school] || [])].map(n => bySchool.get(norm(n))).find(Boolean);
+    if (!t) { unmatched.push(`${e.school} (${e.year})`); continue; }
+    const curYear = t[field] ? new Date(t[field]).getUTCFullYear() : null;
+    if (curYear === e.year || (curYear !== null && curYear > through)) continue;
+    const at = `${e.year}-03-20T00:00:00Z`;
+    changes.push({ league: lk, team: t.name, before: t[field] || null, after: at, season: e.year });
+    t[field] = at;
+    const ap = new Set(t.approx || []); ap.add(field); t.approx = [...ap];
+  }
+  return { changes, unmatched };
+}
