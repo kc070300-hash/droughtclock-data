@@ -4819,10 +4819,7 @@
           "division": "Patriot League",
           "school": "American University",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-20T00:48:37Z"
         },
         {
           "id": "ncaab-asu",
@@ -4833,10 +4830,7 @@
           "division": "Big 12 Conference",
           "school": "Arizona State",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-18T03:57:57Z"
         },
         {
           "id": "ncaab-ariz",
@@ -4847,10 +4841,9 @@
           "division": "Big 12 Conference",
           "school": "Arizona",
           "lastChampionship": "1997-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-04-05T03:33:12Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -4862,10 +4855,9 @@
           "division": "Southeastern Conference",
           "school": "Arkansas",
           "lastChampionship": "1994-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-27T04:25:08Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -4877,10 +4869,7 @@
           "division": "Southeastern Conference",
           "school": "Auburn",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-04-06T00:42:16Z"
         },
         {
           "id": "ncaab-bell",
@@ -4902,10 +4891,7 @@
           "division": "Pac-12 Conference",
           "school": "Boise State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T03:45:37Z"
         },
         {
           "id": "ncaab-bc",
@@ -4916,7 +4902,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Boston College",
           "lastChampionship": null,
-          "lastAppearance": "2009-03-20T00:00:00Z",
+          "lastAppearance": "2009-03-21T01:30:41Z",
           "approx": [
             "lastAppearance"
           ]
@@ -4930,7 +4916,7 @@
           "division": "Patriot League",
           "school": "Boston University",
           "lastChampionship": null,
-          "lastAppearance": "2011-03-20T00:00:00Z",
+          "lastAppearance": "2011-03-19T01:00:48Z",
           "approx": [
             "lastAppearance"
           ]
@@ -4958,7 +4944,7 @@
           "division": "Missouri Valley Conference",
           "school": "Bradley",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-21T21:15:49Z",
           "approx": [
             "lastAppearance"
           ]
@@ -4972,7 +4958,7 @@
           "division": "Big West Conference",
           "school": "Cal Poly",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-22T01:35:57Z",
           "approx": [
             "lastAppearance"
           ]
@@ -4986,7 +4972,7 @@
           "division": "Atlantic Coast Conference",
           "school": "California",
           "lastChampionship": "1959-03-20T00:00:00Z",
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-18T20:10:40Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -5001,10 +4987,7 @@
           "division": "Big 12 Conference",
           "school": "Colorado",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-24T18:14:17Z"
         },
         {
           "id": "ncaab-csu",
@@ -5015,10 +4998,7 @@
           "division": "Pac-12 Conference",
           "school": "Colorado State",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-24T01:14:20Z"
         },
         {
           "id": "ncaab-colu",
@@ -5043,7 +5023,7 @@
           "division": "Ivy League",
           "school": "Cornell",
           "lastChampionship": null,
-          "lastAppearance": "2010-03-20T00:00:00Z",
+          "lastAppearance": "2010-03-26T04:16:47Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5057,10 +5037,7 @@
           "division": "Big East Conference",
           "school": "Creighton",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-23T01:20:22Z"
         },
         {
           "id": "ncaab-dart",
@@ -5085,10 +5062,7 @@
           "division": "Conference USA",
           "school": "Delaware",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-18T20:58:45Z"
         },
         {
           "id": "ncaab-duke",
@@ -5098,11 +5072,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
           "division": "Atlantic Coast Conference",
           "school": "Duke",
-          "lastChampionship": "2015-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastChampionship": "2015-04-07T03:28:37Z",
+          "lastAppearance": "2026-03-29T23:22:12Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5128,10 +5101,7 @@
           "division": "Northeast Conference",
           "school": "Fairleigh Dickinson",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-20T02:11:07Z"
         },
         {
           "id": "ncaab-famu",
@@ -5155,12 +5125,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
           "division": "Southeastern Conference",
           "school": "Florida",
-          "lastChampionship": "2025-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+          "lastChampionship": "2025-04-08T03:10:12Z",
+          "lastAppearance": "2026-03-23T01:33:53Z"
         },
         {
           "id": "ncaab-fsu",
@@ -5171,10 +5137,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Florida State",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-28T23:05:00Z"
         },
         {
           "id": "ncaab-gw",
@@ -5185,7 +5148,7 @@
           "division": "Atlantic 10 Conference",
           "school": "George Washington",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-22T01:05:46Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5199,10 +5162,9 @@
           "division": "Big East Conference",
           "school": "Georgetown",
           "lastChampionship": "1984-03-20T00:00:00Z",
-          "lastAppearance": "2021-03-20T00:00:00Z",
+          "lastAppearance": "2021-03-20T18:22:00Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5214,10 +5176,7 @@
           "division": "Southeastern Conference",
           "school": "Georgia",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T04:13:22Z"
         },
         {
           "id": "ncaab-gt",
@@ -5228,10 +5187,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Georgia Tech",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-19T22:14:06Z"
         },
         {
           "id": "ncaab-harv",
@@ -5256,10 +5212,7 @@
           "division": "Mountain West Conference",
           "school": "Hawai'i",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T22:28:39Z"
         },
         {
           "id": "ncaab-hc",
@@ -5270,7 +5223,7 @@
           "division": "Patriot League",
           "school": "Holy Cross",
           "lastChampionship": "1947-03-20T00:00:00Z",
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-19T02:00:49Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -5285,10 +5238,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "Howard",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T01:37:08Z"
         },
         {
           "id": "ncaab-iuin",
@@ -5299,7 +5249,7 @@
           "division": "Horizon League",
           "school": "IU Indianapolis",
           "lastChampionship": null,
-          "lastAppearance": "2003-03-20T00:00:00Z",
+          "lastAppearance": "2003-03-21T19:40:02Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5313,10 +5263,7 @@
           "division": "Big Sky Conference",
           "school": "Idaho",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T04:12:11Z"
         },
         {
           "id": "ncaab-iu",
@@ -5327,10 +5274,9 @@
           "division": "Big Ten Conference",
           "school": "Indiana",
           "lastChampionship": "1987-03-20T00:00:00Z",
-          "lastAppearance": "2023-03-20T00:00:00Z",
+          "lastAppearance": "2023-03-20T02:50:40Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5342,10 +5288,7 @@
           "division": "Big 12 Conference",
           "school": "Iowa State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-28T04:48:45Z"
         },
         {
           "id": "ncaab-jxst",
@@ -5356,10 +5299,7 @@
           "division": "Conference USA",
           "school": "Jacksonville State",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-18T18:50:55Z"
         },
         {
           "id": "ncaab-kc",
@@ -5380,11 +5320,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
           "division": "Southeastern Conference",
           "school": "Kentucky",
-          "lastChampionship": "2012-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastChampionship": "2012-04-03T03:33:05Z",
+          "lastAppearance": "2026-03-22T20:55:36Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5396,10 +5335,7 @@
           "division": "Southeastern Conference",
           "school": "LSU",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-19T02:13:00Z"
         },
         {
           "id": "ncaab-lou",
@@ -5410,10 +5346,9 @@
           "division": "Atlantic Coast Conference",
           "school": "Louisville",
           "lastChampionship": "1986-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-21T21:03:36Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5424,11 +5359,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
           "division": "Big Ten Conference",
           "school": "Maryland",
-          "lastChampionship": "2002-03-20T00:00:00Z",
-          "lastAppearance": "2025-03-20T00:00:00Z",
+          "lastChampionship": "2002-04-02T04:10:56Z",
+          "lastAppearance": "2025-03-28T01:56:55Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5440,7 +5374,7 @@
           "division": "Mid-American Conference",
           "school": "Massachusetts",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-21T21:11:22Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5454,10 +5388,7 @@
           "division": "Mid-American Conference",
           "school": "Miami (OH)",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T22:31:16Z"
         },
         {
           "id": "ncaab-msu",
@@ -5468,10 +5399,9 @@
           "division": "Big Ten Conference",
           "school": "Michigan State",
           "lastChampionship": "2000-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-28T04:14:40Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5482,12 +5412,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
           "division": "Big Ten Conference",
           "school": "Michigan",
-          "lastChampionship": "2026-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+          "lastChampionship": "2026-04-07T03:19:38Z",
+          "lastAppearance": "2026-04-07T03:19:38Z"
         },
         {
           "id": "ncaab-minn",
@@ -5498,7 +5424,7 @@
           "division": "Big Ten Conference",
           "school": "Minnesota",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-24T02:10:53Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5512,10 +5438,7 @@
           "division": "Southeastern Conference",
           "school": "Missouri",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T04:28:11Z"
         },
         {
           "id": "ncaab-mont",
@@ -5526,10 +5449,7 @@
           "division": "Big Sky Conference",
           "school": "Montana",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-20T19:32:28Z"
         },
         {
           "id": "ncaab-mtst",
@@ -5540,10 +5460,7 @@
           "division": "Big Sky Conference",
           "school": "Montana State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T00:58:47Z"
         },
         {
           "id": "ncaab-msm",
@@ -5554,10 +5471,7 @@
           "division": "Metro Conference",
           "school": "Mount St. Mary's",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T21:10:25Z"
         },
         {
           "id": "ncaab-mur",
@@ -5568,10 +5482,7 @@
           "division": "Missouri Valley Conference",
           "school": "Murray State",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-20T02:47:15Z"
         },
         {
           "id": "ncaab-ncsu",
@@ -5582,10 +5493,9 @@
           "division": "Atlantic Coast Conference",
           "school": "NC State",
           "lastChampionship": "1983-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-18T03:57:59Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5597,10 +5507,7 @@
           "division": "Big Ten Conference",
           "school": "Nebraska",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-27T01:25:26Z"
         },
         {
           "id": "ncaab-unh",
@@ -5622,10 +5529,7 @@
           "division": "Mountain West Conference",
           "school": "New Mexico",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-24T03:07:52Z"
         },
         {
           "id": "ncaab-nmsu",
@@ -5636,10 +5540,7 @@
           "division": "Conference USA",
           "school": "New Mexico State",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-20T03:03:25Z"
         },
         {
           "id": "ncaab-unc",
@@ -5649,11 +5550,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
           "division": "Atlantic Coast Conference",
           "school": "North Carolina",
-          "lastChampionship": "2017-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastChampionship": "2017-04-04T03:30:46Z",
+          "lastAppearance": "2026-03-20T01:21:14Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5665,7 +5565,7 @@
           "division": "Summit League",
           "school": "North Dakota",
           "lastChampionship": null,
-          "lastAppearance": "2017-03-20T00:00:00Z",
+          "lastAppearance": "2017-03-17T04:34:27Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5679,7 +5579,7 @@
           "division": "Coastal Athletic Association",
           "school": "Northeastern",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-21T22:34:56Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5693,10 +5593,7 @@
           "division": "Horizon League",
           "school": "Northern Kentucky",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T03:40:57Z"
         },
         {
           "id": "ncaab-nu",
@@ -5707,10 +5604,7 @@
           "division": "Big Ten Conference",
           "school": "Northwestern",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-25T01:54:34Z"
         },
         {
           "id": "ncaab-nd",
@@ -5721,10 +5615,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Notre Dame",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-21T01:20:01Z"
         },
         {
           "id": "ncaab-ohio",
@@ -5735,10 +5626,7 @@
           "division": "Mid-American Conference",
           "school": "Ohio",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-23T00:14:27Z"
         },
         {
           "id": "ncaab-osu",
@@ -5749,10 +5637,9 @@
           "division": "Big Ten Conference",
           "school": "Ohio State",
           "lastChampionship": "1960-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-19T18:26:23Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5764,10 +5651,7 @@
           "division": "Southeastern Conference",
           "school": "Oklahoma",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-22T03:54:04Z"
         },
         {
           "id": "ncaab-okst",
@@ -5778,10 +5662,9 @@
           "division": "Big 12 Conference",
           "school": "Oklahoma State",
           "lastChampionship": "1946-03-20T00:00:00Z",
-          "lastAppearance": "2021-03-20T00:00:00Z",
+          "lastAppearance": "2021-03-22T03:59:50Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -5793,10 +5676,7 @@
           "division": "Southeastern Conference",
           "school": "Ole Miss",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-29T01:27:02Z"
         },
         {
           "id": "ncaab-oru",
@@ -5807,10 +5687,7 @@
           "division": "Summit League",
           "school": "Oral Roberts",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T01:00:31Z"
         },
         {
           "id": "ncaab-orst",
@@ -5821,10 +5698,7 @@
           "division": "Pac-12 Conference",
           "school": "Oregon State",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-30T01:28:58Z"
         },
         {
           "id": "ncaab-psu",
@@ -5835,10 +5709,7 @@
           "division": "Big Ten Conference",
           "school": "Penn State",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-19T02:16:45Z"
         },
         {
           "id": "ncaab-prin",
@@ -5849,10 +5720,7 @@
           "division": "Ivy League",
           "school": "Princeton",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-25T03:32:48Z"
         },
         {
           "id": "ncaab-rutg",
@@ -5863,10 +5731,7 @@
           "division": "Big Ten Conference",
           "school": "Rutgers",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-17T03:59:44Z"
         },
         {
           "id": "ncaab-sac",
@@ -5888,10 +5753,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Saint Louis",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T18:15:08Z"
         },
         {
           "id": "ncaab-sdsu",
@@ -5902,10 +5764,7 @@
           "division": "Pac-12 Conference",
           "school": "San Diego State",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-19T03:33:58Z"
         },
         {
           "id": "ncaab-sjsu",
@@ -5930,7 +5789,7 @@
           "division": "Sun Belt Conference",
           "school": "South Alabama",
           "lastChampionship": null,
-          "lastAppearance": "2008-03-20T00:00:00Z",
+          "lastAppearance": "2008-03-21T21:10:31Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5944,10 +5803,7 @@
           "division": "American Conference",
           "school": "South Florida",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T19:55:50Z"
         },
         {
           "id": "ncaab-siu",
@@ -5958,7 +5814,7 @@
           "division": "Missouri Valley Conference",
           "school": "Southern Illinois",
           "lastChampionship": null,
-          "lastAppearance": "2007-03-20T00:00:00Z",
+          "lastAppearance": "2007-03-23T01:20:41Z",
           "approx": [
             "lastAppearance"
           ]
@@ -5983,10 +5839,7 @@
           "division": "Atlantic 10 Conference",
           "school": "St. Bonaventure",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-20T19:48:46Z"
         },
         {
           "id": "ncaab-stan",
@@ -5997,7 +5850,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Stanford",
           "lastChampionship": "1942-03-20T00:00:00Z",
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-28T01:25:28Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -6012,10 +5865,7 @@
           "division": "Atlantic Sun Conference",
           "school": "Stetson",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T21:22:22Z"
         },
         {
           "id": "ncaab-syr",
@@ -6025,11 +5875,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
           "division": "Atlantic Coast Conference",
           "school": "Syracuse",
-          "lastChampionship": "2003-03-20T00:00:00Z",
-          "lastAppearance": "2021-03-20T00:00:00Z",
+          "lastChampionship": "2003-04-08T03:28:31Z",
+          "lastAppearance": "2021-03-28T03:59:28Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -6041,7 +5890,7 @@
           "division": "American Conference",
           "school": "Temple",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-20T03:20:40Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6069,7 +5918,7 @@
           "division": "American Conference",
           "school": "Tulsa",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-17T03:20:24Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6083,10 +5932,7 @@
           "division": "American Conference",
           "school": "UAB",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T19:59:27Z"
         },
         {
           "id": "ncaab-ucr",
@@ -6108,10 +5954,7 @@
           "division": "Big West Conference",
           "school": "UC San Diego",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T04:24:28Z"
         },
         {
           "id": "ncaab-ucla",
@@ -6122,10 +5965,9 @@
           "division": "Big Ten Conference",
           "school": "UCLA",
           "lastChampionship": "1995-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-23T03:28:22Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -6136,12 +5978,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
           "division": "Big East Conference",
           "school": "UConn",
-          "lastChampionship": "2024-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+          "lastChampionship": "2024-04-09T03:29:21Z",
+          "lastAppearance": "2026-04-07T03:19:38Z"
         },
         {
           "id": "ncaab-uic",
@@ -6152,7 +5990,7 @@
           "division": "Missouri Valley Conference",
           "school": "UIC",
           "lastChampionship": null,
-          "lastAppearance": "2004-03-20T00:00:00Z",
+          "lastAppearance": "2004-03-20T04:55:55Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6166,10 +6004,7 @@
           "division": "Big Ten Conference",
           "school": "USC",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T18:18:06Z"
         },
         {
           "id": "ncaab-wake",
@@ -6194,10 +6029,7 @@
           "division": "Conference USA",
           "school": "Western Kentucky",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T20:05:57Z"
         },
         {
           "id": "ncaab-yale",
@@ -6208,10 +6040,7 @@
           "division": "Ivy League",
           "school": "Yale",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T01:41:04Z"
         },
         {
           "id": "ncaab-acu",
@@ -6222,10 +6051,7 @@
           "division": "United Athletic Conference",
           "school": "Abilene Christian",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-22T23:14:56Z"
         },
         {
           "id": "ncaab-af",
@@ -6236,7 +6062,7 @@
           "division": "Mountain West Conference",
           "school": "Air Force",
           "lastChampionship": null,
-          "lastAppearance": "2006-03-20T00:00:00Z",
+          "lastAppearance": "2006-03-17T03:40:13Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6250,10 +6076,7 @@
           "division": "Mid-American Conference",
           "school": "Akron",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T18:47:29Z"
         },
         {
           "id": "ncaab-aamu",
@@ -6278,10 +6101,7 @@
           "division": "Southeastern Conference",
           "school": "Alabama",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-28T02:03:46Z"
         },
         {
           "id": "ncaab-alst",
@@ -6292,10 +6112,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Alabama State",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-20T21:13:31Z"
         },
         {
           "id": "ncaab-alcn",
@@ -6320,10 +6137,7 @@
           "division": "Sun Belt Conference",
           "school": "App State",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-19T02:47:27Z"
         },
         {
           "id": "ncaab-arst",
@@ -6370,7 +6184,7 @@
           "division": "United Athletic Conference",
           "school": "Austin Peay",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-17T22:27:05Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6384,10 +6198,7 @@
           "division": "Big 12 Conference",
           "school": "BYU",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T01:51:33Z"
         },
         {
           "id": "ncaab-ball",
@@ -6411,12 +6222,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
           "division": "Big 12 Conference",
           "school": "Baylor",
-          "lastChampionship": "2021-03-20T00:00:00Z",
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+          "lastChampionship": "2021-04-06T03:27:49Z",
+          "lastAppearance": "2025-03-23T21:20:17Z"
         },
         {
           "id": "ncaab-bel",
@@ -6427,7 +6234,7 @@
           "division": "Missouri Valley Conference",
           "school": "Belmont",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-21T21:34:10Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6452,7 +6259,7 @@
           "division": "America East Conference",
           "school": "Binghamton",
           "lastChampionship": null,
-          "lastAppearance": "2009-03-20T00:00:00Z",
+          "lastAppearance": "2009-03-20T04:00:21Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6480,10 +6287,7 @@
           "division": "America East Conference",
           "school": "Bryant",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-22T04:15:50Z"
         },
         {
           "id": "ncaab-buck",
@@ -6494,7 +6298,7 @@
           "division": "Patriot League",
           "school": "Bucknell",
           "lastChampionship": null,
-          "lastAppearance": "2018-03-20T00:00:00Z",
+          "lastAppearance": "2018-03-17T01:20:32Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6508,7 +6312,7 @@
           "division": "Mid-American Conference",
           "school": "Buffalo",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-25T00:20:24Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6522,7 +6326,7 @@
           "division": "Big East Conference",
           "school": "Butler",
           "lastChampionship": null,
-          "lastAppearance": "2018-03-20T00:00:00Z",
+          "lastAppearance": "2018-03-18T18:20:43Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6536,7 +6340,7 @@
           "division": "Big West Conference",
           "school": "Cal State Bakersfield",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-18T22:19:02Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6550,10 +6354,7 @@
           "division": "Big West Conference",
           "school": "Cal State Fullerton",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-19T01:04:44Z"
         },
         {
           "id": "ncaab-csun",
@@ -6564,7 +6365,7 @@
           "division": "Big West Conference",
           "school": "Cal State Northridge",
           "lastChampionship": null,
-          "lastAppearance": "2009-03-20T00:00:00Z",
+          "lastAppearance": "2009-03-19T18:35:15Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6578,10 +6379,7 @@
           "division": "Big West Conference",
           "school": "California Baptist",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T04:13:38Z"
         },
         {
           "id": "ncaab-cam",
@@ -6631,7 +6429,7 @@
           "division": "Northeast Conference",
           "school": "Central Connecticut",
           "lastChampionship": null,
-          "lastAppearance": "2007-03-20T00:00:00Z",
+          "lastAppearance": "2007-03-16T01:20:14Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6645,7 +6443,7 @@
           "division": "Mid-American Conference",
           "school": "Central Michigan",
           "lastChampionship": null,
-          "lastAppearance": "2003-03-20T00:00:00Z",
+          "lastAppearance": "2003-03-23T03:10:17Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6659,10 +6457,7 @@
           "division": "Coastal Athletic Association",
           "school": "Charleston",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-23T02:23:50Z"
         },
         {
           "id": "ncaab-chso",
@@ -6687,7 +6482,7 @@
           "division": "American Conference",
           "school": "Charlotte",
           "lastChampionship": null,
-          "lastAppearance": "2005-03-20T00:00:00Z",
+          "lastAppearance": "2005-03-18T19:25:33Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6701,10 +6496,7 @@
           "division": "Southern Conference",
           "school": "Chattanooga",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-19T01:08:59Z"
         },
         {
           "id": "ncaab-chst",
@@ -6726,7 +6518,7 @@
           "division": "Big 12 Conference",
           "school": "Cincinnati",
           "lastChampionship": "1962-03-20T00:00:00Z",
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-22T18:25:48Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -6741,10 +6533,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Clemson",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T01:08:48Z"
         },
         {
           "id": "ncaab-cle",
@@ -6755,10 +6544,7 @@
           "division": "Horizon League",
           "school": "Cleveland State",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-20T01:26:04Z"
         },
         {
           "id": "ncaab-ccu",
@@ -6769,7 +6555,7 @@
           "division": "Sun Belt Conference",
           "school": "Coastal Carolina",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-20T00:00:00Z",
+          "lastAppearance": "2015-03-21T03:38:17Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6783,10 +6569,7 @@
           "division": "Patriot League",
           "school": "Colgate",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T18:38:19Z"
         },
         {
           "id": "ncaab-copp",
@@ -6811,10 +6594,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Davidson",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-19T03:50:10Z"
         },
         {
           "id": "ncaab-day",
@@ -6825,10 +6605,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Dayton",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-23T18:58:55Z"
         },
         {
           "id": "ncaab-dep",
@@ -6839,7 +6616,7 @@
           "division": "Big East Conference",
           "school": "DePaul",
           "lastChampionship": null,
-          "lastAppearance": "2004-03-20T00:00:00Z",
+          "lastAppearance": "2004-03-21T03:10:04Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6853,7 +6630,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "Delaware State",
           "lastChampionship": null,
-          "lastAppearance": "2005-03-20T00:00:00Z",
+          "lastAppearance": "2005-03-19T02:35:25Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6878,7 +6655,7 @@
           "division": "Horizon League",
           "school": "Detroit Mercy",
           "lastChampionship": null,
-          "lastAppearance": "2012-03-20T00:00:00Z",
+          "lastAppearance": "2012-03-17T04:28:51Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6892,10 +6669,7 @@
           "division": "Missouri Valley Conference",
           "school": "Drake",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-23T00:12:32Z"
         },
         {
           "id": "ncaab-drex",
@@ -6906,10 +6680,7 @@
           "division": "Coastal Athletic Association",
           "school": "Drexel",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-19T19:10:10Z"
         },
         {
           "id": "ncaab-duq",
@@ -6920,10 +6691,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Duquesne",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-24T02:50:23Z"
         },
         {
           "id": "ncaab-etsu",
@@ -6934,7 +6702,7 @@
           "division": "Southern Conference",
           "school": "East Tennessee State",
           "lastChampionship": null,
-          "lastAppearance": "2017-03-20T00:00:00Z",
+          "lastAppearance": "2017-03-16T21:36:41Z",
           "approx": [
             "lastAppearance"
           ]
@@ -6973,7 +6741,7 @@
           "division": "United Athletic Conference",
           "school": "Eastern Kentucky",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-21T22:46:32Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7001,10 +6769,7 @@
           "division": "Big Sky Conference",
           "school": "Eastern Washington",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-20T19:27:46Z"
         },
         {
           "id": "ncaab-elon",
@@ -7054,10 +6819,7 @@
           "division": "American Conference",
           "school": "Florida Atlantic",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T18:48:39Z"
         },
         {
           "id": "ncaab-fgcu",
@@ -7068,7 +6830,7 @@
           "division": "Atlantic Sun Conference",
           "school": "Florida Gulf Coast",
           "lastChampionship": null,
-          "lastAppearance": "2017-03-20T00:00:00Z",
+          "lastAppearance": "2017-03-17T03:44:45Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7110,7 +6872,7 @@
           "division": "Pac-12 Conference",
           "school": "Fresno State",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-18T02:30:44Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7124,10 +6886,7 @@
           "division": "Southern Conference",
           "school": "Furman",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T04:45:36Z"
         },
         {
           "id": "ncaab-gweb",
@@ -7138,7 +6897,7 @@
           "division": "Big South Conference",
           "school": "Gardner-Webb",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-22T21:23:25Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7152,7 +6911,7 @@
           "division": "Atlantic 10 Conference",
           "school": "George Mason",
           "lastChampionship": null,
-          "lastAppearance": "2011-03-20T00:00:00Z",
+          "lastAppearance": "2011-03-20T23:25:54Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7180,10 +6939,7 @@
           "division": "Sun Belt Conference",
           "school": "Georgia State",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-17T22:38:02Z"
         },
         {
           "id": "ncaab-gonz",
@@ -7194,10 +6950,7 @@
           "division": "Pac-12 Conference",
           "school": "Gonzaga",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T01:07:57Z"
         },
         {
           "id": "ncaab-gram",
@@ -7208,10 +6961,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Grambling",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-23T01:58:43Z"
         },
         {
           "id": "ncaab-gcu",
@@ -7222,10 +6972,7 @@
           "division": "Mountain West Conference",
           "school": "Grand Canyon",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T22:50:48Z"
         },
         {
           "id": "ncaab-gb",
@@ -7236,7 +6983,7 @@
           "division": "Horizon League",
           "school": "Green Bay",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-19T01:30:43Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7250,7 +6997,7 @@
           "division": "Coastal Athletic Association",
           "school": "Hampton",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-17T21:20:23Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7264,10 +7011,7 @@
           "division": "Big South Conference",
           "school": "High Point",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T03:51:14Z"
         },
         {
           "id": "ncaab-hof",
@@ -7278,10 +7022,7 @@
           "division": "Coastal Athletic Association",
           "school": "Hofstra",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T21:26:47Z"
         },
         {
           "id": "ncaab-hcu",
@@ -7306,10 +7047,7 @@
           "division": "Big 12 Conference",
           "school": "Houston",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-27T04:16:06Z"
         },
         {
           "id": "ncaab-idst",
@@ -7334,10 +7072,7 @@
           "division": "Big Ten Conference",
           "school": "Illinois",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-04-05T00:23:48Z"
         },
         {
           "id": "ncaab-ilst",
@@ -7373,7 +7108,7 @@
           "division": "Missouri Valley Conference",
           "school": "Indiana State",
           "lastChampionship": null,
-          "lastAppearance": "2011-03-20T00:00:00Z",
+          "lastAppearance": "2011-03-19T04:42:15Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7387,10 +7122,7 @@
           "division": "Metro Conference",
           "school": "Iona",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T22:54:49Z"
         },
         {
           "id": "ncaab-iowa",
@@ -7401,10 +7133,7 @@
           "division": "Big Ten Conference",
           "school": "Iowa",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-29T00:29:34Z"
         },
         {
           "id": "ncaab-jkst",
@@ -7415,7 +7144,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Jackson State",
           "lastChampionship": null,
-          "lastAppearance": "2007-03-20T00:00:00Z",
+          "lastAppearance": "2007-03-17T03:50:06Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7443,10 +7172,7 @@
           "division": "Sun Belt Conference",
           "school": "James Madison",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-24T23:20:44Z"
         },
         {
           "id": "ncaab-ku",
@@ -7456,12 +7182,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
           "division": "Big 12 Conference",
           "school": "Kansas",
-          "lastChampionship": "2022-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+          "lastChampionship": "2022-04-05T03:36:13Z",
+          "lastAppearance": "2026-03-22T23:41:14Z"
         },
         {
           "id": "ncaab-ksu",
@@ -7472,10 +7194,7 @@
           "division": "Big 12 Conference",
           "school": "Kansas State",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-26T00:29:17Z"
         },
         {
           "id": "ncaab-kenn",
@@ -7486,10 +7205,7 @@
           "division": "Conference USA",
           "school": "Kennesaw State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T04:36:39Z"
         },
         {
           "id": "ncaab-kent",
@@ -7500,10 +7216,7 @@
           "division": "Mid-American Conference",
           "school": "Kent State",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-18T03:59:27Z"
         },
         {
           "id": "ncaab-nola",
@@ -7528,7 +7241,7 @@
           "division": "Atlantic 10 Conference",
           "school": "La Salle",
           "lastChampionship": "1954-03-20T00:00:00Z",
-          "lastAppearance": "2013-03-20T00:00:00Z",
+          "lastAppearance": "2013-03-29T04:44:10Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -7557,7 +7270,7 @@
           "division": "Southland Conference",
           "school": "Lamar",
           "lastChampionship": null,
-          "lastAppearance": "2012-03-20T00:00:00Z",
+          "lastAppearance": "2012-03-15T00:50:22Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7582,10 +7295,7 @@
           "division": "Patriot League",
           "school": "Lehigh",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T00:41:34Z"
         },
         {
           "id": "ncaab-lib",
@@ -7596,10 +7306,7 @@
           "division": "Conference USA",
           "school": "Liberty",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-22T04:21:05Z"
         },
         {
           "id": "ncaab-lin",
@@ -7621,10 +7328,7 @@
           "division": "Atlantic Sun Conference",
           "school": "Lipscomb",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T19:25:15Z"
         },
         {
           "id": "ncaab-lr",
@@ -7649,10 +7353,7 @@
           "division": "Big West Conference",
           "school": "Long Beach State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T20:13:53Z"
         },
         {
           "id": "ncaab-liu",
@@ -7663,10 +7364,7 @@
           "division": "Northeast Conference",
           "school": "Long Island University",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T19:40:44Z"
         },
         {
           "id": "ncaab-long",
@@ -7677,10 +7375,7 @@
           "division": "Big South Conference",
           "school": "Longwood",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-23T03:59:48Z"
         },
         {
           "id": "ncaab-ul",
@@ -7691,10 +7386,7 @@
           "division": "Sun Belt Conference",
           "school": "Louisiana",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T03:48:59Z"
         },
         {
           "id": "ncaab-lt",
@@ -7719,10 +7411,9 @@
           "division": "Atlantic 10 Conference",
           "school": "Loyola Chicago",
           "lastChampionship": "1963-03-20T00:00:00Z",
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-18T18:25:03Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -7734,7 +7425,7 @@
           "division": "Patriot League",
           "school": "Loyola Maryland",
           "lastChampionship": null,
-          "lastAppearance": "2012-03-20T00:00:00Z",
+          "lastAppearance": "2012-03-16T04:10:25Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7773,7 +7464,7 @@
           "division": "Metro Conference",
           "school": "Manhattan",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-20T00:00:00Z",
+          "lastAppearance": "2015-03-18T00:50:43Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7801,10 +7492,9 @@
           "division": "Big East Conference",
           "school": "Marquette",
           "lastChampionship": "1977-03-20T00:00:00Z",
-          "lastAppearance": "2025-03-20T00:00:00Z",
+          "lastAppearance": "2025-03-22T01:38:36Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -7816,7 +7506,7 @@
           "division": "Sun Belt Conference",
           "school": "Marshall",
           "lastChampionship": null,
-          "lastAppearance": "2018-03-20T00:00:00Z",
+          "lastAppearance": "2018-03-19T03:59:15Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7841,10 +7531,7 @@
           "division": "Southland Conference",
           "school": "McNeese",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T21:23:06Z"
         },
         {
           "id": "ncaab-mem",
@@ -7855,10 +7542,7 @@
           "division": "American Conference",
           "school": "Memphis",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T20:12:31Z"
         },
         {
           "id": "ncaab-mer",
@@ -7869,7 +7553,7 @@
           "division": "Southern Conference",
           "school": "Mercer",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-24T00:20:46Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7905,10 +7589,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Miami",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T18:15:21Z"
         },
         {
           "id": "ncaab-mtsu",
@@ -7919,7 +7600,7 @@
           "division": "Conference USA",
           "school": "Middle Tennessee",
           "lastChampionship": null,
-          "lastAppearance": "2017-03-20T00:00:00Z",
+          "lastAppearance": "2017-03-19T01:20:47Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7933,7 +7614,7 @@
           "division": "Horizon League",
           "school": "Milwaukee",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-21T04:10:11Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7947,10 +7628,7 @@
           "division": "Southeastern Conference",
           "school": "Mississippi State",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T19:54:45Z"
         },
         {
           "id": "ncaab-mvsu",
@@ -7961,7 +7639,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Mississippi Valley State",
           "lastChampionship": null,
-          "lastAppearance": "2012-03-20T00:00:00Z",
+          "lastAppearance": "2012-03-14T00:50:35Z",
           "approx": [
             "lastAppearance"
           ]
@@ -7989,7 +7667,7 @@
           "division": "Coastal Athletic Association",
           "school": "Monmouth",
           "lastChampionship": null,
-          "lastAppearance": "2006-03-20T00:00:00Z",
+          "lastAppearance": "2006-03-17T22:00:08Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8003,10 +7681,7 @@
           "division": "Ohio Valley Conference",
           "school": "Morehead State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T21:33:18Z"
         },
         {
           "id": "ncaab-morg",
@@ -8017,7 +7692,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "Morgan State",
           "lastChampionship": null,
-          "lastAppearance": "2010-03-20T00:00:00Z",
+          "lastAppearance": "2010-03-19T18:25:54Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8056,10 +7731,7 @@
           "division": "Mountain West Conference",
           "school": "Nevada",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T22:48:26Z"
         },
         {
           "id": "ncaab-nhvn",
@@ -8081,7 +7753,7 @@
           "division": "Metro Conference",
           "school": "Niagara",
           "lastChampionship": null,
-          "lastAppearance": "2007-03-20T00:00:00Z",
+          "lastAppearance": "2007-03-17T01:20:14Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8109,10 +7781,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "Norfolk State",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-22T01:01:32Z"
         },
         {
           "id": "ncaab-una",
@@ -8134,7 +7803,7 @@
           "division": "Coastal Athletic Association",
           "school": "North Carolina A&T",
           "lastChampionship": null,
-          "lastAppearance": "2013-03-20T00:00:00Z",
+          "lastAppearance": "2013-03-22T01:00:53Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8148,7 +7817,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "North Carolina Central",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-21T00:50:57Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8162,10 +7831,7 @@
           "division": "Summit League",
           "school": "North Dakota State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T22:31:54Z"
         },
         {
           "id": "ncaab-unf",
@@ -8176,7 +7842,7 @@
           "division": "Atlantic Sun Conference",
           "school": "North Florida",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-20T00:00:00Z",
+          "lastAppearance": "2015-03-19T00:50:43Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8190,10 +7856,7 @@
           "division": "American Conference",
           "school": "North Texas",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-22T02:52:55Z"
         },
         {
           "id": "ncaab-nau",
@@ -8243,10 +7906,7 @@
           "division": "Missouri Valley Conference",
           "school": "Northern Iowa",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T01:32:02Z"
         },
         {
           "id": "ncaab-nwst",
@@ -8257,7 +7917,7 @@
           "division": "Southland Conference",
           "school": "Northwestern State",
           "lastChampionship": null,
-          "lastAppearance": "2013-03-20T00:00:00Z",
+          "lastAppearance": "2013-03-23T01:50:55Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8271,10 +7931,7 @@
           "division": "Horizon League",
           "school": "Oakland",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-24T01:28:30Z"
         },
         {
           "id": "ncaab-odu",
@@ -8285,7 +7942,7 @@
           "division": "Sun Belt Conference",
           "school": "Old Dominion",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-22T04:23:39Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8299,10 +7956,7 @@
           "division": "Summit League",
           "school": "Omaha",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T04:04:06Z"
         },
         {
           "id": "ncaab-ore",
@@ -8313,10 +7967,9 @@
           "division": "Big Ten Conference",
           "school": "Oregon",
           "lastChampionship": "1939-03-20T00:00:00Z",
-          "lastAppearance": "2025-03-20T00:00:00Z",
+          "lastAppearance": "2025-03-24T04:16:09Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -8328,7 +7981,7 @@
           "division": "West Coast Conference",
           "school": "Pacific",
           "lastChampionship": null,
-          "lastAppearance": "2013-03-20T00:00:00Z",
+          "lastAppearance": "2013-03-22T20:20:41Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8342,10 +7995,7 @@
           "division": "Ivy League",
           "school": "Pennsylvania",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T03:47:03Z"
         },
         {
           "id": "ncaab-pepp",
@@ -8356,7 +8006,7 @@
           "division": "West Coast Conference",
           "school": "Pepperdine",
           "lastChampionship": null,
-          "lastAppearance": "2002-03-20T00:00:00Z",
+          "lastAppearance": "2002-03-14T21:52:13Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8370,10 +8020,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Pittsburgh",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-19T18:22:23Z"
         },
         {
           "id": "ncaab-port",
@@ -8398,7 +8045,7 @@
           "division": "Big Sky Conference",
           "school": "Portland State",
           "lastChampionship": null,
-          "lastAppearance": "2009-03-20T00:00:00Z",
+          "lastAppearance": "2009-03-21T01:35:21Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8412,10 +8059,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Prairie View A&M",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T03:42:08Z"
         },
         {
           "id": "ncaab-pres",
@@ -8437,10 +8081,7 @@
           "division": "Big East Conference",
           "school": "Providence",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-18T01:22:19Z"
         },
         {
           "id": "ncaab-pur",
@@ -8451,10 +8092,7 @@
           "division": "Big Ten Conference",
           "school": "Purdue",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-29T03:04:30Z"
         },
         {
           "id": "ncaab-pfw",
@@ -8476,10 +8114,7 @@
           "division": "Atlantic Sun Conference",
           "school": "Queens University",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T01:31:00Z"
         },
         {
           "id": "ncaab-quin",
@@ -8501,7 +8136,7 @@
           "division": "Big South Conference",
           "school": "Radford",
           "lastChampionship": null,
-          "lastAppearance": "2018-03-20T00:00:00Z",
+          "lastAppearance": "2018-03-16T01:00:40Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8515,7 +8150,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Rhode Island",
           "lastChampionship": null,
-          "lastAppearance": "2018-03-20T00:00:00Z",
+          "lastAppearance": "2018-03-17T20:50:59Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8543,10 +8178,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Richmond",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-20T00:15:02Z"
         },
         {
           "id": "ncaab-rid",
@@ -8571,10 +8203,7 @@
           "division": "Horizon League",
           "school": "Robert Morris",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T19:00:40Z"
         },
         {
           "id": "ncaab-sela",
@@ -8585,7 +8214,7 @@
           "division": "Southland Conference",
           "school": "SE Louisiana",
           "lastChampionship": null,
-          "lastAppearance": "2005-03-20T00:00:00Z",
+          "lastAppearance": "2005-03-18T19:40:32Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8599,10 +8228,7 @@
           "division": "Ohio Valley Conference",
           "school": "SIU Edwardsville",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-20T19:57:52Z"
         },
         {
           "id": "ncaab-smu",
@@ -8613,10 +8239,7 @@
           "division": "Atlantic Coast Conference",
           "school": "SMU",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T03:27:20Z"
         },
         {
           "id": "ncaab-shu",
@@ -8638,7 +8261,7 @@
           "division": "Atlantic 10 Conference",
           "school": "Saint Joseph's",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-21T04:04:21Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8652,10 +8275,7 @@
           "division": "West Coast Conference",
           "school": "Saint Mary's",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T01:41:22Z"
         },
         {
           "id": "ncaab-spu",
@@ -8666,10 +8286,7 @@
           "division": "Metro Conference",
           "school": "Saint Peter's",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T03:37:35Z"
         },
         {
           "id": "ncaab-shsu",
@@ -8680,7 +8297,7 @@
           "division": "Conference USA",
           "school": "Sam Houston",
           "lastChampionship": null,
-          "lastAppearance": "2010-03-20T00:00:00Z",
+          "lastAppearance": "2010-03-18T21:02:43Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8694,10 +8311,7 @@
           "division": "Southern Conference",
           "school": "Samford",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T04:58:01Z"
         },
         {
           "id": "ncaab-usd",
@@ -8708,7 +8322,7 @@
           "division": "West Coast Conference",
           "school": "San Diego",
           "lastChampionship": null,
-          "lastAppearance": "2008-03-20T00:00:00Z",
+          "lastAppearance": "2008-03-23T21:05:29Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8722,10 +8336,9 @@
           "division": "West Coast Conference",
           "school": "San Francisco",
           "lastChampionship": "1956-03-20T00:00:00Z",
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-18T03:57:05Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -8737,10 +8350,7 @@
           "division": "West Coast Conference",
           "school": "Santa Clara",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T18:32:10Z"
         },
         {
           "id": "ncaab-sea",
@@ -8765,10 +8375,7 @@
           "division": "Big East Conference",
           "school": "Seton Hall",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-19T03:58:05Z"
         },
         {
           "id": "ncaab-sie",
@@ -8779,10 +8386,7 @@
           "division": "Metro Conference",
           "school": "Siena",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T21:04:53Z"
         },
         {
           "id": "ncaab-sc",
@@ -8793,10 +8397,7 @@
           "division": "Southeastern Conference",
           "school": "South Carolina",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T22:20:24Z"
         },
         {
           "id": "ncaab-scst",
@@ -8807,7 +8408,7 @@
           "division": "Mid-Eastern Athletic Conference",
           "school": "South Carolina State",
           "lastChampionship": null,
-          "lastAppearance": "2003-03-20T00:00:00Z",
+          "lastAppearance": "2003-03-20T22:15:01Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8843,10 +8444,7 @@
           "division": "Summit League",
           "school": "South Dakota State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-22T01:42:49Z"
         },
         {
           "id": "ncaab-semo",
@@ -8857,10 +8455,7 @@
           "division": "Ohio Valley Conference",
           "school": "Southeast Missouri State",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-15T01:01:39Z"
         },
         {
           "id": "ncaab-sou",
@@ -8871,7 +8466,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Southern",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-17T00:50:40Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8885,7 +8480,7 @@
           "division": "Sun Belt Conference",
           "school": "Southern Miss",
           "lastChampionship": null,
-          "lastAppearance": "2012-03-20T00:00:00Z",
+          "lastAppearance": "2012-03-15T18:50:53Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8913,10 +8508,7 @@
           "division": "Big East Conference",
           "school": "St. John's",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-28T01:25:33Z"
         },
         {
           "id": "ncaab-stmn",
@@ -8938,7 +8530,7 @@
           "division": "Southland Conference",
           "school": "Stephen F. Austin",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-24T01:20:11Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8963,7 +8555,7 @@
           "division": "Coastal Athletic Association",
           "school": "Stony Brook",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-18T04:07:51Z",
           "approx": [
             "lastAppearance"
           ]
@@ -8977,10 +8569,7 @@
           "division": "Big 12 Conference",
           "school": "TCU",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T23:40:02Z"
         },
         {
           "id": "ncaab-tar",
@@ -9002,10 +8591,7 @@
           "division": "Ohio Valley Conference",
           "school": "Tennessee State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T21:19:32Z"
         },
         {
           "id": "ncaab-tntc",
@@ -9030,10 +8616,7 @@
           "division": "Southeastern Conference",
           "school": "Tennessee",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-29T20:37:40Z"
         },
         {
           "id": "ncaab-ta&m",
@@ -9044,10 +8627,7 @@
           "division": "Southeastern Conference",
           "school": "Texas A&M",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T00:27:59Z"
         },
         {
           "id": "ncaab-amcc",
@@ -9058,10 +8638,7 @@
           "division": "Southland Conference",
           "school": "Texas A&M-Corpus Christi",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-16T21:27:32Z"
         },
         {
           "id": "ncaab-tex",
@@ -9072,10 +8649,7 @@
           "division": "Southeastern Conference",
           "school": "Texas",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-27T01:32:41Z"
         },
         {
           "id": "ncaab-txso",
@@ -9086,10 +8660,7 @@
           "division": "Southwestern Athletic Conference",
           "school": "Texas Southern",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-16T00:42:41Z"
         },
         {
           "id": "ncaab-txst",
@@ -9114,10 +8685,7 @@
           "division": "Big 12 Conference",
           "school": "Texas Tech",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-23T04:17:20Z"
         },
         {
           "id": "ncaab-cit",
@@ -9153,10 +8721,7 @@
           "division": "Sun Belt Conference",
           "school": "Troy",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-19T18:37:19Z"
         },
         {
           "id": "ncaab-tuln",
@@ -9181,7 +8746,7 @@
           "division": "America East Conference",
           "school": "UAlbany",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-20T00:00:00Z",
+          "lastAppearance": "2015-03-21T02:27:56Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9195,7 +8760,7 @@
           "division": "Mountain West Conference",
           "school": "UC Davis",
           "lastChampionship": null,
-          "lastAppearance": "2017-03-20T00:00:00Z",
+          "lastAppearance": "2017-03-18T01:00:01Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9209,7 +8774,7 @@
           "division": "Big West Conference",
           "school": "UC Irvine",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-25T03:51:17Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9223,10 +8788,7 @@
           "division": "Big West Conference",
           "school": "UC Santa Barbara",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T19:22:30Z"
         },
         {
           "id": "ncaab-ucf",
@@ -9237,10 +8799,7 @@
           "division": "Big 12 Conference",
           "school": "UCF",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-21T01:58:59Z"
         },
         {
           "id": "ncaab-ulm",
@@ -9265,10 +8824,7 @@
           "division": "America East Conference",
           "school": "UMBC",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-18T00:54:27Z"
         },
         {
           "id": "ncaab-uml",
@@ -9290,10 +8846,7 @@
           "division": "Big South Conference",
           "school": "UNC Asheville",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-17T03:58:17Z"
         },
         {
           "id": "ncaab-uncg",
@@ -9304,10 +8857,7 @@
           "division": "Southern Conference",
           "school": "UNC Greensboro",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-20T18:59:25Z"
         },
         {
           "id": "ncaab-uncw",
@@ -9318,10 +8868,7 @@
           "division": "Coastal Athletic Association",
           "school": "UNC Wilmington",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T04:54:09Z"
         },
         {
           "id": "ncaab-unlv",
@@ -9332,7 +8879,7 @@
           "division": "Mountain West Conference",
           "school": "UNLV",
           "lastChampionship": "1990-03-20T00:00:00Z",
-          "lastAppearance": "2013-03-20T00:00:00Z",
+          "lastAppearance": "2013-03-22T01:55:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -9347,7 +8894,7 @@
           "division": "United Athletic Conference",
           "school": "UT Arlington",
           "lastChampionship": null,
-          "lastAppearance": "2008-03-20T00:00:00Z",
+          "lastAppearance": "2008-03-22T04:20:17Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9383,7 +8930,7 @@
           "division": "Mountain West Conference",
           "school": "UTEP",
           "lastChampionship": "1966-03-20T00:00:00Z",
-          "lastAppearance": "2010-03-20T00:00:00Z",
+          "lastAppearance": "2010-03-18T23:21:46Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -9398,7 +8945,7 @@
           "division": "American Conference",
           "school": "UTSA",
           "lastChampionship": null,
-          "lastAppearance": "2011-03-20T00:00:00Z",
+          "lastAppearance": "2011-03-18T23:19:33Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9412,10 +8959,7 @@
           "division": "Pac-12 Conference",
           "school": "Utah State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-23T02:32:52Z"
         },
         {
           "id": "ncaab-utu",
@@ -9437,7 +8981,7 @@
           "division": "Big 12 Conference",
           "school": "Utah",
           "lastChampionship": "1944-03-20T00:00:00Z",
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-20T02:53:05Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
@@ -9463,10 +9007,7 @@
           "division": "Atlantic 10 Conference",
           "school": "VCU",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T02:17:40Z"
         },
         {
           "id": "ncaab-vmi",
@@ -9491,7 +9032,7 @@
           "division": "Missouri Valley Conference",
           "school": "Valparaiso",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-20T00:00:00Z",
+          "lastAppearance": "2015-03-20T23:22:51Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9505,10 +9046,7 @@
           "division": "Southeastern Conference",
           "school": "Vanderbilt",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-22T03:14:25Z"
         },
         {
           "id": "ncaab-uvm",
@@ -9519,10 +9057,7 @@
           "division": "America East Conference",
           "school": "Vermont",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-23T01:15:18Z"
         },
         {
           "id": "ncaab-vill",
@@ -9532,11 +9067,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
           "division": "Big East Conference",
           "school": "Villanova",
-          "lastChampionship": "2018-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastChampionship": "2018-04-03T03:30:38Z",
+          "lastAppearance": "2026-03-20T22:28:20Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -9547,11 +9081,10 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
           "division": "Atlantic Coast Conference",
           "school": "Virginia",
-          "lastChampionship": "2019-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastChampionship": "2019-04-09T03:30:46Z",
+          "lastAppearance": "2026-03-23T00:37:40Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -9563,10 +9096,7 @@
           "division": "Atlantic Coast Conference",
           "school": "Virginia Tech",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-03-18T23:01:33Z"
         },
         {
           "id": "ncaab-wag",
@@ -9577,10 +9107,7 @@
           "division": "Northeast Conference",
           "school": "Wagner",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-21T20:42:04Z"
         },
         {
           "id": "ncaab-wash",
@@ -9591,7 +9118,7 @@
           "division": "Big Ten Conference",
           "school": "Washington",
           "lastChampionship": null,
-          "lastAppearance": "2019-03-20T00:00:00Z",
+          "lastAppearance": "2019-03-24T21:23:50Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9605,10 +9132,7 @@
           "division": "Pac-12 Conference",
           "school": "Washington State",
           "lastChampionship": null,
-          "lastAppearance": "2024-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-03-24T00:16:48Z"
         },
         {
           "id": "ncaab-web",
@@ -9619,7 +9143,7 @@
           "division": "Big Sky Conference",
           "school": "Weber State",
           "lastChampionship": null,
-          "lastAppearance": "2016-03-20T00:00:00Z",
+          "lastAppearance": "2016-03-19T03:30:37Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9655,10 +9179,7 @@
           "division": "Big 12 Conference",
           "school": "West Virginia",
           "lastChampionship": null,
-          "lastAppearance": "2023-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-03-16T18:43:33Z"
         },
         {
           "id": "ncaab-wcu",
@@ -9694,7 +9215,7 @@
           "division": "Mid-American Conference",
           "school": "Western Michigan",
           "lastChampionship": null,
-          "lastAppearance": "2014-03-20T00:00:00Z",
+          "lastAppearance": "2014-03-20T21:03:29Z",
           "approx": [
             "lastAppearance"
           ]
@@ -9708,10 +9229,7 @@
           "division": "American Conference",
           "school": "Wichita State",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-19T00:43:23Z"
         },
         {
           "id": "ncaab-w&m",
@@ -9733,10 +9251,7 @@
           "division": "Big South Conference",
           "school": "Winthrop",
           "lastChampionship": null,
-          "lastAppearance": "2021-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-03-20T03:57:35Z"
         },
         {
           "id": "ncaab-wis",
@@ -9747,10 +9262,9 @@
           "division": "Big Ten Conference",
           "school": "Wisconsin",
           "lastChampionship": "1941-03-20T00:00:00Z",
-          "lastAppearance": "2026-03-20T00:00:00Z",
+          "lastAppearance": "2026-03-19T19:52:02Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -9762,10 +9276,7 @@
           "division": "Southern Conference",
           "school": "Wofford",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-21T00:52:49Z"
         },
         {
           "id": "ncaab-wrst",
@@ -9776,10 +9287,7 @@
           "division": "Horizon League",
           "school": "Wright State",
           "lastChampionship": null,
-          "lastAppearance": "2026-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2026-03-20T19:58:01Z"
         },
         {
           "id": "ncaab-wyo",
@@ -9790,10 +9298,9 @@
           "division": "Mountain West Conference",
           "school": "Wyoming",
           "lastChampionship": "1943-03-20T00:00:00Z",
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-16T03:47:04Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
+            "lastChampionship"
           ]
         },
         {
@@ -9805,10 +9312,7 @@
           "division": "Big East Conference",
           "school": "Xavier",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-22T04:01:55Z"
         },
         {
           "id": "ncaab-ysu",
@@ -9830,10 +9334,7 @@
           "division": "Northeast Conference",
           "school": "Saint Francis",
           "lastChampionship": null,
-          "lastAppearance": "2025-03-20T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2025-03-19T00:49:49Z"
         }
       ],
       "intro": "Every Division I program, ranked by how long it has been. Click a program for its live clocks."

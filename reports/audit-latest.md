@@ -1,40 +1,40 @@
 # Audit report
 
-Generated Dec 20, 2026, 11:14:56 PM ET (code version 14). Seasons replayed: 2002-2026. Leagues: ncaab. Playoff games found: 1571.
+Generated Dec 20, 2026, 11:25:55 PM ET (code version 15). Seasons replayed: 2002-2026. Leagues: ncaab. Playoff games found: 1571.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 6 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
 
 ## Summary
-- Matching values: 444 (0 of them verified to the minute against ESPN's game clock)
-- ESPN game clock found for 182 of 283 games (64%). This is also how precisely the live updater will time game endings.
-- Site disagrees with the feed: 240
+- Matching values: 445 (0 of them verified to the minute against ESPN's game clock)
+- ESPN game clock found for 183 of 284 games (64%). This is also how precisely the live updater will time game endings.
+- Site disagrees with the feed: 287
 - Site is missing a value the feed has: 0
-- Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): 46
-- Seasons that need attention (no games, or not exactly one champion): 2
-- ESPN teams that could not be matched to your teams during replay: 3
+- Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): 0
+- Seasons that need attention (no games, or not exactly one champion): 0
+- ESPN teams that could not be matched to your teams during replay: 2
 - Days that could not be fetched: 0
 
 ## Season-by-season check (each season should have exactly one champion)
 ### NCAA Men's Basketball
 | Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |
 |---|---|---|---|
-| 2002 | 129 (type 2: 25, type 3: 104) | 63 (expect 64) | Maryland Terrapins |
-| 2003 | 295 (type 2: 184, type 3: 111) | 63 (expect 64) | Syracuse Orange |
-| 2004 | 240 (type 2: 137, type 3: 103) | 63 (expect 64) | UConn Huskies |
-| 2005 | 233 (type 2: 130, type 3: 103) | 63 (expect 64) | North Carolina Tar Heels |
-| 2006 | 217 (type 2: 114, type 3: 103) | 63 (expect 64) | Florida Gators |
-| 2007 | 158 (type 2: 63, type 3: 95) | 63 (expect 64) | Florida Gators |
-| 2008 | 313 (type 2: 201, type 3: 112) | 63 (expect 64) | Kansas Jayhawks |
+| 2002 | 129 (type 2: 25, type 3: 104) | 63 (expect 64, ESPN lacks 1) | Maryland Terrapins |
+| 2003 | 295 (type 2: 184, type 3: 111) | 63 (expect 64, ESPN lacks 1) | Syracuse Orange |
+| 2004 | 240 (type 2: 137, type 3: 103) | 63 (expect 64, ESPN lacks 1) | UConn Huskies |
+| 2005 | 233 (type 2: 130, type 3: 103) | 63 (expect 64, ESPN lacks 1) | North Carolina Tar Heels |
+| 2006 | 217 (type 2: 114, type 3: 103) | 63 (expect 64, ESPN lacks 1) | Florida Gators |
+| 2007 | 158 (type 2: 63, type 3: 95) | 63 (expect 64, ESPN lacks 1) | Florida Gators |
+| 2008 | 313 (type 2: 201, type 3: 112) | 63 (expect 64, ESPN lacks 1) | Kansas Jayhawks |
 | 2009 | 294 (type 2: 167, type 3: 127) | 64 (expect 64) | North Carolina Tar Heels |
 | 2010 | 283 (type 2: 157, type 3: 126) | 64 (expect 64) | Duke Blue Devils |
 | 2011 | 284 (type 2: 146, type 3: 138) | 67 (expect 67) | UConn Huskies |
 | 2012 | 164 (type 2: 66, type 3: 98) | 67 (expect 67) | Kentucky Wildcats |
-| 2013 | 418 (type 2: 306, type 3: 112) | 67 (expect 67) | ⚠ games found but no champion detected |
+| 2013 | 418 (type 2: 306, type 3: 112) | 67 (expect 67) | known gap: the NCAA vacated Louisville's 2013 title, so no champion is recorded for that year |
 | 2014 | 360 (type 2: 214, type 3: 146) | 67 (expect 67) | UConn Huskies |
 | 2015 | 335 (type 2: 190, type 3: 145) | 67 (expect 67) | Duke Blue Devils |
 | 2016 | 312 (type 2: 165, type 3: 147) | 67 (expect 67) | Villanova Wildcats |
-| 2017 | 266 (type 2: 140, type 3: 126) | 65 (expect 67) | North Carolina Tar Heels ⚠ expected about 67 tournament games, found 65 |
+| 2017 | 266 (type 2: 140, type 3: 126) | 65 (expect 67, ESPN lacks 2) | North Carolina Tar Heels |
 | 2018 | 205 (type 2: 71, type 3: 134) | 67 (expect 67) | Villanova Wildcats |
 | 2019 | 471 (type 2: 331, type 3: 140) | 67 (expect 67) | Virginia Cavaliers |
 | 2020 | 67 (type 2: 67) | 0 (expect 0) | no playoffs that year |
@@ -67,7 +67,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2026 | Apr 05, 2026 | Auburn Tigers vs Tulsa Golden Hurricane | not marked postseason (season type 3), excluded by rule | Tulsa Golden Hurricane at Auburn Tigers ; TLSA VS AUB ; TRNMNT ; post-season ; NIT - Championship |
 
 ## Last appearance: ESPN's replay against the NCAA's official list (NCAA Men's Basketball)
-Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is expected for programs whose last appearance is before 2002.
+Compared 278 programs (replayed from 2002); 272 agree, 6 differ. A difference is expected for programs whose last appearance is before 2002.
 | Program | ESPN replay | Official list |
 |---|---|---|
 | Florida A&M Rattlers | 2004 | 2007 |
@@ -90,8 +90,10 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Auburn Tigers | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Apr 05, 2025, 8:42:39 PM ET | Men's Basketball Championship - Final Four (2025-04-05) |
 | NCAAB | Boise State Broncos | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 20, 2024, 11:45:30 PM ET | Men's Basketball Championship - South Region - First Four (2024-03-21) |
 | NCAAB | Boston College Eagles | lastAppearance | Mar 19, 2009, 8:00:00 PM ET | estimate only: Mar 20, 2009, 9:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1ST ROUND AT MINNEAPOLIS MN (2009-03-20) |
+| NCAAB | Boston University Terriers | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 18, 2011, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTHWEST REGION - 2nd ROUND AT TULSA OK (2011-03-18); site date is an estimate from a saved list |
 | NCAAB | Bradley Braves | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 21, 2019, 5:15:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2019-03-21) |
 | NCAAB | Cal Poly Mustangs | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 21, 2014, 9:35:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (2014-03-21) |
+| NCAAB | California Golden Bears | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 4:10:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
 | NCAAB | Colorado Buffaloes | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 24, 2024, 2:14:22 PM ET | Men's Basketball Championship - South Region - 2nd Round (2024-03-24) |
 | NCAAB | Colorado State Rams | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 23, 2025, 9:14:54 PM ET | Men's Basketball Championship - West Region - 2nd Round (2025-03-23) |
 | NCAAB | Cornell Big Red | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 26, 2010, 12:16:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - SWEET 16 AT SYRACUSE NY (2010-03-26) |
@@ -100,6 +102,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Duke Blue Devils | lastChampionship | Mar 19, 2015, 8:00:00 PM ET | estimate only: Apr 06, 2015, 11:28:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP (2015-04-07) |
 | NCAAB | Duke Blue Devils | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 29, 2026, 7:22:11 PM ET | NCAA Men's Basketball Championship - East Region - Elite 8 (2026-03-29) |
 | NCAAB | Fairleigh Dickinson Knights | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 19, 2023, 10:11:47 PM ET | Men's Basketball Championship - East Region - 2nd Round (2023-03-20) |
+| NCAAB | Florida A&M Rattlers | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 19, 2004, 9:20:00 PM ET | ST LOUIS REGION (2004-03-20); site date is an estimate from a saved list |
 | NCAAB | Florida Gators | lastChampionship | Mar 19, 2025, 8:00:00 PM ET | Apr 07, 2025, 11:10:04 PM ET | Men's Basketball Championship - National Championship (2025-04-08) |
 | NCAAB | Florida Gators | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 22, 2026, 9:33:14 PM ET | NCAA Men's Basketball Championship - South Region - 2nd Round (2026-03-22) |
 | NCAAB | Florida State Seminoles | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 28, 2021, 7:05:25 PM ET | Men's Basketball Championship - East Region - Sweet 16 (2021-03-28) |
@@ -108,6 +111,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Georgia Bulldogs | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 12:13:46 AM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-20) |
 | NCAAB | Georgia Tech Yellow Jackets | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 19, 2021, 6:14:18 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2021-03-19); site is later than ESPN's end time |
 | NCAAB | Hawai'i Rainbow Warriors | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 6:28:40 PM ET | NCAA Men's Basketball Championship - West Region - 1st Round (2026-03-19); site is later than ESPN's end time |
+| NCAAB | Holy Cross Crusaders | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 10:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
 | NCAAB | Howard Bison | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 9:37:07 PM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-19) |
 | NCAAB | IU Indianapolis Jaguars | lastAppearance | Mar 19, 2003, 7:00:00 PM ET | estimate only: Mar 21, 2003, 2:40:00 PM ET | MIDWEST REGION AT NASHVILLE TN (2003-03-21) |
 | NCAAB | Idaho Vandals | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 12:12:36 AM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-20) |
@@ -137,6 +141,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | New Mexico State Aggies | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 19, 2022, 11:03:28 PM ET | Men's Basketball Championship - West Region - 2nd Round (2022-03-20) |
 | NCAAB | North Carolina Tar Heels | lastChampionship | Mar 19, 2017, 8:00:00 PM ET | estimate only: Apr 03, 2017, 11:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP (2017-04-04) |
 | NCAAB | North Carolina Tar Heels | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 9:21:15 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-19) |
+| NCAAB | North Dakota Fighting Hawks | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 17, 2017, 12:34:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2017-03-17); site date is an estimate from a saved list |
 | NCAAB | Northeastern Huskies | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 21, 2019, 6:34:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2019-03-21) |
 | NCAAB | Northern Kentucky Norse | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 16, 2023, 11:40:17 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2023-03-17); site is later than ESPN's end time |
 | NCAAB | Northwestern Wildcats | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 24, 2024, 9:54:10 PM ET | Men's Basketball Championship - East Region - 2nd Round (2024-03-24) |
@@ -162,6 +167,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Syracuse Orange | lastChampionship | Mar 19, 2003, 7:00:00 PM ET | estimate only: Apr 07, 2003, 11:28:00 PM ET | NCAA CHAMPIONSHIP (2003-04-08) |
 | NCAAB | Syracuse Orange | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 27, 2021, 11:59:18 PM ET | Men's Basketball Championship - Midwest Region - Sweet 16 (2021-03-28) |
 | NCAAB | Temple Owls | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 19, 2019, 11:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - FIRST FOUR (2019-03-20) |
+| NCAAB | Tulsa Golden Hurricane | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 16, 2016, 11:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - FIRST FOUR (2016-03-17); site date is an estimate from a saved list |
 | NCAAB | UAB Blazers | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 3:59:12 PM ET | Men's Basketball Championship - East Region - 1st Round (2024-03-22) |
 | NCAAB | UC San Diego Tritons | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 12:24:42 AM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-21) |
 | NCAAB | UCLA Bruins | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 22, 2026, 11:28:03 PM ET | NCAA Men's Basketball Championship - East Region - 2nd Round (2026-03-23) |
@@ -169,26 +175,35 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | UConn Huskies | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Apr 06, 2026, 11:19:29 PM ET | NCAA Men's Basketball Championship - National Championship (2026-04-07) |
 | NCAAB | UIC Flames | lastAppearance | Mar 19, 2004, 7:00:00 PM ET | estimate only: Mar 19, 2004, 11:55:00 PM ET | ST LOUIS REGION (2004-03-20) |
 | NCAAB | USC Trojans | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 17, 2023, 2:18:35 PM ET | Men's Basketball Championship - East Region - 1st Round (2023-03-17); site is later than ESPN's end time |
+| NCAAB | Wake Forest Demon Deacons | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 20, 2010, 10:40:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT NEW ORLEANS (2010-03-21); site date is an estimate from a saved list |
 | NCAAB | Western Kentucky Hilltoppers | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 4:05:19 PM ET | Men's Basketball Championship - South Region - 1st Round (2024-03-22) |
 | NCAAB | Yale Bulldogs | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 20, 2025, 9:41:00 PM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-20) |
 | NCAAB | Abilene Christian Wildcats | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 22, 2021, 7:14:49 PM ET | Men's Basketball Championship - East Region - 2nd Round (2021-03-22) |
+| NCAAB | Air Force Falcons | lastAppearance | Mar 19, 2006, 7:00:00 PM ET | estimate only: Mar 16, 2006, 10:40:00 PM ET | WASHINGTON DC REGIONAL AT SAN DIEGO (2006-03-17); site date is an estimate from a saved list |
 | NCAAB | Akron Zips | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 2:47:42 PM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-20) |
 | NCAAB | Alabama A&M Bulldogs | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | Alabama Crimson Tide | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 27, 2026, 10:03:09 PM ET | NCAA Men's Basketball Championship - Midwest Region - Sweet 16 (2026-03-27) |
 | NCAAB | Alabama State Hornets | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 20, 2025, 5:13:27 PM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-20) |
 | NCAAB | Alcorn State Braves | lastAppearance | Mar 19, 2002, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | App State Mountaineers | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 18, 2021, 10:47:37 PM ET | Men's Basketball Championship - West Region - First Four (2021-03-19); site is later than ESPN's end time |
+| NCAAB | Austin Peay Governors | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 6:27:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2016-03-17); site date is an estimate from a saved list |
 | NCAAB | BYU Cougars | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 9:51:18 PM ET | NCAA Men's Basketball Championship - West Region - 1st Round (2026-03-19) |
 | NCAAB | Baylor Bears | lastChampionship | Mar 19, 2021, 8:00:00 PM ET | Apr 05, 2021, 11:27:03 PM ET | Men's Basketball Championship - National Championship (2021-04-06) |
 | NCAAB | Baylor Bears | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 23, 2025, 5:20:53 PM ET | Men's Basketball Championship - East Region - 2nd Round (2025-03-23) |
 | NCAAB | Belmont Bruins | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 21, 2019, 5:34:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2019-03-21) |
 | NCAAB | Binghamton Bearcats | lastAppearance | Mar 19, 2009, 8:00:00 PM ET | estimate only: Mar 20, 2009, 12:00:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1ST ROUND AT GREENSBORO NC (2009-03-20) |
 | NCAAB | Bryant Bulldogs | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 22, 2025, 12:15:39 AM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-22) |
+| NCAAB | Bucknell Bison | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 16, 2018, 9:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2018-03-16); site date is an estimate from a saved list |
 | NCAAB | Buffalo Bulls | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 24, 2019, 8:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 2nd ROUND (2019-03-24) |
+| NCAAB | Butler Bulldogs | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 18, 2018, 2:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2018-03-18); site date is an estimate from a saved list |
+| NCAAB | Cal State Bakersfield Roadrunners | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 6:19:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
 | NCAAB | Cal State Fullerton Titans | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 18, 2022, 9:04:19 PM ET | Men's Basketball Championship - West Region - 1st Round (2022-03-18); site is later than ESPN's end time |
+| NCAAB | Cal State Northridge Matadors | lastAppearance | Mar 19, 2009, 8:00:00 PM ET | estimate only: Mar 19, 2009, 2:35:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1ST ROUND AT KANSAS CITY MO (2009-03-19); site date is an estimate from a saved list |
 | NCAAB | California Baptist Lancers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 12:13:20 AM ET | NCAA Men's Basketball Championship - East Region - 1st Round (2026-03-21) |
+| NCAAB | Central Connecticut Blue Devils | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 15, 2007, 9:20:00 PM ET | SOUTH REGION AT LEXINGTON KY (2007-03-15); site date is an estimate from a saved list |
 | NCAAB | Central Michigan Chippewas | lastAppearance | Mar 19, 2003, 7:00:00 PM ET | estimate only: Mar 22, 2003, 10:10:00 PM ET | WEST REGION (2003-03-23) |
 | NCAAB | Charleston Cougars | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 10:23:52 PM ET | Men's Basketball Championship - West Region - 1st Round (2024-03-23) |
+| NCAAB | Charlotte 49ers | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 2:25:00 PM ET | SYRACUSE REGIONAL AT WORCESTER MA (2005-03-18); site date is an estimate from a saved list |
 | NCAAB | Chattanooga Mocs | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 18, 2022, 9:08:01 PM ET | Men's Basketball Championship - South Region - 1st Round (2022-03-18); site is later than ESPN's end time |
 | NCAAB | Cincinnati Bearcats | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 22, 2019, 2:25:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2019-03-22) |
 | NCAAB | Clemson Tigers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 9:08:45 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-20) |
@@ -199,12 +214,17 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Davidson Wildcats | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 18, 2022, 11:50:07 PM ET | Men's Basketball Championship - West Region - 1st Round (2022-03-19); site is later than ESPN's end time |
 | NCAAB | Dayton Flyers | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 23, 2024, 2:58:57 PM ET | Men's Basketball Championship - West Region - 2nd Round (2024-03-23) |
 | NCAAB | DePaul Blue Demons | lastAppearance | Mar 19, 2004, 7:00:00 PM ET | estimate only: Mar 20, 2004, 10:10:00 PM ET | PHOENIX REGION (2004-03-21) |
+| NCAAB | Delaware State Hornets | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 9:35:00 PM ET | AUSTIN REGIONAL AT CHARLOTTE NC (2005-03-19); site date is an estimate from a saved list |
+| NCAAB | Detroit Mercy Titans | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 17, 2012, 12:28:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND AT OMAHA NE (2012-03-17); site date is an estimate from a saved list |
 | NCAAB | Drake Bulldogs | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 22, 2025, 8:12:03 PM ET | Men's Basketball Championship - West Region - 2nd Round (2025-03-22) |
 | NCAAB | Drexel Dragons | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 19, 2021, 3:10:36 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2021-03-19); site is later than ESPN's end time |
 | NCAAB | Duquesne Dukes | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 23, 2024, 10:50:46 PM ET | Men's Basketball Championship - East Region - 2nd Round (2024-03-24) |
+| NCAAB | East Tennessee State Buccaneers | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 16, 2017, 5:36:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2017-03-16); site date is an estimate from a saved list |
 | NCAAB | Eastern Kentucky Colonels | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 21, 2014, 6:46:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (2014-03-21) |
 | NCAAB | Eastern Washington Eagles | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 20, 2021, 3:27:59 PM ET | Men's Basketball Championship - West Region - 1st Round (2021-03-20) |
 | NCAAB | Florida Atlantic Owls | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 2:48:24 PM ET | Men's Basketball Championship - East Region - 1st Round (2024-03-22) |
+| NCAAB | Florida Gulf Coast Eagles | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 16, 2017, 11:44:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2017-03-17); site date is an estimate from a saved list |
+| NCAAB | Fresno State Bulldogs | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 10:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
 | NCAAB | Furman Paladins | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 12:45:37 AM ET | NCAA Men's Basketball Championship - East Region - 1st Round (2026-03-21) |
 | NCAAB | Gardner-Webb Runnin' Bulldogs | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 22, 2019, 5:23:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2019-03-22) |
 | NCAAB | George Mason Patriots | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 20, 2011, 7:25:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 3rd ROUND AT CLEVELAND (2011-03-20) |
@@ -212,12 +232,16 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Gonzaga Bulldogs | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 9:07:27 PM ET | NCAA Men's Basketball Championship - West Region - 2nd Round (2026-03-21) |
 | NCAAB | Grambling Tigers | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 9:58:22 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2024-03-22) |
 | NCAAB | Grand Canyon Lopes | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 6:50:21 PM ET | Men's Basketball Championship - West Region - 1st Round (2025-03-21) |
+| NCAAB | Green Bay Phoenix | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 9:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
+| NCAAB | Hampton Pirates | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 5:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2016-03-17); site date is an estimate from a saved list |
 | NCAAB | High Point Panthers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 11:51:57 PM ET | NCAA Men's Basketball Championship - West Region - 2nd Round (2026-03-22) |
 | NCAAB | Hofstra Pride | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 5:26:10 PM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-20) |
 | NCAAB | Houston Cougars | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 27, 2026, 12:16:56 AM ET | NCAA Men's Basketball Championship - South Region - Sweet 16 (2026-03-27) |
 | NCAAB | Illinois Fighting Illini | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Apr 04, 2026, 8:23:24 PM ET | NCAA Men's Basketball Championship - Final Four (2026-04-04) |
+| NCAAB | Indiana State Sycamores | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 19, 2011, 12:42:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT CLEVELAND (2011-03-19); site date is an estimate from a saved list |
 | NCAAB | Iona Gaels | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 17, 2023, 6:54:43 PM ET | Men's Basketball Championship - West Region - 1st Round (2023-03-17); site is later than ESPN's end time |
 | NCAAB | Iowa Hawkeyes | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 28, 2026, 8:29:38 PM ET | NCAA Men's Basketball Championship - South Region - Elite 8 (2026-03-28) |
+| NCAAB | Jackson State Tigers | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 16, 2007, 11:50:00 PM ET | MIDWEST REGION AT NEW ORLEANS LA (2007-03-17); site date is an estimate from a saved list |
 | NCAAB | James Madison Dukes | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 24, 2024, 7:20:43 PM ET | Men's Basketball Championship - South Region - 2nd Round (2024-03-24) |
 | NCAAB | Kansas Jayhawks | lastChampionship | Mar 19, 2022, 8:00:00 PM ET | Apr 04, 2022, 11:36:54 PM ET | Men's Basketball Championship - National Championship (2022-04-05) |
 | NCAAB | Kansas Jayhawks | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 22, 2026, 7:41:06 PM ET | NCAA Men's Basketball Championship - East Region - 2nd Round (2026-03-22) |
@@ -226,6 +250,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Kent State Golden Flashes | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 17, 2023, 11:59:04 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2023-03-18); site is later than ESPN's end time |
 | NCAAB | LSU New Orleans Privateers | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | La Salle Explorers | lastAppearance | Mar 19, 2013, 8:00:00 PM ET | estimate only: Mar 29, 2013, 12:44:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - SWEET 16 AT LOS ANGELES (2013-03-29) |
+| NCAAB | Lamar Cardinals | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 14, 2012, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND AT DAYTON OH (2012-03-14); site date is an estimate from a saved list |
 | NCAAB | Lehigh Mountain Hawks | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 18, 2026, 8:41:32 PM ET | NCAA Men's Basketball Championship - South Region - First Four (2026-03-18); site is later than ESPN's end time |
 | NCAAB | Liberty Flames | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 22, 2025, 12:21:53 AM ET | Men's Basketball Championship - East Region - 1st Round (2025-03-22) |
 | NCAAB | Lipscomb Bisons | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 3:25:13 PM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-21) |
@@ -234,19 +259,28 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Longwood Lancers | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 11:59:00 PM ET | Men's Basketball Championship - South Region - 1st Round (2024-03-23) |
 | NCAAB | Louisiana Ragin' Cajuns | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 16, 2023, 11:48:12 PM ET | Men's Basketball Championship - East Region - 1st Round (2023-03-17); site is later than ESPN's end time |
 | NCAAB | Loyola Chicago Ramblers | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 18, 2022, 2:25:56 PM ET | Men's Basketball Championship - South Region - 1st Round (2022-03-18); site is later than ESPN's end time |
+| NCAAB | Loyola Maryland Greyhounds | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 16, 2012, 12:10:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT PITTSBURGH (2012-03-16); site date is an estimate from a saved list |
+| NCAAB | Manhattan Jaspers | lastAppearance | Mar 19, 2015, 8:00:00 PM ET | estimate only: Mar 17, 2015, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2015-03-17); site date is an estimate from a saved list |
 | NCAAB | Marquette Golden Eagles | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 9:38:53 PM ET | Men's Basketball Championship - South Region - 1st Round (2025-03-21) |
+| NCAAB | Marshall Thundering Herd | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 18, 2018, 11:59:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2018-03-19); site date is an estimate from a saved list |
 | NCAAB | McNeese Cowboys | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 5:23:54 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-19); site is later than ESPN's end time |
 | NCAAB | Memphis Tigers | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 4:12:16 PM ET | Men's Basketball Championship - West Region - 1st Round (2025-03-21) |
 | NCAAB | Mercer Bears | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 23, 2014, 8:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 3rd ROUND (2014-03-23) |
 | NCAAB | Miami Hurricanes | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 22, 2026, 2:15:51 PM ET | NCAA Men's Basketball Championship - West Region - 2nd Round (2026-03-22) |
+| NCAAB | Middle Tennessee Blue Raiders | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 18, 2017, 9:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (2017-03-18); site date is an estimate from a saved list |
 | NCAAB | Milwaukee Panthers | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 21, 2014, 12:10:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2014-03-21) |
 | NCAAB | Mississippi State Bulldogs | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 3:54:36 PM ET | Men's Basketball Championship - East Region - 1st Round (2025-03-21) |
+| NCAAB | Mississippi Valley State Delta Devils | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 13, 2012, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND AT DAYTON OH (2012-03-13); site date is an estimate from a saved list |
+| NCAAB | Monmouth Hawks | lastAppearance | Mar 19, 2006, 7:00:00 PM ET | estimate only: Mar 17, 2006, 5:00:00 PM ET | MINNEAPOLIS REGIONAL AT PHILADELPHIA (2006-03-17); site date is an estimate from a saved list |
 | NCAAB | Morehead State Eagles | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 21, 2024, 5:33:49 PM ET | Men's Basketball Championship - East Region - 1st Round (2024-03-21) |
+| NCAAB | Morgan State Bears | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 19, 2010, 2:25:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND AT BUFFALO NY (2010-03-19); site date is an estimate from a saved list |
 | NCAAB | Nevada Wolf Pack | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 21, 2024, 6:48:14 PM ET | Men's Basketball Championship - West Region - 1st Round (2024-03-21) |
+| NCAAB | Niagara Purple Eagles | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 16, 2007, 9:20:00 PM ET | WEST REGION AT CHICAGO IL (2007-03-16); site date is an estimate from a saved list |
 | NCAAB | Norfolk State Spartans | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 9:01:57 PM ET | Men's Basketball Championship - West Region - 1st Round (2025-03-21) |
 | NCAAB | North Carolina A&T Aggies | lastAppearance | Mar 19, 2013, 8:00:00 PM ET | estimate only: Mar 21, 2013, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND AT LEXINGTON KY (2013-03-21) |
 | NCAAB | North Carolina Central Eagles | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 20, 2019, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - FIRST FOUR (2019-03-20) |
 | NCAAB | North Dakota State Bison | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 6:31:22 PM ET | NCAA Men's Basketball Championship - East Region - 1st Round (2026-03-19); site is later than ESPN's end time |
+| NCAAB | North Florida Ospreys | lastAppearance | Mar 19, 2015, 8:00:00 PM ET | estimate only: Mar 18, 2015, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2015-03-18); site date is an estimate from a saved list |
 | NCAAB | North Texas Mean Green | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 21, 2021, 10:52:43 PM ET | Men's Basketball Championship - South Region - 2nd Round (2021-03-22) |
 | NCAAB | Northern Iowa Panthers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 9:32:07 PM ET | NCAA Men's Basketball Championship - East Region - 1st Round (2026-03-20) |
 | NCAAB | Northwestern State Demons | lastAppearance | Mar 19, 2013, 8:00:00 PM ET | estimate only: Mar 22, 2013, 9:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND AT AUSTIN TX (2013-03-22) |
@@ -256,19 +290,24 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Oregon Ducks | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 24, 2025, 12:16:49 AM ET | Men's Basketball Championship - East Region - 2nd Round (2025-03-24) |
 | NCAAB | Pacific Tigers | lastAppearance | Mar 19, 2013, 8:00:00 PM ET | estimate only: Mar 22, 2013, 4:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT AUSTIN TX (2013-03-22) |
 | NCAAB | Pennsylvania Quakers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 11:47:06 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-20) |
+| NCAAB | Pepperdine Waves | lastAppearance | Mar 19, 2002, 7:00:00 PM ET | estimate only: Mar 14, 2002, 4:52:00 PM ET | MIDWEST REGION (2002-03-14); site date is an estimate from a saved list |
 | NCAAB | Pittsburgh Panthers | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 19, 2023, 2:22:13 PM ET | Men's Basketball Championship - Midwest Region - 2nd Round (2023-03-19); site is later than ESPN's end time |
 | NCAAB | Portland State Vikings | lastAppearance | Mar 19, 2009, 8:00:00 PM ET | estimate only: Mar 20, 2009, 9:35:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1ST ROUND AT BOISE ID (2009-03-20) |
 | NCAAB | Prairie View A&M Panthers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 11:42:28 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-21) |
 | NCAAB | Providence Friars | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 17, 2023, 9:22:29 PM ET | Men's Basketball Championship - East Region - 1st Round (2023-03-17); site is later than ESPN's end time |
 | NCAAB | Purdue Boilermakers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 28, 2026, 11:04:46 PM ET | NCAA Men's Basketball Championship - West Region - Elite 8 (2026-03-29) |
 | NCAAB | Queens University Royals | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 9:31:51 PM ET | NCAA Men's Basketball Championship - West Region - 1st Round (2026-03-20) |
+| NCAAB | Radford Highlanders | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 15, 2018, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2018-03-15); site date is an estimate from a saved list |
+| NCAAB | Rhode Island Rams | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 17, 2018, 4:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (2018-03-17); site date is an estimate from a saved list |
 | NCAAB | Richmond Spiders | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 19, 2022, 8:15:57 PM ET | Men's Basketball Championship - Midwest Region - 2nd Round (2022-03-19) |
 | NCAAB | Robert Morris Colonials | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 3:00:50 PM ET | Men's Basketball Championship - East Region - 1st Round (2025-03-21) |
+| NCAAB | SE Louisiana Lions | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 2:40:00 PM ET | CHICAGO REGIONAL AT OKLAHOMA CITY OK (2005-03-18); site date is an estimate from a saved list |
 | NCAAB | SIU Edwardsville Cougars | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 20, 2025, 3:57:45 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2025-03-20) |
 | NCAAB | SMU Mustangs | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 18, 2026, 11:27:03 PM ET | NCAA Men's Basketball Championship - Midwest Region - First Four (2026-03-19); site is later than ESPN's end time |
 | NCAAB | Saint Joseph's Hawks | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 21, 2016, 12:04:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 2nd ROUND (2016-03-21) |
 | NCAAB | Saint Mary's Gaels | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 9:41:30 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-19) |
 | NCAAB | Saint Peter's Peacocks | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 21, 2024, 11:37:04 PM ET | Men's Basketball Championship - Midwest Region - 1st Round (2024-03-22) |
+| NCAAB | Sam Houston Bearkats | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 18, 2010, 5:02:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND AT NEW ORLEANS (2010-03-18); site date is an estimate from a saved list |
 | NCAAB | Samford Bulldogs | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 22, 2024, 12:58:00 AM ET | Men's Basketball Championship - Midwest Region - 1st Round (2024-03-22) |
 | NCAAB | San Diego Toreros | lastAppearance | Mar 19, 2008, 8:00:00 PM ET | estimate only: Mar 23, 2008, 5:05:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 2nd ROUND AT TAMPA FL (2008-03-23) |
 | NCAAB | San Francisco Dons | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 17, 2022, 11:57:19 PM ET | Men's Basketball Championship - East Region - 1st Round (2022-03-18); site is later than ESPN's end time |
@@ -279,8 +318,11 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | South Carolina State Bulldogs | lastAppearance | Mar 19, 2003, 7:00:00 PM ET | estimate only: Mar 20, 2003, 5:15:00 PM ET | EAST REGION AT OKLAHOMA CITY OK (2003-03-20) |
 | NCAAB | South Dakota State Jackrabbits | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 21, 2024, 9:42:06 PM ET | Men's Basketball Championship - East Region - 1st Round (2024-03-21) |
 | NCAAB | Southeast Missouri State Redhawks | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 14, 2023, 9:01:03 PM ET | Men's Basketball Championship - South Region - First Four (2023-03-14); site is later than ESPN's end time |
+| NCAAB | Southern Jaguars | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 16, 2016, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - FIRST FOUR (2016-03-16); site date is an estimate from a saved list |
+| NCAAB | Southern Miss Golden Eagles | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 15, 2012, 2:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT PITTSBURGH (2012-03-15); site date is an estimate from a saved list |
 | NCAAB | St. John's Red Storm | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 27, 2026, 9:25:00 PM ET | NCAA Men's Basketball Championship - East Region - Sweet 16 (2026-03-27) |
 | NCAAB | Stephen F. Austin Lumberjacks | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 23, 2014, 9:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 3rd ROUND (2014-03-23) |
+| NCAAB | Stony Brook Seawolves | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 12:07:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2016-03-18); site date is an estimate from a saved list |
 | NCAAB | TCU Horned Frogs | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 7:40:54 PM ET | NCAA Men's Basketball Championship - East Region - 2nd Round (2026-03-21) |
 | NCAAB | Tennessee State Tigers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 5:19:34 PM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-20) |
 | NCAAB | Tennessee Volunteers | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 29, 2026, 4:37:31 PM ET | NCAA Men's Basketball Championship - Midwest Region - Elite 8 (2026-03-29) |
@@ -291,6 +333,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Texas Tech Red Raiders | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 23, 2026, 12:17:33 AM ET | NCAA Men's Basketball Championship - Midwest Region - 2nd Round (2026-03-23) |
 | NCAAB | Troy Trojans | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 19, 2026, 2:37:46 PM ET | NCAA Men's Basketball Championship - South Region - 1st Round (2026-03-19); site is later than ESPN's end time |
 | NCAAB | UAlbany Great Danes | lastAppearance | Mar 19, 2015, 8:00:00 PM ET | estimate only: Mar 20, 2015, 10:27:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2015-03-21) |
+| NCAAB | UC Davis Aggies | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 17, 2017, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2017-03-17); site date is an estimate from a saved list |
 | NCAAB | UC Irvine Anteaters | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 24, 2019, 11:51:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (2019-03-25) |
 | NCAAB | UC Santa Barbara Gauchos | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 17, 2023, 3:22:35 PM ET | Men's Basketball Championship - South Region - 1st Round (2023-03-17); site is later than ESPN's end time |
 | NCAAB | UCF Knights | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 9:58:58 PM ET | NCAA Men's Basketball Championship - East Region - 1st Round (2026-03-20) |
@@ -300,6 +343,8 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | UNC Wilmington Seahawks | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 21, 2025, 12:54:27 AM ET | Men's Basketball Championship - West Region - 1st Round (2025-03-21) |
 | NCAAB | UNLV Rebels | lastAppearance | Mar 19, 2013, 8:00:00 PM ET | estimate only: Mar 21, 2013, 9:55:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT SAN JOSE CA (2013-03-21) |
 | NCAAB | UT Arlington Mavericks | lastAppearance | Mar 19, 2008, 8:00:00 PM ET | estimate only: Mar 22, 2008, 12:20:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1ST ROUND AT LITTLE ROCK AR (2008-03-22) |
+| NCAAB | UTEP Miners | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 18, 2010, 7:21:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND AT SAN JOSE CA (2010-03-18); site date is an estimate from a saved list |
+| NCAAB | UTSA Roadrunners | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 18, 2011, 7:19:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT CLEVELAND (2011-03-18); site date is an estimate from a saved list |
 | NCAAB | Utah State Aggies | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 22, 2026, 10:32:25 PM ET | NCAA Men's Basketball Championship - West Region - 2nd Round (2026-03-23) |
 | NCAAB | Utah Utes | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 19, 2016, 10:53:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (2016-03-20) |
 | NCAAB | VCU Rams | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 21, 2026, 10:17:28 PM ET | NCAA Men's Basketball Championship - South Region - 2nd Round (2026-03-22) |
@@ -314,6 +359,7 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Wagner Seahawks | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 21, 2024, 4:42:36 PM ET | Men's Basketball Championship - West Region - 1st Round (2024-03-21) |
 | NCAAB | Washington Huskies | lastAppearance | Mar 19, 2019, 8:00:00 PM ET | estimate only: Mar 24, 2019, 5:23:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (2019-03-24) |
 | NCAAB | Washington State Cougars | lastAppearance | Mar 19, 2024, 8:00:00 PM ET | Mar 23, 2024, 8:16:56 PM ET | Men's Basketball Championship - East Region - 2nd Round (2024-03-23) |
+| NCAAB | Weber State Wildcats | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 11:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2016-03-19); site date is an estimate from a saved list |
 | NCAAB | West Virginia Mountaineers | lastAppearance | Mar 19, 2023, 8:00:00 PM ET | Mar 16, 2023, 2:43:10 PM ET | Men's Basketball Championship - South Region - 1st Round (2023-03-16); site is later than ESPN's end time |
 | NCAAB | Western Michigan Broncos | lastAppearance | Mar 19, 2014, 8:00:00 PM ET | estimate only: Mar 20, 2014, 5:03:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (2014-03-20) |
 | NCAAB | Wichita State Shockers | lastAppearance | Mar 19, 2021, 8:00:00 PM ET | Mar 18, 2021, 8:43:42 PM ET | Men's Basketball Championship - West Region - First Four (2021-03-18); site is later than ESPN's end time |
@@ -323,59 +369,13 @@ Compared 277 programs (replayed from 2002); 271 agree, 6 differ. A difference is
 | NCAAB | Wright State Raiders | lastAppearance | Mar 19, 2026, 8:00:00 PM ET | Mar 20, 2026, 3:58:38 PM ET | NCAA Men's Basketball Championship - Midwest Region - 1st Round (2026-03-20) |
 | NCAAB | Wyoming Cowboys | lastAppearance | Mar 19, 2022, 8:00:00 PM ET | Mar 15, 2022, 11:47:06 PM ET | Men's Basketball Championship - East Region - First Four (2022-03-16); site is later than ESPN's end time |
 | NCAAB | Xavier Musketeers | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 22, 2025, 12:01:28 AM ET | Men's Basketball Championship - Midwest Region - 1st Round (2025-03-22) |
+| NCAAB | Saint Francis Red Wolves | lastAppearance | Mar 19, 2025, 8:00:00 PM ET | Mar 18, 2025, 8:49:57 PM ET | Men's Basketball Championship - South Region - First Four (2025-03-18); site is later than ESPN's end time |
 
 ## Missing on your site
 _None._
 
 ## Newer on your site than the estimate (could not verify the minute)
-| League | Team | Field | On your site | ESPN game clock | Game / note |
-|---|---|---|---|---|---|
-| NCAAB | Boston University Terriers | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 18, 2011, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTHWEST REGION - 2nd ROUND AT TULSA OK (2011-03-18) |
-| NCAAB | California Golden Bears | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 4:10:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2016-03-18) |
-| NCAAB | Florida A&M Rattlers | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 19, 2004, 9:20:00 PM ET | ST LOUIS REGION (2004-03-20) |
-| NCAAB | Holy Cross Crusaders | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 10:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18) |
-| NCAAB | North Dakota Fighting Hawks | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 17, 2017, 12:34:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2017-03-17) |
-| NCAAB | Tulsa Golden Hurricane | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 16, 2016, 11:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - FIRST FOUR (2016-03-17) |
-| NCAAB | Wake Forest Demon Deacons | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 20, 2010, 10:40:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT NEW ORLEANS (2010-03-21) |
-| NCAAB | Air Force Falcons | lastAppearance | Mar 19, 2006, 7:00:00 PM ET | estimate only: Mar 16, 2006, 10:40:00 PM ET | WASHINGTON DC REGIONAL AT SAN DIEGO (2006-03-17) |
-| NCAAB | Austin Peay Governors | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 6:27:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2016-03-17) |
-| NCAAB | Bucknell Bison | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 16, 2018, 9:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2018-03-16) |
-| NCAAB | Butler Bulldogs | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 18, 2018, 2:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2018-03-18) |
-| NCAAB | Cal State Bakersfield Roadrunners | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 6:19:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18) |
-| NCAAB | Cal State Northridge Matadors | lastAppearance | Mar 19, 2009, 8:00:00 PM ET | estimate only: Mar 19, 2009, 2:35:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1ST ROUND AT KANSAS CITY MO (2009-03-19) |
-| NCAAB | Central Connecticut Blue Devils | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 15, 2007, 9:20:00 PM ET | SOUTH REGION AT LEXINGTON KY (2007-03-15) |
-| NCAAB | Charlotte 49ers | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 2:25:00 PM ET | SYRACUSE REGIONAL AT WORCESTER MA (2005-03-18) |
-| NCAAB | Delaware State Hornets | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 9:35:00 PM ET | AUSTIN REGIONAL AT CHARLOTTE NC (2005-03-19) |
-| NCAAB | Detroit Mercy Titans | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 17, 2012, 12:28:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND AT OMAHA NE (2012-03-17) |
-| NCAAB | East Tennessee State Buccaneers | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 16, 2017, 5:36:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2017-03-16) |
-| NCAAB | Florida Gulf Coast Eagles | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 16, 2017, 11:44:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2017-03-17) |
-| NCAAB | Fresno State Bulldogs | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 10:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2016-03-18) |
-| NCAAB | Green Bay Phoenix | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 9:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (2016-03-18) |
-| NCAAB | Hampton Pirates | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 17, 2016, 5:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2016-03-17) |
-| NCAAB | Indiana State Sycamores | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 19, 2011, 12:42:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT CLEVELAND (2011-03-19) |
-| NCAAB | Jackson State Tigers | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 16, 2007, 11:50:00 PM ET | MIDWEST REGION AT NEW ORLEANS LA (2007-03-17) |
-| NCAAB | Lamar Cardinals | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 14, 2012, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND AT DAYTON OH (2012-03-14) |
-| NCAAB | Loyola Maryland Greyhounds | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 16, 2012, 12:10:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT PITTSBURGH (2012-03-16) |
-| NCAAB | Manhattan Jaspers | lastAppearance | Mar 19, 2015, 8:00:00 PM ET | estimate only: Mar 17, 2015, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2015-03-17) |
-| NCAAB | Marshall Thundering Herd | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 18, 2018, 11:59:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (2018-03-19) |
-| NCAAB | Middle Tennessee Blue Raiders | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 18, 2017, 9:20:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (2017-03-18) |
-| NCAAB | Mississippi Valley State Delta Devils | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 13, 2012, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND AT DAYTON OH (2012-03-13) |
-| NCAAB | Monmouth Hawks | lastAppearance | Mar 19, 2006, 7:00:00 PM ET | estimate only: Mar 17, 2006, 5:00:00 PM ET | MINNEAPOLIS REGIONAL AT PHILADELPHIA (2006-03-17) |
-| NCAAB | Morgan State Bears | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 19, 2010, 2:25:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND AT BUFFALO NY (2010-03-19) |
-| NCAAB | Niagara Purple Eagles | lastAppearance | Mar 19, 2007, 8:00:00 PM ET | estimate only: Mar 16, 2007, 9:20:00 PM ET | WEST REGION AT CHICAGO IL (2007-03-16) |
-| NCAAB | North Florida Ospreys | lastAppearance | Mar 19, 2015, 8:00:00 PM ET | estimate only: Mar 18, 2015, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (2015-03-18) |
-| NCAAB | Pepperdine Waves | lastAppearance | Mar 19, 2002, 7:00:00 PM ET | estimate only: Mar 14, 2002, 4:52:00 PM ET | MIDWEST REGION (2002-03-14) |
-| NCAAB | Radford Highlanders | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 15, 2018, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2018-03-15) |
-| NCAAB | Rhode Island Rams | lastAppearance | Mar 19, 2018, 8:00:00 PM ET | estimate only: Mar 17, 2018, 4:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (2018-03-17) |
-| NCAAB | SE Louisiana Lions | lastAppearance | Mar 19, 2005, 7:00:00 PM ET | estimate only: Mar 18, 2005, 2:40:00 PM ET | CHICAGO REGIONAL AT OKLAHOMA CITY OK (2005-03-18) |
-| NCAAB | Sam Houston Bearkats | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 18, 2010, 5:02:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND AT NEW ORLEANS (2010-03-18) |
-| NCAAB | Southern Jaguars | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 16, 2016, 8:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - FIRST FOUR (2016-03-16) |
-| NCAAB | Southern Miss Golden Eagles | lastAppearance | Mar 19, 2012, 8:00:00 PM ET | estimate only: Mar 15, 2012, 2:50:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT PITTSBURGH (2012-03-15) |
-| NCAAB | Stony Brook Seawolves | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 12:07:00 AM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2016-03-18) |
-| NCAAB | UC Davis Aggies | lastAppearance | Mar 19, 2017, 8:00:00 PM ET | estimate only: Mar 17, 2017, 9:00:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (2017-03-17) |
-| NCAAB | UTEP Miners | lastAppearance | Mar 19, 2010, 8:00:00 PM ET | estimate only: Mar 18, 2010, 7:21:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND AT SAN JOSE CA (2010-03-18) |
-| NCAAB | UTSA Roadrunners | lastAppearance | Mar 19, 2011, 8:00:00 PM ET | estimate only: Mar 18, 2011, 7:19:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND AT CLEVELAND (2011-03-18) |
-| NCAAB | Weber State Wildcats | lastAppearance | Mar 19, 2016, 8:00:00 PM ET | estimate only: Mar 18, 2016, 11:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (2016-03-19) |
+_None._
 
 ## Diagnostics: what ESPN's clock showed for each disagreement
 - **American University Eagles lastAppearance**, Men's Basketball Championship - East Region - First Four (2025-03-19). Used: end-of-game play. Last entries: End of Game @ 8:48:09 PM ET | End of 2nd half @ 8:45:13 PM ET | Arlandus Keyes Defensive Rebound. @ 8:44:43 PM ET | Colin Smalls missed Three Point Jumper. @ 8:44:40 PM ET
@@ -444,13 +444,306 @@ turnover @ 11:19:22 PM ET | Alex Karaban Steal. @ 11:19:22 PM ET
 - **Stetson Hatters lastAppearance**, Men's Basketball Championship - East Region - 1st Round (2024-03-22). Used: end-of-game play. Last entries: UConn  Turnover. @ 5:22:17 PM ET | End of Game @ 5:22:17 PM ET | Giancarlo Valdez missed Three Point Jumper. @ 5:21:42 PM ET | Youssouf Singare Defensive Rebound. @ 5:21:42 PM ET
 
 ## Team list check
-_ESPN's team list matches yours._
+- ncaab: your "Saint Francis Red Wolves" (sfpa) has no match in ESPN's list. Add "espn": "<their abbreviation>" to that team in droughts.json
 
 ## Unmatched team abbreviations during replay
 - ncaab: (LIU Brooklyn Liu Brooklyn, ESPN id 6446)
 - ncaab:hart (Hartford Hawks, ESPN id 42)
-- ncaab:sfpa (Saint Francis Red Wolves, ESPN id 2598)
 
 ## Fetch problems
 _None._
 
+## Changes applied (283, 98 with an ESTIMATED time of day)
+- American University Eagles lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 19, 2025, 8:48:37 PM ET
+- Arizona State Sun Devils lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 11:57:57 PM ET
+- Arizona Wildcats lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Apr 04, 2026, 11:33:12 PM ET
+- Arkansas Razorbacks lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 27, 2026, 12:25:08 AM ET
+- Auburn Tigers lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Apr 05, 2025, 8:42:16 PM ET
+- Boise State Broncos lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 20, 2024, 11:45:37 PM ET
+- Boston College Eagles lastAppearance: Mar 19, 2009, 8:00:00 PM ET -> Mar 20, 2009, 9:30:41 PM ET (estimated time of day)
+- Boston University Terriers lastAppearance: Mar 19, 2011, 8:00:00 PM ET -> Mar 18, 2011, 9:00:48 PM ET (estimated time of day)
+- Bradley Braves lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 21, 2019, 5:15:49 PM ET (estimated time of day)
+- Cal Poly Mustangs lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 21, 2014, 9:35:57 PM ET (estimated time of day)
+- California Golden Bears lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 4:10:40 PM ET (estimated time of day)
+- Colorado Buffaloes lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 24, 2024, 2:14:17 PM ET
+- Colorado State Rams lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 23, 2025, 9:14:20 PM ET
+- Cornell Big Red lastAppearance: Mar 19, 2010, 8:00:00 PM ET -> Mar 26, 2010, 12:16:47 AM ET (estimated time of day)
+- Creighton Bluejays lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 22, 2025, 9:20:22 PM ET
+- Delaware Blue Hens lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 4:58:45 PM ET
+- Duke Blue Devils lastChampionship: Mar 19, 2015, 8:00:00 PM ET -> Apr 06, 2015, 11:28:37 PM ET (estimated time of day)
+- Duke Blue Devils lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 29, 2026, 7:22:12 PM ET
+- Fairleigh Dickinson Knights lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 19, 2023, 10:11:07 PM ET
+- Florida A&M Rattlers lastAppearance: Mar 19, 2007, 8:00:00 PM ET -> Mar 19, 2004, 9:20:58 PM ET (estimated time of day)
+- Florida Gators lastChampionship: Mar 19, 2025, 8:00:00 PM ET -> Apr 07, 2025, 11:10:12 PM ET
+- Florida Gators lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 9:33:53 PM ET
+- Florida State Seminoles lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 28, 2021, 7:05:00 PM ET
+- George Washington Revolutionaries lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 21, 2014, 9:05:46 PM ET (estimated time of day)
+- Georgetown Hoyas lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 20, 2021, 2:22:00 PM ET
+- Georgia Bulldogs lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 12:13:22 AM ET
+- Georgia Tech Yellow Jackets lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 19, 2021, 6:14:06 PM ET
+- Hawai'i Rainbow Warriors lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 6:28:39 PM ET
+- Holy Cross Crusaders lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 10:00:49 PM ET (estimated time of day)
+- Howard Bison lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 9:37:08 PM ET
+- IU Indianapolis Jaguars lastAppearance: Mar 19, 2003, 7:00:00 PM ET -> Mar 21, 2003, 2:40:02 PM ET (estimated time of day)
+- Idaho Vandals lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 12:12:11 AM ET
+- Indiana Hoosiers lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 19, 2023, 10:50:40 PM ET
+- Iowa State Cyclones lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 28, 2026, 12:48:45 AM ET
+- Jacksonville State Gamecocks lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 2:50:55 PM ET
+- Kentucky Wildcats lastChampionship: Mar 19, 2012, 8:00:00 PM ET -> Apr 02, 2012, 11:33:05 PM ET (estimated time of day)
+- Kentucky Wildcats lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 4:55:36 PM ET
+- LSU Tigers lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 10:13:00 PM ET
+- Louisville Cardinals lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 5:03:36 PM ET
+- Maryland Terrapins lastChampionship: Mar 19, 2002, 7:00:00 PM ET -> Apr 01, 2002, 11:10:56 PM ET (estimated time of day)
+- Maryland Terrapins lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 27, 2025, 9:56:55 PM ET
+- Massachusetts Minutemen lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 21, 2014, 5:11:22 PM ET (estimated time of day)
+- Miami (OH) RedHawks lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 6:31:16 PM ET
+- Michigan State Spartans lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 28, 2026, 12:14:40 AM ET
+- UConn Huskies lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Apr 06, 2026, 11:19:38 PM ET
+- Michigan Wolverines lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Apr 06, 2026, 11:19:38 PM ET
+- Michigan Wolverines lastChampionship: Mar 19, 2026, 8:00:00 PM ET -> Apr 06, 2026, 11:19:38 PM ET
+- Minnesota Golden Gophers lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 23, 2019, 10:10:53 PM ET (estimated time of day)
+- Missouri Tigers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 12:28:11 AM ET
+- Montana Grizzlies lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 20, 2025, 3:32:28 PM ET
+- Montana State Bobcats lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 20, 2024, 8:58:47 PM ET
+- Mount St. Mary's Mountaineers lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 5:10:25 PM ET
+- Murray State Racers lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 19, 2022, 10:47:15 PM ET
+- NC State Wolfpack lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 17, 2026, 11:57:59 PM ET
+- Nebraska Cornhuskers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 26, 2026, 9:25:26 PM ET
+- New Mexico Lobos lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 23, 2025, 11:07:52 PM ET
+- New Mexico State Aggies lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 19, 2022, 11:03:25 PM ET
+- North Carolina Tar Heels lastChampionship: Mar 19, 2017, 8:00:00 PM ET -> Apr 03, 2017, 11:30:46 PM ET (estimated time of day)
+- North Carolina Tar Heels lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 9:21:14 PM ET
+- North Dakota Fighting Hawks lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 17, 2017, 12:34:27 AM ET (estimated time of day)
+- Northeastern Huskies lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 21, 2019, 6:34:56 PM ET (estimated time of day)
+- Northern Kentucky Norse lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 11:40:57 PM ET
+- Northwestern Wildcats lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 24, 2024, 9:54:34 PM ET
+- Notre Dame Fighting Irish lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 20, 2022, 9:20:01 PM ET
+- Ohio Bobcats lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 22, 2021, 8:14:27 PM ET
+- Ohio State Buckeyes lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 2:26:23 PM ET
+- Oklahoma Sooners lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 11:54:04 PM ET
+- Oklahoma State Cowboys lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 21, 2021, 11:59:50 PM ET
+- Ole Miss Rebels lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 28, 2025, 9:27:02 PM ET
+- Oral Roberts Golden Eagles lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 9:00:31 PM ET
+- Oregon State Beavers lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 29, 2021, 9:28:58 PM ET
+- Penn State Nittany Lions lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 18, 2023, 10:16:45 PM ET
+- Princeton Tigers lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 24, 2023, 11:32:48 PM ET
+- Rutgers Scarlet Knights lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 16, 2022, 11:59:44 PM ET
+- Saint Louis Billikens lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 2:15:08 PM ET
+- San Diego State Aztecs lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 18, 2025, 11:33:58 PM ET
+- South Alabama Jaguars lastAppearance: Mar 19, 2008, 8:00:00 PM ET -> Mar 21, 2008, 5:10:31 PM ET (estimated time of day)
+- South Florida Bulls lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 3:55:50 PM ET
+- Southern Illinois Salukis lastAppearance: Mar 19, 2007, 8:00:00 PM ET -> Mar 22, 2007, 9:20:41 PM ET (estimated time of day)
+- St. Bonaventure Bonnies lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 20, 2021, 3:48:46 PM ET
+- Stanford Cardinal lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 27, 2014, 9:25:28 PM ET (estimated time of day)
+- Stetson Hatters lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 5:22:22 PM ET
+- Syracuse Orange lastChampionship: Mar 19, 2003, 7:00:00 PM ET -> Apr 07, 2003, 11:28:31 PM ET (estimated time of day)
+- Syracuse Orange lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 27, 2021, 11:59:28 PM ET
+- Temple Owls lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 19, 2019, 11:20:40 PM ET (estimated time of day)
+- Tulsa Golden Hurricane lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 16, 2016, 11:20:24 PM ET (estimated time of day)
+- UAB Blazers lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 3:59:27 PM ET
+- UC San Diego Tritons lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 12:24:28 AM ET
+- UCLA Bruins lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 11:28:22 PM ET
+- UConn Huskies lastChampionship: Mar 19, 2024, 8:00:00 PM ET -> Apr 08, 2024, 11:29:21 PM ET
+- UIC Flames lastAppearance: Mar 19, 2004, 7:00:00 PM ET -> Mar 19, 2004, 11:55:55 PM ET (estimated time of day)
+- USC Trojans lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 2:18:06 PM ET
+- Wake Forest Demon Deacons lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 20, 2010, 10:40:20 PM ET (estimated time of day)
+- Western Kentucky Hilltoppers lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 4:05:57 PM ET
+- Yale Bulldogs lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 20, 2025, 9:41:04 PM ET
+- Abilene Christian Wildcats lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 22, 2021, 7:14:56 PM ET
+- Air Force Falcons lastAppearance: Mar 19, 2006, 7:00:00 PM ET -> Mar 16, 2006, 10:40:13 PM ET (estimated time of day)
+- Akron Zips lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 2:47:29 PM ET
+- Alabama Crimson Tide lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 27, 2026, 10:03:46 PM ET
+- Alabama State Hornets lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 20, 2025, 5:13:31 PM ET
+- App State Mountaineers lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 18, 2021, 10:47:27 PM ET
+- Austin Peay Governors lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 17, 2016, 6:27:05 PM ET (estimated time of day)
+- BYU Cougars lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 9:51:33 PM ET
+- Baylor Bears lastChampionship: Mar 19, 2021, 8:00:00 PM ET -> Apr 05, 2021, 11:27:49 PM ET
+- Baylor Bears lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 23, 2025, 5:20:17 PM ET
+- Belmont Bruins lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 21, 2019, 5:34:10 PM ET (estimated time of day)
+- Binghamton Bearcats lastAppearance: Mar 19, 2009, 8:00:00 PM ET -> Mar 20, 2009, 12:00:21 AM ET (estimated time of day)
+- Bryant Bulldogs lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 22, 2025, 12:15:50 AM ET
+- Bucknell Bison lastAppearance: Mar 19, 2018, 8:00:00 PM ET -> Mar 16, 2018, 9:20:32 PM ET (estimated time of day)
+- Buffalo Bulls lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 24, 2019, 8:20:24 PM ET (estimated time of day)
+- Butler Bulldogs lastAppearance: Mar 19, 2018, 8:00:00 PM ET -> Mar 18, 2018, 2:20:43 PM ET (estimated time of day)
+- Cal State Bakersfield Roadrunners lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 6:19:02 PM ET (estimated time of day)
+- Cal State Fullerton Titans lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 9:04:44 PM ET
+- Cal State Northridge Matadors lastAppearance: Mar 19, 2009, 8:00:00 PM ET -> Mar 19, 2009, 2:35:15 PM ET (estimated time of day)
+- California Baptist Lancers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 12:13:38 AM ET
+- Central Connecticut Blue Devils lastAppearance: Mar 19, 2007, 8:00:00 PM ET -> Mar 15, 2007, 9:20:14 PM ET (estimated time of day)
+- Central Michigan Chippewas lastAppearance: Mar 19, 2003, 7:00:00 PM ET -> Mar 22, 2003, 10:10:17 PM ET (estimated time of day)
+- Charleston Cougars lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 10:23:50 PM ET
+- Charlotte 49ers lastAppearance: Mar 19, 2005, 7:00:00 PM ET -> Mar 18, 2005, 2:25:33 PM ET (estimated time of day)
+- Chattanooga Mocs lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 9:08:59 PM ET
+- Cincinnati Bearcats lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 22, 2019, 2:25:48 PM ET (estimated time of day)
+- Clemson Tigers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 9:08:48 PM ET
+- Cleveland State Vikings lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 19, 2021, 9:26:04 PM ET
+- Coastal Carolina Chanticleers lastAppearance: Mar 19, 2015, 8:00:00 PM ET -> Mar 20, 2015, 11:38:17 PM ET (estimated time of day)
+- Colgate Raiders lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 2:38:19 PM ET
+- Davidson Wildcats lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 11:50:10 PM ET
+- Dayton Flyers lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 23, 2024, 2:58:55 PM ET
+- DePaul Blue Demons lastAppearance: Mar 19, 2004, 7:00:00 PM ET -> Mar 20, 2004, 10:10:04 PM ET (estimated time of day)
+- Delaware State Hornets lastAppearance: Mar 19, 2005, 7:00:00 PM ET -> Mar 18, 2005, 9:35:25 PM ET (estimated time of day)
+- Detroit Mercy Titans lastAppearance: Mar 19, 2012, 8:00:00 PM ET -> Mar 17, 2012, 12:28:51 AM ET (estimated time of day)
+- Drake Bulldogs lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 22, 2025, 8:12:32 PM ET
+- Drexel Dragons lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 19, 2021, 3:10:10 PM ET
+- Duquesne Dukes lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 23, 2024, 10:50:23 PM ET
+- East Tennessee State Buccaneers lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 16, 2017, 5:36:41 PM ET (estimated time of day)
+- Eastern Kentucky Colonels lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 21, 2014, 6:46:32 PM ET (estimated time of day)
+- Eastern Washington Eagles lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 20, 2021, 3:27:46 PM ET
+- Florida Atlantic Owls lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 2:48:39 PM ET
+- Florida Gulf Coast Eagles lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 16, 2017, 11:44:45 PM ET (estimated time of day)
+- Fresno State Bulldogs lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 17, 2016, 10:30:44 PM ET (estimated time of day)
+- Furman Paladins lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 12:45:36 AM ET
+- Gardner-Webb Runnin' Bulldogs lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 22, 2019, 5:23:25 PM ET (estimated time of day)
+- George Mason Patriots lastAppearance: Mar 19, 2011, 8:00:00 PM ET -> Mar 20, 2011, 7:25:54 PM ET (estimated time of day)
+- Georgia State Panthers lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 17, 2022, 6:38:02 PM ET
+- Gonzaga Bulldogs lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 9:07:57 PM ET
+- Grambling Tigers lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 9:58:43 PM ET
+- Grand Canyon Lopes lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 6:50:48 PM ET
+- Green Bay Phoenix lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 9:30:43 PM ET (estimated time of day)
+- Hampton Pirates lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 17, 2016, 5:20:23 PM ET (estimated time of day)
+- High Point Panthers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 11:51:14 PM ET
+- Hofstra Pride lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 5:26:47 PM ET
+- Houston Cougars lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 27, 2026, 12:16:06 AM ET
+- Illinois Fighting Illini lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Apr 04, 2026, 8:23:48 PM ET
+- Indiana State Sycamores lastAppearance: Mar 19, 2011, 8:00:00 PM ET -> Mar 19, 2011, 12:42:15 AM ET (estimated time of day)
+- Iona Gaels lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 6:54:49 PM ET
+- Iowa Hawkeyes lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 28, 2026, 8:29:34 PM ET
+- Jackson State Tigers lastAppearance: Mar 19, 2007, 8:00:00 PM ET -> Mar 16, 2007, 11:50:06 PM ET (estimated time of day)
+- James Madison Dukes lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 24, 2024, 7:20:44 PM ET
+- Kansas Jayhawks lastChampionship: Mar 19, 2022, 8:00:00 PM ET -> Apr 04, 2022, 11:36:13 PM ET
+- Kansas Jayhawks lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 7:41:14 PM ET
+- Kansas State Wildcats lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 25, 2023, 8:29:17 PM ET
+- Kennesaw State Owls lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 12:36:39 AM ET
+- Kent State Golden Flashes lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 11:59:27 PM ET
+- La Salle Explorers lastAppearance: Mar 19, 2013, 8:00:00 PM ET -> Mar 29, 2013, 12:44:10 AM ET (estimated time of day)
+- Lamar Cardinals lastAppearance: Mar 19, 2012, 8:00:00 PM ET -> Mar 14, 2012, 8:50:22 PM ET (estimated time of day)
+- Lehigh Mountain Hawks lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 18, 2026, 8:41:34 PM ET
+- Liberty Flames lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 22, 2025, 12:21:05 AM ET
+- Lipscomb Bisons lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 3:25:15 PM ET
+- Long Beach State Beach lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 4:13:53 PM ET
+- Long Island University Sharks lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 3:40:44 PM ET
+- Longwood Lancers lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 11:59:48 PM ET
+- Louisiana Ragin' Cajuns lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 11:48:59 PM ET
+- Loyola Chicago Ramblers lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 2:25:03 PM ET
+- Loyola Maryland Greyhounds lastAppearance: Mar 19, 2012, 8:00:00 PM ET -> Mar 16, 2012, 12:10:25 AM ET (estimated time of day)
+- Manhattan Jaspers lastAppearance: Mar 19, 2015, 8:00:00 PM ET -> Mar 17, 2015, 8:50:43 PM ET (estimated time of day)
+- Marquette Golden Eagles lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 9:38:36 PM ET
+- Marshall Thundering Herd lastAppearance: Mar 19, 2018, 8:00:00 PM ET -> Mar 18, 2018, 11:59:15 PM ET (estimated time of day)
+- McNeese Cowboys lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 5:23:06 PM ET
+- Memphis Tigers lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 4:12:31 PM ET
+- Mercer Bears lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 23, 2014, 8:20:46 PM ET (estimated time of day)
+- Miami Hurricanes lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 2:15:21 PM ET
+- Middle Tennessee Blue Raiders lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 18, 2017, 9:20:47 PM ET (estimated time of day)
+- Milwaukee Panthers lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 21, 2014, 12:10:11 AM ET (estimated time of day)
+- Mississippi State Bulldogs lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 3:54:45 PM ET
+- Mississippi Valley State Delta Devils lastAppearance: Mar 19, 2012, 8:00:00 PM ET -> Mar 13, 2012, 8:50:35 PM ET (estimated time of day)
+- Monmouth Hawks lastAppearance: Mar 19, 2006, 7:00:00 PM ET -> Mar 17, 2006, 5:00:08 PM ET (estimated time of day)
+- Morehead State Eagles lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 5:33:18 PM ET
+- Morgan State Bears lastAppearance: Mar 19, 2010, 8:00:00 PM ET -> Mar 19, 2010, 2:25:54 PM ET (estimated time of day)
+- Nevada Wolf Pack lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 6:48:26 PM ET
+- Niagara Purple Eagles lastAppearance: Mar 19, 2007, 8:00:00 PM ET -> Mar 16, 2007, 9:20:14 PM ET (estimated time of day)
+- Norfolk State Spartans lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 9:01:32 PM ET
+- North Carolina A&T Aggies lastAppearance: Mar 19, 2013, 8:00:00 PM ET -> Mar 21, 2013, 9:00:53 PM ET (estimated time of day)
+- North Carolina Central Eagles lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 20, 2019, 8:50:57 PM ET (estimated time of day)
+- North Dakota State Bison lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 6:31:54 PM ET
+- North Florida Ospreys lastAppearance: Mar 19, 2015, 8:00:00 PM ET -> Mar 18, 2015, 8:50:43 PM ET (estimated time of day)
+- North Texas Mean Green lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 21, 2021, 10:52:55 PM ET
+- Northern Iowa Panthers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 9:32:02 PM ET
+- Northwestern State Demons lastAppearance: Mar 19, 2013, 8:00:00 PM ET -> Mar 22, 2013, 9:50:55 PM ET (estimated time of day)
+- Oakland Golden Grizzlies lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 23, 2024, 9:28:30 PM ET
+- Old Dominion Monarchs lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 22, 2019, 12:23:39 AM ET (estimated time of day)
+- Omaha Mavericks lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 12:04:06 AM ET
+- Oregon Ducks lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 24, 2025, 12:16:09 AM ET
+- Pacific Tigers lastAppearance: Mar 19, 2013, 8:00:00 PM ET -> Mar 22, 2013, 4:20:41 PM ET (estimated time of day)
+- Pennsylvania Quakers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 11:47:03 PM ET
+- Pepperdine Waves lastAppearance: Mar 19, 2002, 7:00:00 PM ET -> Mar 14, 2002, 4:52:13 PM ET (estimated time of day)
+- Pittsburgh Panthers lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 19, 2023, 2:22:23 PM ET
+- Portland State Vikings lastAppearance: Mar 19, 2009, 8:00:00 PM ET -> Mar 20, 2009, 9:35:21 PM ET (estimated time of day)
+- Prairie View A&M Panthers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 11:42:08 PM ET
+- Providence Friars lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 9:22:19 PM ET
+- Purdue Boilermakers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 28, 2026, 11:04:30 PM ET
+- Queens University Royals lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 9:31:00 PM ET
+- Radford Highlanders lastAppearance: Mar 19, 2018, 8:00:00 PM ET -> Mar 15, 2018, 9:00:40 PM ET (estimated time of day)
+- Rhode Island Rams lastAppearance: Mar 19, 2018, 8:00:00 PM ET -> Mar 17, 2018, 4:50:59 PM ET (estimated time of day)
+- Richmond Spiders lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 19, 2022, 8:15:02 PM ET
+- Robert Morris Colonials lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 3:00:40 PM ET
+- SE Louisiana Lions lastAppearance: Mar 19, 2005, 7:00:00 PM ET -> Mar 18, 2005, 2:40:32 PM ET (estimated time of day)
+- SIU Edwardsville Cougars lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 20, 2025, 3:57:52 PM ET
+- SMU Mustangs lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 18, 2026, 11:27:20 PM ET
+- Saint Joseph's Hawks lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 21, 2016, 12:04:21 AM ET (estimated time of day)
+- Saint Mary's Gaels lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 9:41:22 PM ET
+- Saint Peter's Peacocks lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 11:37:35 PM ET
+- Sam Houston Bearkats lastAppearance: Mar 19, 2010, 8:00:00 PM ET -> Mar 18, 2010, 5:02:43 PM ET (estimated time of day)
+- Samford Bulldogs lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 12:58:01 AM ET
+- San Diego Toreros lastAppearance: Mar 19, 2008, 8:00:00 PM ET -> Mar 23, 2008, 5:05:29 PM ET (estimated time of day)
+- San Francisco Dons lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 17, 2022, 11:57:05 PM ET
+- Santa Clara Broncos lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 2:32:10 PM ET
+- Seton Hall Pirates lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 11:58:05 PM ET
+- Siena Saints lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 5:04:53 PM ET
+- South Carolina Gamecocks lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 6:20:24 PM ET
+- South Carolina State Bulldogs lastAppearance: Mar 19, 2003, 7:00:00 PM ET -> Mar 20, 2003, 5:15:01 PM ET (estimated time of day)
+- South Dakota State Jackrabbits lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 9:42:49 PM ET
+- Southeast Missouri State Redhawks lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 14, 2023, 9:01:39 PM ET
+- Southern Jaguars lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 16, 2016, 8:50:40 PM ET (estimated time of day)
+- Southern Miss Golden Eagles lastAppearance: Mar 19, 2012, 8:00:00 PM ET -> Mar 15, 2012, 2:50:53 PM ET (estimated time of day)
+- St. John's Red Storm lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 27, 2026, 9:25:33 PM ET
+- Stephen F. Austin Lumberjacks lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 23, 2014, 9:20:11 PM ET (estimated time of day)
+- Stony Brook Seawolves lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 12:07:51 AM ET (estimated time of day)
+- TCU Horned Frogs lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 7:40:02 PM ET
+- Tennessee State Tigers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 5:19:32 PM ET
+- Tennessee Volunteers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 29, 2026, 4:37:40 PM ET
+- Texas A&M Aggies lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 8:27:59 PM ET
+- Texas A&M-Corpus Christi Islanders lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 5:27:32 PM ET
+- Texas Longhorns lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 26, 2026, 9:32:41 PM ET
+- Texas Southern Tigers lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 15, 2023, 8:42:41 PM ET
+- Texas Tech Red Raiders lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 23, 2026, 12:17:20 AM ET
+- Troy Trojans lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 2:37:19 PM ET
+- UAlbany Great Danes lastAppearance: Mar 19, 2015, 8:00:00 PM ET -> Mar 20, 2015, 10:27:56 PM ET (estimated time of day)
+- UC Davis Aggies lastAppearance: Mar 19, 2017, 8:00:00 PM ET -> Mar 17, 2017, 9:00:01 PM ET (estimated time of day)
+- UC Irvine Anteaters lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 24, 2019, 11:51:17 PM ET (estimated time of day)
+- UC Santa Barbara Gauchos lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 17, 2023, 3:22:30 PM ET
+- UCF Knights lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 9:58:59 PM ET
+- UMBC Retrievers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 17, 2026, 8:54:27 PM ET
+- UNC Asheville Bulldogs lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 11:58:17 PM ET
+- UNC Greensboro Spartans lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 20, 2021, 2:59:25 PM ET
+- UNC Wilmington Seahawks lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 21, 2025, 12:54:09 AM ET
+- UNLV Rebels lastAppearance: Mar 19, 2013, 8:00:00 PM ET -> Mar 21, 2013, 9:55:00 PM ET (estimated time of day)
+- UT Arlington Mavericks lastAppearance: Mar 19, 2008, 8:00:00 PM ET -> Mar 22, 2008, 12:20:17 AM ET (estimated time of day)
+- UTEP Miners lastAppearance: Mar 19, 2010, 8:00:00 PM ET -> Mar 18, 2010, 7:21:46 PM ET (estimated time of day)
+- UTSA Roadrunners lastAppearance: Mar 19, 2011, 8:00:00 PM ET -> Mar 18, 2011, 7:19:33 PM ET (estimated time of day)
+- Utah State Aggies lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 10:32:52 PM ET
+- Utah Utes lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 19, 2016, 10:53:05 PM ET (estimated time of day)
+- VCU Rams lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 10:17:40 PM ET
+- Valparaiso Beacons lastAppearance: Mar 19, 2015, 8:00:00 PM ET -> Mar 20, 2015, 7:22:51 PM ET (estimated time of day)
+- Vanderbilt Commodores lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 21, 2026, 11:14:25 PM ET
+- Vermont Catamounts lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 22, 2024, 9:15:18 PM ET
+- Villanova Wildcats lastChampionship: Mar 19, 2018, 8:00:00 PM ET -> Apr 02, 2018, 11:30:38 PM ET (estimated time of day)
+- Villanova Wildcats lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 6:28:20 PM ET
+- Virginia Cavaliers lastChampionship: Mar 19, 2019, 8:00:00 PM ET -> Apr 08, 2019, 11:30:46 PM ET (estimated time of day)
+- Virginia Cavaliers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 22, 2026, 8:37:40 PM ET
+- Virginia Tech Hokies lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 18, 2022, 7:01:33 PM ET
+- Wagner Seahawks lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 21, 2024, 4:42:04 PM ET
+- Washington Huskies lastAppearance: Mar 19, 2019, 8:00:00 PM ET -> Mar 24, 2019, 5:23:50 PM ET (estimated time of day)
+- Washington State Cougars lastAppearance: Mar 19, 2024, 8:00:00 PM ET -> Mar 23, 2024, 8:16:48 PM ET
+- Weber State Wildcats lastAppearance: Mar 19, 2016, 8:00:00 PM ET -> Mar 18, 2016, 11:30:37 PM ET (estimated time of day)
+- West Virginia Mountaineers lastAppearance: Mar 19, 2023, 8:00:00 PM ET -> Mar 16, 2023, 2:43:33 PM ET
+- Western Michigan Broncos lastAppearance: Mar 19, 2014, 8:00:00 PM ET -> Mar 20, 2014, 5:03:29 PM ET (estimated time of day)
+- Wichita State Shockers lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 18, 2021, 8:43:23 PM ET
+- Winthrop Eagles lastAppearance: Mar 19, 2021, 8:00:00 PM ET -> Mar 19, 2021, 11:57:35 PM ET
+- Wisconsin Badgers lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 19, 2026, 3:52:02 PM ET
+- Wofford Terriers lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 20, 2025, 8:52:49 PM ET
+- Wright State Raiders lastAppearance: Mar 19, 2026, 8:00:00 PM ET -> Mar 20, 2026, 3:58:01 PM ET
+- Wyoming Cowboys lastAppearance: Mar 19, 2022, 8:00:00 PM ET -> Mar 15, 2022, 11:47:04 PM ET
+- Xavier Musketeers lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 22, 2025, 12:01:55 AM ET
+- Saint Francis Red Wolves lastAppearance: Mar 19, 2025, 8:00:00 PM ET -> Mar 18, 2025, 8:49:49 PM ET
+
+## Not changed because ESPN has no game clock for them (re-run with estimates allowed, or fix by hand)
+- Alabama A&M Bulldogs lastAppearance: site Mar 19, 2005, 7:00:00 PM ET; estimate (none)
+- Alcorn State Braves lastAppearance: site Mar 19, 2002, 7:00:00 PM ET; estimate (none)
+- Coppin State Eagles lastAppearance: site Mar 19, 2008, 8:00:00 PM ET; estimate (none)
+- LSU New Orleans Privateers lastAppearance: site Mar 19, 2017, 8:00:00 PM ET; estimate (none)
+
+## Saved histories applied after the audit
+- ncaab: 0 program(s) updated from ncaab-champions.json
+- ncaab: 2 program(s) updated from ncaab-appearances.json; NOT matched to a team (check the spelling): Oklahoma City (1973), NYU (1963), Loyola (LA) (1958), CCNY (1950), Hardin-Simmons (1957), Cal State Los Angeles (1974), Catholic (1944), Hartford (2021), Lebanon Valley (1953), Springfield (1940), Trinity (TX) (1969), Tufts (1945), Wayne State (MI) (1956), West Texas A&M (1955), Williams (1955)
