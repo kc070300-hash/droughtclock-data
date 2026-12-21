@@ -1,41 +1,24 @@
 # Audit report
 
-Generated Dec 20, 2026, 10:43:50 PM ET. Seasons replayed: 1985-2026. Leagues: ncaab. Playoff games found: 1764.
+Generated Dec 20, 2026, 11:04:17 PM ET. Seasons replayed: 2002-2026. Leagues: ncaab. Playoff games found: 1571.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 6 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
 
 ## Summary
-- Matching values: 98 (0 of them verified to the minute against ESPN's game clock)
+- Matching values: 104 (0 of them verified to the minute against ESPN's game clock)
 - ESPN game clock found for 67 of 94 games (71%). This is also how precisely the live updater will time game endings.
-- Site disagrees with the feed: 14
+- Site disagrees with the feed: 8
 - Site is missing a value the feed has: 88
 - Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): 0
-- Seasons that need attention (no games, or not exactly one champion): 43
-- ESPN teams that could not be matched to your teams during replay: 195
+- Seasons that need attention (no games, or not exactly one champion): 9
+- ESPN teams that could not be matched to your teams during replay: 190
 - Days that could not be fetched: 0
 
 ## Season-by-season check (each season should have exactly one champion)
 ### NCAA Men's Basketball
 | Year | All finished games in the window (by ESPN season type) | Counted as playoff games | Champion detected |
 |---|---|---|---|
-| 1985 | 23 (type 3: 23) | 9 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 9 |
-| 1986 | 19 (type 3: 19) | 11 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 11 |
-| 1987 | 15 (type 3: 15) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1988 | 54 (type 3: 54) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1989 | 58 (type 3: 58) | 12 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 12 |
-| 1990 | 42 (type 3: 42) | 12 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 12 |
-| 1991 | 26 (type 3: 26) | 11 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 11 |
-| 1992 | 57 (type 3: 57) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1993 | 56 (type 3: 56) | 12 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 12 |
-| 1994 | 60 (type 3: 60) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1995 | 61 (type 3: 61) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1996 | 31 (type 3: 31) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1997 | 21 (type 3: 21) | 12 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 12 |
-| 1998 | 15 (type 3: 15) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 1999 | 12 (type 3: 12) | 10 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 10 |
-| 2000 | 59 (type 3: 59) | 13 (expect 63) | ⚠ games found but no champion detected ⚠ expected about 63 tournament games, found 13 |
-| 2001 | 0 (none) | 0 (expect 65) | ⚠ no playoff games found ⚠ expected about 65 tournament games, found 0 |
 | 2002 | 129 (type 2: 25, type 3: 104) | 63 (expect 65) | Maryland Terrapins ⚠ expected about 65 tournament games, found 63 |
 | 2003 | 295 (type 2: 184, type 3: 111) | 63 (expect 65) | Syracuse Orange ⚠ expected about 65 tournament games, found 63 |
 | 2004 | 240 (type 2: 137, type 3: 103) | 63 (expect 65) | UConn Huskies ⚠ expected about 65 tournament games, found 63 |
@@ -65,13 +48,6 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 **Last counted game of seasons with no champion** (this is probably the title game; the labels show how ESPN describes it):
 | Year | Date | Game | Winner / clinched | ESPN labels |
 |---|---|---|---|---|
-| 1994 | Apr 04, 1994 | Duke Blue Devils vs Arkansas Razorbacks | ark / yes | Arkansas Razorbacks at Duke Blue Devils ; ARK @ DUKE ; STD ; post-season ; National Championships |
-| 1995 | Apr 03, 1995 | UCLA Bruins vs Arkansas Razorbacks | ucla / yes | Arkansas Razorbacks at UCLA Bruins ; ARK @ UCLA ; STD ; post-season ; National Championships |
-| 1996 | Apr 01, 1996 | Utah Utes vs Syracuse Orange | utah / yes | Syracuse Orange at Utah Utes ; SYR @ UTAH ; STD ; post-season ; National Championships |
-| 1997 | Mar 31, 1997 | Arizona Wildcats vs Kentucky Wildcats | ariz / yes | Kentucky Wildcats at Arizona Wildcats ; UK @ ARIZ ; STD ; post-season ; National Championships |
-| 1998 | Mar 30, 1998 | Kentucky Wildcats vs Utah Utes | uk / yes | Utah Utes at Kentucky Wildcats ; UTAH @ UK ; STD ; post-season ; National Championships |
-| 1999 | Mar 29, 1999 | UConn Huskies vs Duke Blue Devils | conn / yes | Duke Blue Devils at UConn Huskies ; DUKE @ CONN ; STD ; post-season ; National Championships |
-| 2000 | Apr 03, 2000 | Florida Gators vs Michigan State Spartans | msu / yes | Michigan State Spartans at Florida Gators ; MSU @ FLA ; STD ; post-season ; National Championships |
 | 2013 | Apr 08, 2013 | Louisville Cardinals vs Michigan Wolverines | lou / yes | Michigan Wolverines at Louisville Cardinals ; MICH VS LOU ; FINAL ; post-season ; MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP AT ATLANTA |
 
 **Latest games in each window that were NOT counted** (if the title game is here, that is the bug):
@@ -91,24 +67,18 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2026 | Apr 05, 2026 | Auburn Tigers vs Tulsa Golden Hurricane | not marked postseason (season type 3), excluded by rule | Tulsa Golden Hurricane at Auburn Tigers ; TLSA VS AUB ; TRNMNT ; post-season ; NIT - Championship |
 
 ## Round names ESPN used (to tune the rules)
-**NCAA Men's Basketball**: Regional Semifinals (119); Regional Finals (58); Men's Basketball Championship - South Region - 1st Round (40); Men's Basketball Championship - Midwest Region - 1st Round (40); Men's Basketball Championship - East Region - 1st Round (40); Men's Basketball Championship - West Region - 1st Round (39); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (36); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (34); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (33); MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (33); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (32); Men's Basketball Championship - Midwest Region - 2nd Round (20); Men's Basketball Championship - South Region - 2nd Round (20); Men's Basketball Championship - West Region - 2nd Round (20); Men's Basketball Championship - East Region - 2nd Round (20); MIDWEST REGION (18); National Championships (16); SOUTH REGION (16); EAST REGION (16); WEST REGION (15); EAST RUTHERFORD REGION (15); PHOENIX REGION (15); ATLANTA REGION (15); ST LOUIS REGION (15); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - SWEET 16 (12)
+**NCAA Men's Basketball**: Men's Basketball Championship - South Region - 1st Round (40); Men's Basketball Championship - Midwest Region - 1st Round (40); Men's Basketball Championship - East Region - 1st Round (40); Men's Basketball Championship - West Region - 1st Round (39); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 1st ROUND (36); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 1st ROUND (34); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 1st ROUND (33); MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 1st ROUND (33); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - 2nd ROUND (32); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - 2nd ROUND (32); Men's Basketball Championship - Midwest Region - 2nd Round (20); Men's Basketball Championship - South Region - 2nd Round (20); Men's Basketball Championship - West Region - 2nd Round (20); Men's Basketball Championship - East Region - 2nd Round (20); MIDWEST REGION (18); SOUTH REGION (16); EAST REGION (16); WEST REGION (15); EAST RUTHERFORD REGION (15); PHOENIX REGION (15); ATLANTA REGION (15); ST LOUIS REGION (15); MEN'S BASKETBALL CHAMPIONSHIP - SOUTH REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - WEST REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - EAST REGION - SWEET 16 (12); MEN'S BASKETBALL CHAMPIONSHIP - FINAL FOUR (12); Men's Basketball Championship - Midwest Region - Sweet 16 (10)
 
 ## Disagreements
 | League | Team | Field | On your site | ESPN game clock | Game / note |
 |---|---|---|---|---|---|
-| NCAAB | Arizona Wildcats | lastChampionship | Mar 19, 1997, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
-| NCAAB | Arkansas Razorbacks | lastChampionship | Mar 19, 1994, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | Duke Blue Devils | lastChampionship | Mar 19, 2015, 8:00:00 PM ET | estimate only: Apr 06, 2015, 11:28:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP (2015-04-07) |
 | NCAAB | Florida Gators | lastChampionship | Mar 19, 2025, 8:00:00 PM ET | Apr 07, 2025, 11:10:04 PM ET | Men's Basketball Championship - National Championship (2025-04-08) |
-| NCAAB | Indiana Hoosiers | lastChampionship | Mar 19, 1987, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | Kentucky Wildcats | lastChampionship | Mar 19, 2012, 8:00:00 PM ET | estimate only: Apr 02, 2012, 11:33:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP AT NEW ORLEANS (2012-04-03) |
-| NCAAB | Louisville Cardinals | lastChampionship | Mar 19, 1986, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | Maryland Terrapins | lastChampionship | Mar 19, 2002, 7:00:00 PM ET | estimate only: Apr 01, 2002, 11:10:00 PM ET | NCAA CHAMPIONSHIP (2002-04-02) |
-| NCAAB | Michigan State Spartans | lastChampionship | Mar 19, 2000, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | Michigan Wolverines | lastChampionship | Mar 19, 2026, 8:00:00 PM ET | Apr 06, 2026, 11:19:29 PM ET | NCAA Men's Basketball Championship - National Championship (2026-04-07) |
 | NCAAB | North Carolina Tar Heels | lastChampionship | Mar 19, 2017, 8:00:00 PM ET | estimate only: Apr 03, 2017, 11:30:00 PM ET | MEN'S BASKETBALL CHAMPIONSHIP - NATIONAL CHAMPIONSHIP (2017-04-04) |
 | NCAAB | Syracuse Orange | lastChampionship | Mar 19, 2003, 7:00:00 PM ET | estimate only: Apr 07, 2003, 11:28:00 PM ET | NCAA CHAMPIONSHIP (2003-04-08) |
-| NCAAB | UCLA Bruins | lastChampionship | Mar 19, 1995, 7:00:00 PM ET | (none) | site has a date inside the replayed window but the feed found no playoff game |
 | NCAAB | UConn Huskies | lastChampionship | Mar 19, 2024, 8:00:00 PM ET | Apr 08, 2024, 11:29:58 PM ET | Men's Basketball Championship - National Championship (2024-04-09) |
 
 ## Missing on your site
@@ -216,102 +186,92 @@ turnover @ 11:19:22 PM ET | Alex Karaban Steal. @ 11:19:22 PM ET
 _ESPN's team list matches yours._
 
 ## Unmatched team abbreviations during replay
-- ncaab:lt (Louisiana Tech Bulldogs, ESPN id 2348)
-- ncaab:mem (Memphis Tigers, ESPN id 235)
-- ncaab:ill (Illinois Fighting Illini, ESPN id 356)
-- ncaab:vill (Villanova Wildcats, ESPN id 222)
-- ncaab:unlv (UNLV Rebels, ESPN id 2439)
-- ncaab:ala (Alabama Crimson Tide, ESPN id 333)
-- ncaab:navy (Navy Midshipmen, ESPN id 2426)
-- ncaab:dep (DePaul Blue Demons, ESPN id 305)
-- ncaab:ku (Kansas Jayhawks, ESPN id 2305)
-- ncaab:prov (Providence Friars, ESPN id 2507)
-- ncaab:wyo (Wyoming Cowboys, ESPN id 2751)
-- ncaab:iowa (Iowa Hawkeyes, ESPN id 2294)
-- ncaab:rich (Richmond Spiders, ESPN id 257)
-- ncaab:uri (Rhode Island Rams, ESPN id 227)
-- ncaab:ksu (Kansas State Wildcats, ESPN id 2306)
-- ncaab:pur (Purdue Boilermakers, ESPN id 2509)
-- ncaab:van (Vanderbilt Commodores, ESPN id 238)
-- ncaab:uva (Virginia Cavaliers, ESPN id 258)
-- ncaab:hall (Seton Hall Pirates, ESPN id 2550)
-- ncaab:lmu (Loyola Marymount Lions, ESPN id 2351)
-- ncaab:tex (Texas Longhorns, ESPN id 251)
-- ncaab:xav (Xavier Musketeers, ESPN id 2752)
-- ncaab:clem (Clemson Tigers, ESPN id 228)
-- ncaab:utah (Utah Utes, ESPN id 254)
-- ncaab:emu (Eastern Michigan Eagles, ESPN id 2199)
-- ncaab:cin (Cincinnati Bearcats, ESPN id 2132)
-- ncaab:utep (UTEP Miners, ESPN id 2638)
-- ncaab:marq (Marquette Golden Eagles, ESPN id 269)
-- ncaab:msst (Mississippi State Bulldogs, ESPN id 344)
-- ncaab:ttu (Texas Tech Red Raiders, ESPN id 2641)
-- ncaab:sjme (Saint Joseph's (ME) ST. JOSEPH'S (ME), ESPN id 2602)
-- ncaab:usu (Utah State Aggies, ESPN id 328)
-- ncaab:wvu (West Virginia Mountaineers, ESPN id 277)
-- ncaab:wash (Washington Huskies, ESPN id 264)
-- ncaab:val (Valparaiso Beacons, ESPN id 2674)
-- ncaab:gonz (Gonzaga Bulldogs, ESPN id 2250)
-- ncaab:wis (Wisconsin Badgers, ESPN id 275)
-- ncaab:tenn (Tennessee Volunteers, ESPN id 2633)
-- ncaab:mia (Miami Hurricanes, ESPN id 2390)
 - ncaab:kent (Kent State Golden Flashes, ESPN id 2309)
+- ncaab:val (Valparaiso Beacons, ESPN id 2674)
+- ncaab:mia (Miami Hurricanes, ESPN id 2390)
+- ncaab:ala (Alabama Crimson Tide, ESPN id 333)
 - ncaab:fau (Florida Atlantic Owls, ESPN id 2226)
+- ncaab:marq (Marquette Golden Eagles, ESPN id 269)
 - ncaab:pepp (Pepperdine Waves, ESPN id 2492)
 - ncaab:dav (Davidson Wildcats, ESPN id 2166)
 - ncaab:ore (Oregon Ducks, ESPN id 2483)
+- ncaab:gonz (Gonzaga Bulldogs, ESPN id 2250)
+- ncaab:wyo (Wyoming Cowboys, ESPN id 2751)
 - ncaab:clt (Charlotte 49ers, ESPN id 2429)
+- ncaab:ku (Kansas Jayhawks, ESPN id 2305)
 - ncaab:uncw (UNC Wilmington Seahawks, ESPN id 350)
 - ncaab:win (Winthrop Eagles, ESPN id 2737)
 - ncaab:ucsb (UC Santa Barbara Gauchos, ESPN id 2540)
+- ncaab:utah (Utah Utes, ESPN id 254)
 - ncaab:pitt (Pittsburgh Panthers, ESPN id 221)
 - ncaab:ccsu (Central Connecticut Blue Devils, ESPN id 2115)
 - ncaab:hamp (Hampton Pirates, ESPN id 2261)
 - ncaab:penn (Pennsylvania Quakers, ESPN id 219)
+- ncaab:ill (Illinois Fighting Illini, ESPN id 356)
+- ncaab:xav (Xavier Musketeers, ESPN id 2752)
+- ncaab:cin (Cincinnati Bearcats, ESPN id 2132)
+- ncaab:wis (Wisconsin Badgers, ESPN id 275)
 - ncaab:sju (St. John's Red Storm, ESPN id 2599)
+- ncaab:ttu (Texas Tech Red Raiders, ESPN id 2641)
+- ncaab:msst (Mississippi State Bulldogs, ESPN id 344)
 - ncaab:mcn (McNeese Cowboys, ESPN id 2377)
 - ncaab:sie (Siena Saints, ESPN id 2561)
+- ncaab:tex (Texas Longhorns, ESPN id 251)
 - ncaab:byu (BYU Cougars, ESPN id 252)
 - ncaab:scst (South Carolina State Bulldogs, ESPN id 2569)
 - ncaab:uvm (Vermont Catamounts, ESPN id 261)
 - ncaab:usd (San Diego Toreros, ESPN id 301)
+- ncaab:mem (Memphis Tigers, ESPN id 235)
 - ncaab:cmu (Central Michigan Chippewas, ESPN id 2117)
 - ncaab:web (Weber State Wildcats, ESPN id 2692)
+- ncaab:usu (Utah State Aggies, ESPN id 328)
 - ncaab:milw (Milwaukee Panthers, ESPN id 270)
 - ncaab:day (Dayton Flyers, ESPN id 2168)
 - ncaab:man (Manhattan Jaspers, ESPN id 2363)
 - ncaab:joes (Saint Joseph's Hawks, ESPN id 2603)
 - ncaab:unca (UNC Asheville Bulldogs, ESPN id 2427)
 - ncaab:etsu (East Tennessee State Buccaneers, ESPN id 2193)
+- ncaab:pur (Purdue Boilermakers, ESPN id 2509)
 - ncaab:wag (Wagner Seahawks, ESPN id 2681)
 - ncaab:apsu (Austin Peay Governors, ESPN id 2046)
 - ncaab:troy (Troy Trojans, ESPN id 2653)
 - ncaab:shsu (Sam Houston Bearkats, ESPN id 2534)
 - ncaab:btlr (Butler Bulldogs, ESPN id 2086)
+- ncaab:utep (UTEP Miners, ESPN id 2638)
 - ncaab:vcu (VCU Rams, ESPN id 2670)
 - ncaab:lib (Liberty Flames, ESPN id 2335)
 - ncaab:utsa (UTSA Roadrunners, ESPN id 2636)
 - ncaab:alst (Alabama State Hornets, ESPN id 2011)
 - ncaab:nev (Nevada Wolf Pack, ESPN id 2440)
+- ncaab:hall (Seton Hall Pirates, ESPN id 2550)
+- ncaab:dep (DePaul Blue Demons, ESPN id 305)
 - ncaab:af (Air Force Falcons, ESPN id 2005)
 - ncaab:ul (Louisiana Ragin' Cajuns, ESPN id 309)
 - ncaab:sc (South Carolina Gamecocks, ESPN id 2579)
+- ncaab:van (Vanderbilt Commodores, ESPN id 238)
 - ncaab:wmu (Western Michigan Broncos, ESPN id 2711)
 - ncaab:ewu (Eastern Washington Eagles, ESPN id 331)
 - ncaab:uni (Northern Iowa Panthers, ESPN id 2460)
 - ncaab:monm (Monmouth Hawks, ESPN id 2405)
+- ncaab:rich (Richmond Spiders, ESPN id 257)
+- ncaab:prov (Providence Friars, ESPN id 2507)
 - ncaab:pac (Pacific Tigers, ESPN id 279)
+- ncaab:wash (Washington Huskies, ESPN id 264)
 - ncaab:ucf (UCF Knights, ESPN id 2116)
 - ncaab:eku (Eastern Kentucky Colonels, ESPN id 2198)
 - ncaab:nia (Niagara Purple Eagles, ESPN id 315)
+- ncaab:iowa (Iowa Hawkeyes, ESPN id 2294)
 - ncaab:utc (Chattanooga Mocs, ESPN id 236)
+- ncaab:wvu (West Virginia Mountaineers, ESPN id 277)
 - ncaab:sela (SE Louisiana Lions, ESPN id 2545)
+- ncaab:vill (Villanova Wildcats, ESPN id 222)
 - ncaab:smc (Saint Mary's Gaels, ESPN id 2608)
 - ncaab:oak (Oakland Golden Grizzlies, ESPN id 2473)
 - ncaab:dsu (Delaware State Hornets, ESPN id 2169)
 - ncaab:odu (Old Dominion Monarchs, ESPN id 295)
 - ncaab:buck (Bucknell Bison, ESPN id 2083)
 - ncaab:wich (Wichita State Shockers, ESPN id 2724)
+- ncaab:tenn (Tennessee Volunteers, ESPN id 2633)
 - ncaab:bel (Belmont Bruins, ESPN id 2057)
 - ncaab:iona (Iona Gaels, ESPN id 314)
 - ncaab:ta&m (Texas A&M Aggies, ESPN id 245)
@@ -321,6 +281,8 @@ _ESPN's team list matches yours._
 - ncaab:ualb (UAlbany Great Danes, ESPN id 399)
 - ncaab:wsu (Washington State Cougars, ESPN id 265)
 - ncaab:wrst (Wright State Raiders, ESPN id 2750)
+- ncaab:uva (Virginia Cavaliers, ESPN id 258)
+- ncaab:unlv (UNLV Rebels, ESPN id 2439)
 - ncaab:unt (North Texas Mean Green, ESPN id 249)
 - ncaab:lbsu (Long Beach State Beach, ESPN id 299)
 - ncaab:amcc (Texas A&M-Corpus Christi Islanders, ESPN id 357)
@@ -328,10 +290,12 @@ _ESPN's team list matches yours._
 - ncaab:jkst (Jackson State Tigers, ESPN id 2296)
 - ncaab:prst (Portland State Vikings, ESPN id 2502)
 - ncaab:bay (Baylor Bears, ESPN id 239)
+- ncaab:ksu (Kansas State Wildcats, ESPN id 2306)
 - ncaab:csuf (Cal State Fullerton Titans, ESPN id 2239)
 - ncaab:mvsu (Mississippi Valley State Delta Devils, ESPN id 2400)
 - ncaab:drke (Drake Bulldogs, ESPN id 2181)
 - ncaab:umbc (UMBC Retrievers, ESPN id 2378)
+- ncaab:clem (Clemson Tigers, ESPN id 228)
 - ncaab:uta (UT Arlington Mavericks, ESPN id 250)
 - ncaab:more (Morehead State Eagles, ESPN id 2413)
 - ncaab:csun (Cal State Northridge Matadors, ESPN id 2463)
@@ -378,6 +342,7 @@ _ESPN's team list matches yours._
 - ncaab:csub (Cal State Bakersfield Roadrunners, ESPN id 2934)
 - ncaab:gb (Green Bay Phoenix, ESPN id 2739)
 - ncaab:ucd (UC Davis Aggies, ESPN id 302)
+- ncaab:uri (Rhode Island Rams, ESPN id 227)
 - ncaab: (LIU Brooklyn Liu Brooklyn, ESPN id 6446)
 - ncaab:uncg (UNC Greensboro Spartans, ESPN id 2430)
 - ncaab:luc (Loyola Chicago Ramblers, ESPN id 2350)
