@@ -10,7 +10,8 @@
 //   windowsByYear: playoff dates that differ in particular years (pandemic seasons)
 //   minMinutes / maxMinutes: shortest and longest plausible game. An "End of Game" entry earlier than start + min is
 //                not believed; any ESPN timestamp later than start + max is ignored
-//   firstSeason: first year the audit looks at; noPlayoffYears: years with no playoffs at all
+//   knownGaps: seasons ESPN cannot supply, with the reason; shown in the report as a known gap, not a warning
+//   firstSeason: first year the audit looks at (where ESPN's records for the league start); noPlayoffYears: years with no playoffs at all
 //   finalWhenCrossGroup: the title game is the only playoff game between teams from different conferences (MLS)
 //   postseasonSlug / finalSlug: ESPN's season "slug" says which phase a soccer game belongs to; these patterns pick out playoff and title games
 //   finalIsLastGameWhen: when a season has no game with a title-game slug, the last game counts as the title game if its slug matches this
@@ -29,7 +30,7 @@ export const LEAGUES = {
   wnba: {
     name: 'WNBA', espn: 'basketball/wnba', format: 'series', defaultBestOf: null,
     finalRound: /^(?!.*(conference|semi|round)).*\bfinals?\b/i, exclude: /all-star|commissioner|skills/i,
-    typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 1997, windows: [['08-15', '11-15']],
+    typicalMinutes: 130, minMinutes: 90, maxMinutes: 210, firstSeason: 2002, windows: [['08-15', '11-15']],
     finalIsLastGameBefore: 2008, minPlayoffGames: 10,
     // Houston: the Connecticut Sun franchise moves there in 2027 and takes the old Comets name; whether it keeps the Sun's (or the old Comets') history is undecided, so the team stays off the site for now
     hiddenTeams: ['Houston Comets'],
@@ -59,7 +60,8 @@ export const LEAGUES = {
     finalSlug: /^(mls-cup|mls-cup-final|final|finals|championship)$/i,
     finalIsLastGameWhen: /^\d{4}-playoffs$/i,        // seasons ESPN labels only "2007-playoffs": the last game is the MLS Cup
     postseasonHint: /round one|wild card|conference (semi)?finals?|eastern conference|western conference|mls cup|playoff/i,
-    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 1996, windows: [['10-01', '12-31']],
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2002,
+    knownGaps: { 2004: 'ESPN has no 2004 MLS Cup (D.C. United won; enter it with "Set a date by hand")', 2006: 'the final went to penalties and ESPN records no winner (Houston won, and won again in 2007)' }, windows: [['10-01', '12-31']],
     meta: {
       name: 'Major League Soccer', short: 'MLS', group: 'us-pro', layout: 'cards',
       droughts: [
@@ -75,7 +77,8 @@ export const LEAGUES = {
     postseasonSlug: /playoff|final|semifinal|quarterfinal|first-round|championship/i,
     finalSlug: /^(final|finals|championship)$/i,
     postseasonHint: /quarterfinal|semifinal|championship|playoff/i,
-    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020], windows: [['08-15', '12-10']],
+    typicalMinutes: 115, minMinutes: 90, maxMinutes: 200, firstSeason: 2013, noPlayoffYears: [2020],
+    knownGaps: { 2013: 'ESPN has no score for the 2013 final (Portland won; they have won since)' }, windows: [['08-15', '12-10']],
     meta: {
       name: "National Women's Soccer League", short: 'NWSL', group: 'us-pro', layout: 'cards',
       droughts: [

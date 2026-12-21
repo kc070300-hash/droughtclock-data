@@ -77,7 +77,7 @@ function evaluateSoccer(game, state, opts, teams, flagged) {
   }
   res.champion = res.clinched && !!game.isFinalRound;
   // MLS: ESPN does not name the rounds, but the title game is the only playoff match between the two conferences
-  if (!res.champion && res.clinched && LEAGUES[game.league].finalWhenCrossGroup && opts.crossGroup && opts.crossGroup(game) === true) res.champion = true;
+  if (!res.champion && res.clinched && LEAGUES[game.league].finalWhenCrossGroup && opts.crossGroup && !/round|conference|semi|quarter|wild|knockout/i.test(game.slug || '') && opts.crossGroup(game) === true) res.champion = true;   // an early round can pair teams from both conferences (MLS 2022 first round)
   return res;
 }
 

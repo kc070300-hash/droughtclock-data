@@ -214,6 +214,7 @@ function coverageSection(report) {
       const none = (cfg.noPlayoffYears || []).includes(Number(y));
       let verdict;
       if (none) verdict = c.games ? `no playoffs expected, but ${c.games} games were found` : 'no playoffs that year';
+      else if (c.champions.length !== 1 && cfg.knownGaps && cfg.knownGaps[y]) verdict = `known gap: ${cfg.knownGaps[y]}`;
       else if (!c.games) { verdict = '⚠ no playoff games found'; warnings++; }
       else if (c.champions.length === 1) verdict = c.champions[0];
       else if (!c.champions.length) { verdict = '⚠ games found but no champion detected'; warnings++; }

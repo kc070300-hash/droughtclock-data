@@ -37,7 +37,7 @@ so do backfills in the off-season, not during playoffs.
 
 ## Putting a new league on the site (WNBA, MLS, NWSL)
 
-Do these in order. Nothing shows on the public site until step 5.
+Do these in order. Nothing shows on the public site until step 6.
 
 1. **Sync teams.** Actions → *Sync teams* → Run workflow. Leave the defaults (`wnba,mls,nwsl`, status `unchanged`).
    Open `reports/sync-latest.md` to see what it found. The leagues are created with status `soon`, so the site still shows "coming soon".
@@ -50,9 +50,12 @@ Do these in order. Nothing shows on the public site until step 5.
 3. **Fill in the history.** Run the audit again with **apply** and **allow_estimates** both checked.
    - Where ESPN has the game clock, the exact minute is used.
    - Where it does not (usually older seasons), the time of day is estimated and the team page says so ("Exact end time unavailable for this game").
-   - A team with no date for a clock means it has never done that in the seasons ESPN covers. Check the "no playoff games found" years in the season-by-season table to know how far back the data really goes.
-4. **Check the result** by looking at the teams in `data/droughts.json` (or the preview of the website).
-5. **Publish.** Actions → *Sync teams* → status `live`. The league appears on the site within about 5 minutes.
+   - Each league starts at the first season ESPN has records for (WNBA 2002, MLS 2002, NWSL 2013). A team with no date for a clock has not done that since then.
+4. **Add the few facts ESPN does not have** with *Set a date by hand* (for example D.C. United's 2004 MLS Cup, Chicago Fire's 1998 one).
+   Type the time in US Eastern, and leave "approx" ticked if the time of day is a guess.
+5. **Look at it on the real site before publishing.** Open `droughtclock.com/mls.html?showsoon=1`. The site shows leagues that are not published yet,
+   with their real data, and a banner says so. It is remembered for that browser tab; `?showsoon=0` turns it off. Everyone else still sees "coming soon".
+6. **Publish.** Actions → *Sync teams* → status `live`. The league appears on the site within about 5 minutes.
    To hide it again, run it with status `soon`.
 
 From then on the **Update droughts** workflow keeps the league current by itself.
@@ -119,5 +122,5 @@ New kinds of clocks (for example "last Supporters' Shield") are one rule in `src
 
 ## For developers
 
-`npm test` runs the tests with simulated ESPN data (73 tests). No dependencies. Node 22.
+`npm test` runs the tests with simulated ESPN data (75 tests). No dependencies. Node 22.
 Commands: `node src/run.mjs update | sync-teams | audit` (see the top of `src/run.mjs` for options).

@@ -235,9 +235,9 @@ test('Audit only looks at seasons a league existed, and uses the pandemic-year p
   const urls = [];
   const db = { leagues: { wnba: { teams: [team('wnba', 'aaa', 11)] }, nba: { teams: [team('nba', 'bos', 2)] } } };
   const fj = async url => { urls.push(url); return { events: [] }; };
-  await runAudit({ db, fetchJson: fj, years: [1995, 1996, 1997, 2020], nowMs: NOW, leagues: ['wnba', 'nba'] });
-  assert.ok(!urls.some(u => u.includes('basketball/wnba') && /dates=199[56]/.test(u)));      // WNBA started in 1997
-  assert.ok(urls.some(u => u.includes('basketball/wnba') && /dates=19970[89]/.test(u)));
+  await runAudit({ db, fetchJson: fj, years: [1995, 2001, 2002, 2020], nowMs: NOW, leagues: ['wnba', 'nba'] });
+  assert.ok(!urls.some(u => u.includes('basketball/wnba') && /dates=(1995|2001)/.test(u)));    // before ESPN's WNBA records
+  assert.ok(urls.some(u => u.includes('basketball/wnba') && /dates=20020[89]/.test(u)));
   assert.ok(urls.some(u => u.includes('basketball/nba') && u.includes('dates=20200901')));     // the 2020 bubble playoffs
   assert.ok(!urls.some(u => u.includes('basketball/nba') && u.includes('dates=20200501')));    // not the normal April-June window
 });
@@ -376,8 +376,8 @@ test('Old WNBA seasons label every game "PLAYOFFS": the title game is the last g
   assert.deepEqual(out.report.coverage.wnba[2005].champions, ['AAA FC']);       // one, not one per series game
   // a thin season (too few games to trust) is NOT guessed
   const db2 = mkDb();
-  const out2 = await runAudit({ db: db2, fetchJson: feed({ [scoreboardUrl('wnba', '20010826')]: { events: [ev({ id: 'q1', start: '2001-08-26T23:00Z', headline: 'PLAYOFFS', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 11, bId: 12 })] } }), years: [2001], nowMs: NOW, leagues: ['wnba'] });
-  assert.deepEqual(out2.report.coverage.wnba[2001].champions, []);
+  const out2 = await runAudit({ db: db2, fetchJson: feed({ [scoreboardUrl('wnba', '20030826')]: { events: [ev({ id: 'q1', start: '2003-08-26T23:00Z', headline: 'PLAYOFFS', a: 'aaa', b: 'bbb', winner: 'aaa', aId: 11, bId: 12 })] } }), years: [2003], nowMs: NOW, leagues: ['wnba'] });
+  assert.deepEqual(out2.report.coverage.wnba[2003].champions, []);
 });
 
 test('Sync teams keeps configured teams off the site (Houston Comets) and says so', async () => {
@@ -503,4 +503,23 @@ test('Set a date by hand: finds the team by name, accepts a clock key, flags est
   assert.throws(() => applyManualDate(db, { league: 'mls', team: 'dc', field: 'nonsense', date: '2004-11-14 17:30' }, () => 0), /not a clock/);
   assert.throws(() => applyManualDate(db, { league: 'mls', team: 'dc', field: 'championship', date: '2030-01-01 12:00' }, () => 0, Date.parse('2026-12-20T00:00:00Z')), /future/);
   assert.throws(() => applyManualDate(db, { league: 'xfl', team: 'dc', field: 'championship', date: '2004-11-14 17:30' }, () => 0), /Unknown league/);
+});
+
+test('MLS live: a cross-conference FIRST-ROUND game (2022) is not the title game; the real MLS Cup still is', async () => {
+  const db = mkDb();
+  Object.assign(find(db, 'mls', 'aaa'), { division: 'Western Conference' }); Object.assign(find(db, 'mls', 'bbb'), { division: 'Eastern Conference' }); Object.assign(find(db, 'mls', 'ccc'), { division: 'Western Conference' });
+  const early = ev({ id: 'e1', start: '2024-12-07T01:00Z', headline: 'Team at Team', a: 'bbb', b: 'aaa', winner: 'aaa', aId: 2, bId: 1, type: 10589, slug: 'western-conference-playoffs---first-round' });
+  await run(db, { [MLS(YESTERDAY)]: { events: [early] } });
+  assert.equal(find(db, 'mls', 'aaa').lastChampionship, null);
+  const cup = ev({ id: 'e2', start: '2024-12-08T01:00Z', headline: 'Team at Team', a: 'bbb', b: 'ccc', winner: 'ccc', aId: 2, bId: 3, type: 10586, slug: 'mls-playoffs-championship-match' });   // an unfamiliar title-game slug: the cross-conference rule is the safety net
+  await run(db, { [MLS(TODAY)]: { events: [cup] } });
+  assert.notEqual(find(db, 'mls', 'ccc').lastChampionship, null);
+});
+
+test('Known gaps are labelled in the report instead of raising warnings', async () => {
+  const db = mkDb();
+  const out = await runAudit({ db, fetchJson: feed({}), years: [2004], nowMs: NOW, leagues: ['mls'] });
+  const md = renderReport(out, { nowMs: NOW, years: [2004], leagues: ['mls'] });
+  assert.match(md, /known gap: ESPN has no 2004 MLS Cup/);
+  assert.match(md, /Seasons that need attention \(no games, or not exactly one champion\): 0/);
 });
