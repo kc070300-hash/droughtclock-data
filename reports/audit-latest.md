@@ -1,17 +1,17 @@
 # Audit report
 
-Generated Dec 20, 2026, 8:47:57 PM ET. Seasons replayed: 1996-2026. Leagues: wnba, mls, nwsl. Playoff games found: 920.
+Generated Dec 20, 2026, 9:00:29 PM ET. Seasons replayed: 1996-2026. Leagues: wnba, mls, nwsl. Playoff games found: 920.
 
 **How to read this:** where ESPN's game clock is available, your minute is checked against the game's real end (a match is within 6 minutes).
 Where it is not, the check falls back to an estimate (start time + typical game length) and only catches wrong games or days.
 
 ## Summary
-- Matching values: 39 (0 of them verified to the minute against ESPN's game clock)
-- ESPN game clock found for 75 of 110 games (68%). This is also how precisely the live updater will time game endings.
+- Matching values: 41 (0 of them verified to the minute against ESPN's game clock)
+- ESPN game clock found for 71 of 108 games (66%). This is also how precisely the live updater will time game endings.
 - Site disagrees with the feed: 0
-- Site is missing a value the feed has: 144
+- Site is missing a value the feed has: 142
 - Site is newer than the estimate, can't verify (usually fine, e.g. long extra-inning or overtime games): 0
-- Seasons that need attention (no games, or not exactly one champion): 22
+- Seasons that need attention (no games, or not exactly one champion): 15
 - ESPN teams that could not be matched to your teams during replay: 7
 - Days that could not be fetched: 0
 
@@ -85,13 +85,13 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2005 | 33 (type 1414: 1, type 1415: 21, type 1416: 4, type 1417: 1, type 1418: 4, type 1419: 1, type 1420: 1) | 11 | LA Galaxy |
 | 2006 | 23 (type 1421: 12, type 1423: 4, type 1424: 4, type 1425: 1, type 1426: 1, type 1427: 1) | 11 | ⚠ games found but no champion detected |
 | 2007 | 32 (type 1428: 21, type 1433: 1, type 1602: 10) | 11 | Houston Dynamo FC |
-| 2008 | 40 (type 1742: 29, type 2130: 8, type 2131: 2, type 2136: 1) | 11 | ⚠ 4 champions detected: Columbus Crew, Red Bull New York, Red Bull New York, Columbus Crew |
+| 2008 | 40 (type 1742: 29, type 2130: 8, type 2131: 2, type 2136: 1) | 11 | Columbus Crew |
 | 2009 | 37 (type 2184: 1, type 2186: 26, type 2187: 8, type 2188: 2) | 11 | Real Salt Lake |
-| 2010 | 45 (type 2913: 1, type 2915: 34, type 2916: 8, type 2917: 2) | 11 | ⚠ 3 champions detected: San Jose Earthquakes, Colorado Rapids, FC Dallas |
-| 2011 | 47 (type 3239: 1, type 3241: 34, type 3242: 8, type 3243: 2, type 3270: 2) | 13 | ⚠ 5 champions detected: Red Bull New York, Colorado Rapids, Houston Dynamo FC, LA Galaxy, LA Galaxy |
-| 2012 | 46 (type 3854: 1, type 3856: 31, type 3857: 4, type 3858: 2, type 3859: 1, type 3924: 1, type 3925: 4, type 3926: 2) | 15 | ⚠ 3 champions detected: Houston Dynamo FC, Houston Dynamo FC, LA Galaxy |
-| 2013 | 51 (type 4375: 1, type 4377: 36, type 4378: 4, type 4379: 2, type 4380: 1, type 4381: 3, type 4382: 2, type 4383: 2) | 15 | ⚠ 4 champions detected: Houston Dynamo FC, Houston Dynamo FC, Sporting Kansas City, Sporting Kansas City |
-| 2014 | 55 (type 5010: 1, type 5012: 40, type 5013: 4, type 5014: 2, type 5016: 2, type 5017: 4, type 5018: 2) | 15 | ⚠ 2 champions detected: Red Bull New York, LA Galaxy |
+| 2010 | 45 (type 2913: 1, type 2915: 34, type 2916: 8, type 2917: 2) | 11 | Colorado Rapids |
+| 2011 | 47 (type 3239: 1, type 3241: 34, type 3242: 8, type 3243: 2, type 3270: 2) | 13 | LA Galaxy |
+| 2012 | 46 (type 3854: 1, type 3856: 31, type 3857: 4, type 3858: 2, type 3859: 1, type 3924: 1, type 3925: 4, type 3926: 2) | 15 | LA Galaxy |
+| 2013 | 51 (type 4375: 1, type 4377: 36, type 4378: 4, type 4379: 2, type 4380: 1, type 4381: 3, type 4382: 2, type 4383: 2) | 15 | Sporting Kansas City |
+| 2014 | 55 (type 5010: 1, type 5012: 40, type 5013: 4, type 5014: 2, type 5016: 2, type 5017: 4, type 5018: 2) | 15 | LA Galaxy |
 | 2015 | 53 (type 6127: 1, type 6129: 36, type 6130: 4, type 6131: 2, type 6132: 2, type 6133: 2, type 6134: 4, type 6135: 2) | 17 | Portland Timbers |
 | 2016 | 50 (type 6719: 1, type 6721: 33, type 6722: 4, type 6723: 2, type 6724: 2, type 6725: 2, type 6726: 4, type 6727: 2) | 17 | Seattle Sounders FC |
 | 2017 | 45 (type 7285: 1, type 7287: 28, type 7288: 4, type 7289: 2, type 7290: 2, type 7291: 2, type 7292: 4, type 7293: 2) | 17 | Toronto FC |
@@ -110,6 +110,12 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 |---|---|---|---|---|
 | 2004 | Oct 31, 2004 | Columbus Crew vs New England Revolution | draw / no | New England Revolution at Columbus Crew ; NE @ CLB ; eastern-conference-semi-finals |
 | 2006 | Nov 12, 2006 | New England Revolution vs Houston Dynamo FC | draw / no | Houston Dynamo FC at New England Revolution ; HOU @ NE ; final |
+
+**Games flagged as the title game in seasons with more than one champion** (shows which rule misfired):
+| Year | Date | Game (score) | ESPN season label | Winner |
+|---|---|---|---|---|
+| 2022 | Oct 15, 2022 | LA Galaxy 1-0 Nashville SC | western-conference-playoffs---first-round | la |
+| 2022 | Nov 05, 2022 | LAFC 3-3 Philadelphia Union | mls-cup | lafc |
 
 **Latest games in each window that were NOT counted** (if the title game is here, that is the bug):
 | Year | Date | Game | Why not counted | ESPN labels |
@@ -133,7 +139,7 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | 2013 | 5 (type 4611: 2, type 4612: 2, type 4613: 1) | 3 | ⚠ games found but no champion detected |
 | 2014 | 4 (type 5713: 1, type 5714: 2, type 5715: 1) | 3 | FC Kansas City |
 | 2015 | 17 (type 6298: 2, type 6299: 1, type 6300: 14) | 3 | FC Kansas City |
-| 2016 | 29 (type 6797: 2, type 6798: 1, type 6799: 26) | 3 | ⚠ games found but no champion detected |
+| 2016 | 29 (type 6797: 2, type 6798: 1, type 6799: 26) | 3 | North Carolina Courage |
 | 2017 | 36 (type 7408: 2, type 7409: 1, type 7410: 33) | 3 | Portland Thorns FC |
 | 2018 | 21 (type 8070: 2, type 8071: 1, type 8072: 18) | 3 | North Carolina Courage |
 | 2019 | 38 (type 8758: 1, type 8759: 35, type 8760: 2) | 3 | North Carolina Courage |
@@ -149,7 +155,6 @@ Where it is not, the check falls back to an estimate (start time + typical game 
 | Year | Date | Game | Winner / clinched | ESPN labels |
 |---|---|---|---|---|
 | 2013 | Aug 31, 2013 | North Carolina Courage vs Portland Thorns FC | draw / no | Portland Thorns FC at North Carolina Courage ; POR @ NC ; finals |
-| 2016 | Oct 09, 2016 | Washington Spirit vs North Carolina Courage | draw / no | North Carolina Courage at Washington Spirit ; NC @ WAS ; finals ; North Carolina Courage win 3-2 on penalties ; North Carolina Courage win 3-2 on penalties |
 
 **Latest games in each window that were NOT counted** (if the title game is here, that is the bug):
 | Year | Date | Game | Why not counted | ESPN labels |
@@ -225,7 +230,7 @@ _None._
 | MLS | Charlotte FC | lastAppearance | (none) | Dec 12, 2026, 8:39:41 PM ET | Charlotte FC at New England Revolution (2026-12-12) |
 | MLS | Chicago Fire FC | lastSeriesWin | (none) | Oct 22, 2025, 10:39:29 PM ET | Orlando City SC at Chicago Fire FC (2025-10-23) |
 | MLS | Chicago Fire FC | lastAppearance | (none) | Nov 28, 2026, 2:38:09 PM ET | CLT win series 2-0 (2026-11-28) |
-| MLS | Colorado Rapids | lastChampionship | (none) | Oct 28, 2011, 12:01:52 AM ET | Columbus Crew at Colorado Rapids (2011-10-28) |
+| MLS | Colorado Rapids | lastChampionship | (none) | estimate only: Nov 21, 2010, 10:25:00 PM ET | FC Dallas at Colorado Rapids (2010-11-22) |
 | MLS | Colorado Rapids | lastSeriesWin | (none) | Nov 06, 2016, 4:49:30 PM ET | 2nd Leg - Tied on aggregate - Colorado Rapids advance 3-1 on penalties (2016-11-06) |
 | MLS | Colorado Rapids | lastAppearance | (none) | estimate only: Nov 01, 2024, 11:25:00 PM ET | LA win series 2-0 (2024-11-02) |
 | MLS | Columbus Crew | lastChampionship | (none) | estimate only: Dec 09, 2023, 5:55:00 PM ET | LAFC at Columbus Crew (2023-12-09) |
@@ -235,10 +240,9 @@ _None._
 | MLS | D.C. United | lastAppearance | (none) | estimate only: Oct 19, 2019, 7:55:00 PM ET | D.C. United at Toronto FC (2019-10-19) |
 | MLS | FC Cincinnati | lastSeriesWin | (none) | Nov 28, 2026, 8:41:38 PM ET | CIN win series 2-0 (2026-11-28) |
 | MLS | FC Cincinnati | lastAppearance | (none) | Dec 06, 2026, 2:05:49 PM ET | FC Cincinnati at Charlotte FC (2026-12-06) |
-| MLS | FC Dallas | lastChampionship | (none) | estimate only: Nov 21, 2010, 10:25:00 PM ET | FC Dallas at Colorado Rapids (2010-11-22) |
 | MLS | FC Dallas | lastSeriesWin | (none) | Nov 29, 2026, 1:09:02 AM ET | DAL win series 2-0 (2026-11-29) |
 | MLS | FC Dallas | lastAppearance | (none) | Dec 06, 2026, 5:55:31 PM ET | St. Louis CITY SC at FC Dallas (2026-12-06) |
-| MLS | Houston Dynamo FC | lastChampionship | (none) | Nov 06, 2013, 10:41:44 PM ET | 2nd Leg - Houston Dynamo FC advance 4-3 on aggregate (2013-11-07) |
+| MLS | Houston Dynamo FC | lastChampionship | (none) | estimate only: Nov 18, 2007, 1:55:00 PM ET | Houston Dynamo FC at New England Revolution (2007-11-18) |
 | MLS | Houston Dynamo FC | lastSeriesWin | (none) | estimate only: Nov 26, 2023, 8:55:00 PM ET | Sporting Kansas City at Houston Dynamo FC (2023-11-27) |
 | MLS | Houston Dynamo FC | lastAppearance | (none) | Dec 03, 2026, 12:19:05 AM ET | SJ win series 2-1 (2026-12-03) |
 | MLS | Inter Miami CF | lastChampionship | (none) | Dec 06, 2025, 4:45:14 PM ET | Vancouver Whitecaps at Inter Miami CF (2025-12-06) |
@@ -266,15 +270,14 @@ _None._
 | MLS | Portland Timbers | lastChampionship | (none) | Dec 06, 2015, 6:26:37 PM ET | Portland Timbers at Columbus Crew (2015-12-06) |
 | MLS | Portland Timbers | lastSeriesWin | (none) | Oct 23, 2025, 12:39:28 AM ET | Real Salt Lake at Portland Timbers (2025-10-23) |
 | MLS | Portland Timbers | lastAppearance | (none) | Nov 29, 2026, 1:09:02 AM ET | DAL win series 2-0 (2026-11-29) |
-| MLS | Real Salt Lake | lastChampionship | (none) | Nov 05, 2009, 10:19:53 PM ET | 2nd Leg - Real Salt Lake win 4-2 on aggregate (2009-11-06) |
+| MLS | Real Salt Lake | lastChampionship | (none) | Nov 22, 2009, 11:45:15 PM ET | LA Galaxy win 5-4 on penalties (2009-11-23) |
 | MLS | Real Salt Lake | lastSeriesWin | (none) | Nov 20, 2026, 12:26:37 AM ET | Real Salt Lake win 4-2 on penalties (2026-11-20) |
 | MLS | Real Salt Lake | lastAppearance | (none) | Nov 28, 2026, 12:25:17 AM ET | VAN win series 2-0 (2026-11-28) |
-| MLS | Red Bull New York | lastChampionship | (none) | Oct 30, 2014, 10:08:28 PM ET | Sporting Kansas City at Red Bull New York (2014-10-31) |
 | MLS | Red Bull New York | lastSeriesWin | (none) | estimate only: Nov 30, 2024, 9:25:00 PM ET | Red Bull New York at Orlando City SC (2024-12-01) |
 | MLS | Red Bull New York | lastAppearance | (none) | estimate only: Dec 07, 2024, 5:55:00 PM ET | Red Bull New York at LA Galaxy (2024-12-07) |
 | MLS | San Diego FC | lastSeriesWin | (none) | Nov 25, 2025, 12:08:56 AM ET | Minnesota United FC at San Diego FC (2025-11-25) |
 | MLS | San Diego FC | lastAppearance | (none) | Nov 29, 2025, 11:09:36 PM ET | Vancouver Whitecaps at San Diego FC (2025-11-30) |
-| MLS | San Jose Earthquakes | lastChampionship | (none) | Nov 04, 2010, 10:15:26 PM ET | 2nd Leg - San Jose Earthquakes win 3-2 on aggregate (2010-11-05) |
+| MLS | San Jose Earthquakes | lastChampionship | (none) | estimate only: Nov 23, 2003, 2:25:00 PM ET | San Jose Earthquakes at Chicago Fire FC (2003-11-23) |
 | MLS | San Jose Earthquakes | lastSeriesWin | (none) | Dec 03, 2026, 12:19:05 AM ET | SJ win series 2-1 (2026-12-03) |
 | MLS | San Jose Earthquakes | lastAppearance | (none) | Dec 06, 2026, 8:40:07 PM ET | San Jose Earthquakes at Vancouver Whitecaps (2026-12-06) |
 | MLS | Seattle Sounders FC | lastChampionship | (none) | estimate only: Nov 10, 2019, 4:55:00 PM ET | Toronto FC at Seattle Sounders FC (2019-11-10) |
