@@ -10114,20 +10114,7 @@
           "division": "Conference USA",
           "school": "Jacksonville State",
           "lastChampionship": null,
-          "lastAppearance": "2015-12-20T00:20:58Z",
-          "approx": [
-            "lastAppearance"
-          ],
-          "games": {
-            "lastAppearance": [
-              "400856849",
-              "2015-12-19",
-              "JVST",
-              62,
-              "SHSU",
-              10
-            ]
-          }
+          "lastAppearance": null
         },
         {
           "id": "ncaaf-jmu",
@@ -10567,17 +10554,7 @@
           "division": "Mountain West Conference",
           "school": "North Dakota State",
           "lastChampionship": null,
-          "lastAppearance": "2016-12-17T05:29:01Z",
-          "games": {
-            "lastAppearance": [
-              "400928522",
-              "2016-12-16",
-              "NDSU",
-              17,
-              "JMU",
-              27
-            ]
-          }
+          "lastAppearance": null
         },
         {
           "id": "ncaaf-unt",
@@ -11379,20 +11356,7 @@
           "division": "Conference USA",
           "school": "Sam Houston",
           "lastChampionship": null,
-          "lastAppearance": "2015-12-20T00:20:58Z",
-          "approx": [
-            "lastAppearance"
-          ],
-          "games": {
-            "lastAppearance": [
-              "400856849",
-              "2015-12-19",
-              "JVST",
-              62,
-              "SHSU",
-              10
-            ]
-          }
+          "lastAppearance": null
         },
         {
           "id": "ncaaf-tol",
