@@ -15,6 +15,7 @@ export function applyManualDate(db, { league, team, field, date, approx = false,
   const after = clear ? null : etWallToIso(date, rng);
   if (after && Date.parse(after) > nowMs) throw new Error('That date is in the future');
   t[d.field] = after;
+  if (t.games) { delete t.games[d.field]; if (!Object.keys(t.games).length) delete t.games; }     // the old game no longer explains this date
   const ap = new Set(t.approx || []);
   if (approx && after) ap.add(d.field); else ap.delete(d.field);
   if (ap.size) t.approx = [...ap]; else delete t.approx;

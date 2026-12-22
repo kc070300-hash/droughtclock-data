@@ -186,6 +186,37 @@ Two clocks per program: **last national championship** and **last NCAA Tournamen
    A handful of programs differ between ESPN and the NCAA list because ESPN lacks a few games (the 2002-2008 play-in games and two 2017 First Four games): the NCAA list is right for those and is applied.
 4. Look at it with `ncaab.html?showsoon=1`, then **Sync teams** with status `live`.
 
+## College football (NCAAF)
+
+Two clocks per FBS program: **last national championship** and **last College Football Playoff appearance**.
+
+- **Titles** are the national champions the NCAA recognizes (`data/history/ncaaf-champions.json`, 1869 on; years with several champions give every one of them a title; USC's vacated 2004 title is left out). Football title games in the BCS and CFP years get their real end time from ESPN; older titles are dated by estimate (December of the season before 1968, early January after).
+- **Playoff appearances** count only College Football Playoff games (2014 on, including the 12-team format from December 2024). Ordinary bowl games do not count. The BCS title game (2006-2013) gives the winner a title but is not a playoff appearance.
+- The football page shows the **season** (the 2025 champion, crowned in January 2026, shows 2025).
+- The 5-minute updater only watches football from 14 December to 31 January.
+- Steps: deploy the site, then Actions -> **Sync teams** (`ncaaf`, status `soon`), then **Audit / backfill** (`ncaaf`, from 2002, apply + allow estimates), preview at `/ncaaf.html?showsoon=1`, then Sync teams again with status `live`.
+
+## Probing several new sports at once
+
+Actions -> **Probe ESPN** with `espn` = `college` and `dates` = `auto` runs the nine college sports and the NRL in one go and writes one report (`reports/probe-latest.md`). `college:softball` (or any part of a sport's name) runs just that one.
+
+---
+
+## Box scores on the team pages
+
+Every time a clock is set, the updater also saves the game that set it: `team.games.<clock> = [ESPN game id, date (US Eastern), home team, home score, away team, away score]` (plus the shootout score for a penalty shootout). The team page shows a small button next to the clock's title; hovering (or tapping on a phone) shows the final score and date, and a **Box score** link:
+
+- NFL -> Pro-Football-Reference, NBA -> Basketball-Reference, NHL -> Hockey-Reference, MLB -> Baseball-Reference (built from the date and the home team's code), with an "or on ESPN" link underneath.
+- Every other league -> ESPN's box score page.
+
+From now on the live updater adds this by itself. For clocks that were set earlier, run **Audit / backfill** with *apply* on: it replays the seasons and saves the game wherever the stored date is that game's end ("Box-score links saved for N dates" in the report). Dates from the saved lists (old titles) have no game, so they show no button. A date set by hand removes its game record, because the old game no longer explains the date.
+
+## Charts page (`/charts.html`)
+
+A page that plots every team of the chosen leagues: a **timeline** (dots, rows by league, or by division when one league is chosen; time runs left to right, as years ago or calendar years) and **ranked bars**. Filters: league presets (4 US sports, all US pro, World Soccer, College, ALL) or any combination of leagues, and the clock (championship, playoff series win, playoff appearance) where the league has it. It reads the same data file, so new leagues appear on their own once they are live.
+
+---
+
 ## Updating the code: how to be sure it landed
 
 Every sync and audit report starts with **"code version N"**. After uploading an update, run *Sync teams* (any league) and look at that line in `reports/sync-latest.md`: if it shows the version from the update's name, the new code is running.

@@ -5,7 +5,7 @@
 // from the estimate (flagged in the data as "approx" so the site can say the time of day is an estimate).
 import { LEAGUES, windowsFor, VERSION } from './config.mjs';
 import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList } from './espn.mjs';
-import { evaluateGame, applyResult, indexTeams, resolveTeam, crossGroup, norm } from './engine.mjs';
+import { evaluateGame, applyResult, gameInfo, indexTeams, resolveTeam, crossGroup, norm } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
 const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance'];
@@ -25,7 +25,7 @@ async function pool(items, n, fn) {
 
 export async function runAudit({ db, fetchJson, years, nowMs, apply = false, minGapMin = 0, allowEstimates = false, leagues = null, appearanceLists = {}, log = () => {} }) {
   const report = { mismatches: [], missing: [], newerOnSite: [], ok: 0, okVerified: 0, unknownTeams: new Set(), unreachable: [], games: 0,
-                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [], coverage: {}, headlines: {}, estimatedFilled: 0, appearanceCheck: {} };
+                   clockFound: 0, clockTried: 0, teamCheck: [], skippedApply: [], leftForReview: [], coverage: {}, headlines: {}, estimatedFilled: 0, appearanceCheck: {}, gamesLinked: 0 };
   const replayed = {};
   const gameByTeamField = {};
   const windowStart = {};
@@ -206,6 +206,19 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
       }
     }
   }
+  // 6) Box scores: remember which game set each value (final score, date, ESPN game id) wherever the stored date really is that game's end
+  if (apply) {
+    for (const [tf, g] of Object.entries(gameByTeamField)) {
+      const [teamId, field] = tf.split(':');
+      const team = teamById.get(teamId);
+      const info = gameInfo(g);
+      if (!team || !team[field] || !info) continue;
+      const ref = ends.get(`${g.league}:${g.id}`)?.endMs ?? (Date.parse(g.startsAt) + LEAGUES[g.league].typicalMinutes * MIN);
+      if (Math.abs(Date.parse(team[field]) - ref) > 12 * 60 * MIN) continue;      // the stored date belongs to some other game (a newer one, or a saved-list estimate)
+      if (team.games?.[field]?.join() === info.join()) continue;
+      (team.games ||= {})[field] = info; report.gamesLinked++;
+    }
+  }
   return { report, applied };
 }
 
@@ -345,5 +358,5 @@ ${report.unknownTeams.size ? [...report.unknownTeams].map(x => '- ' + x).join('\
 ## Fetch problems
 ${report.unreachable.length ? report.unreachable.slice(0, 40).map(x => '- ' + x).join('\n') : '_None._'}
 
-${applied.length ? `## Changes applied (${applied.length}${report.estimatedFilled ? `, ${report.estimatedFilled} with an ESTIMATED time of day` : ''})\n` + applied.slice(0, 400).map(a => `- ${a.team} ${a.field}: ${formatET(a.site)} -> ${formatET(a.newValue)}${a.approx ? ' (estimated time of day)' : ''}`).join('\n') + '\n' : ''}${report.leftForReview.length ? '\n## Left alone because the gap is small (could be either source)\n' + report.leftForReview.map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)} vs ESPN ${formatET(a.precise || a.feed)} (${a.gapMin} min apart)`).join('\n') + '\n' : ''}${report.skippedApply.length ? '\n## Not changed because ESPN has no game clock for them (re-run with estimates allowed, or fix by hand)\n' + report.skippedApply.slice(0, 200).map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)}; estimate ${formatET(a.feed)}`).join('\n') + '\n' : ''}`;
+${report.gamesLinked ? `Box-score links saved for ${report.gamesLinked} dates (the final score and the game, for the team page).\n\n` : ''}${applied.length ? `## Changes applied (${applied.length}${report.estimatedFilled ? `, ${report.estimatedFilled} with an ESTIMATED time of day` : ''})\n` + applied.slice(0, 400).map(a => `- ${a.team} ${a.field}: ${formatET(a.site)} -> ${formatET(a.newValue)}${a.approx ? ' (estimated time of day)' : ''}`).join('\n') + '\n' : ''}${report.leftForReview.length ? '\n## Left alone because the gap is small (could be either source)\n' + report.leftForReview.map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)} vs ESPN ${formatET(a.precise || a.feed)} (${a.gapMin} min apart)`).join('\n') + '\n' : ''}${report.skippedApply.length ? '\n## Not changed because ESPN has no game clock for them (re-run with estimates allowed, or fix by hand)\n' + report.skippedApply.slice(0, 200).map(a => `- ${a.team} ${a.field}: site ${formatET(a.site)}; estimate ${formatET(a.feed)}`).join('\n') + '\n' : ''}`;
 }

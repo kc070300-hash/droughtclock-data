@@ -3,6 +3,7 @@
 //   node src/run.mjs sync-teams [--league wnba,mls,nwsl] [--status live|soon]
 //   node src/run.mjs build-titles [--league epl,laliga,bundesliga,seriea,ligue1] [--from 1994]
 //   node src/run.mjs probe --espn basketball/mens-college-basketball --dates 20260406,20260319
+//   node src/run.mjs probe --espn college            (every college sport in one report; college:softball for just one)
 //   node src/run.mjs set --league mls --team "D.C. United" --field championship --date "2004-11-14 17:30" [--approx] [--clear]
 //   node src/run.mjs audit [--league mls,wnba] [--from 1996 | --years 2025,2026] [--apply [--min-gap MINUTES] [--allow-estimates]]
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { runSync } from './sync.mjs';
 import { validateDb } from './validate.mjs';
 import { applyManualDate } from './manual.mjs';
 import { buildTitleHistory } from './tables.mjs';
-import { runProbe } from './probe.mjs';
+import { runProbe, runProbeCollege } from './probe.mjs';
 import { applyTitles, applySeed, championSeed, applyLastYear, lastYearSeed } from './titles.mjs';
 import { parseStandings, detectClinch } from './tablelive.mjs';
 import { standingsUrl } from './espn.mjs';
@@ -59,7 +60,7 @@ function runSeeds(db, lk) {
   for (const sd of [].concat(cfg.seed)) {
     try {
       const json = read(`../data/history/${sd.file}`);
-      const r = sd.kind === 'lastYear' ? applyLastYear(db, lk, lastYearSeed(json), sd.field, cfg.schoolAliases || {}, json.through) : applySeed(db, lk, championSeed(json), sd.field);
+      const r = sd.kind === 'lastYear' ? applyLastYear(db, lk, lastYearSeed(json), sd.field, cfg.schoolAliases || {}, json.through) : applySeed(db, lk, championSeed(json), sd.field, cfg.schoolAliases || {});
       lines.push(`${lk}: ${r.changes.length} program(s) updated from ${sd.file}` + (r.unmatched.length ? `; NOT matched to a team (check the spelling): ${r.unmatched.join(', ')}` : ''));
     } catch (e) { lines.push(`${lk}: could not read ${sd.file} (${e.message})`); }
   }
@@ -112,7 +113,8 @@ if (cmd === 'update') {
   fs.writeFileSync(new URL('../reports/sync-latest.md', import.meta.url), md);
   console.log(md);
 } else if (cmd === 'probe') {
-  const lines = await runProbe({ fetchJson, espn: opt('--espn'), dates: list(opt('--dates')) });
+  const espn = opt('--espn') || '';
+  const lines = /^college(:|$)/i.test(espn) ? await runProbeCollege({ fetchJson, only: espn.split(':')[1] || null }) : await runProbe({ fetchJson, espn, dates: list(opt('--dates')) });
   fs.mkdirSync(new URL('../reports/', import.meta.url), { recursive: true });
   fs.writeFileSync(new URL('../reports/probe-latest.md', import.meta.url), lines.join('\n') + '\n');
   console.log(lines.join('\n'));

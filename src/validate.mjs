@@ -13,6 +13,10 @@ export function validateDb(db, nowMs = Date.now()) {
         if (v !== null && !ISO.test(v)) throw new Error(`Bad date for ${lk} ${t.name} ${f}: ${v}`);
         if (v && Date.parse(v) > nowMs + 10 * 60000) throw new Error(`Future date for ${lk} ${t.name} ${f}: ${v}`);
       }
+      if (t.games !== undefined) {
+        if (!t.games || typeof t.games !== 'object' || Array.isArray(t.games)) throw new Error(`${lk} ${t.name}: "games" must be an object`);
+        for (const [f, g] of Object.entries(t.games)) if (!Array.isArray(g) || g.length < 6 || !/^\d{4}-\d{2}-\d{2}$/.test(g[1])) throw new Error(`${lk} ${t.name}: "games.${f}" is not a game record`);
+      }
       if (t.approx !== undefined && !Array.isArray(t.approx)) throw new Error(`${lk} ${t.name}: "approx" must be a list`);
     }
   }

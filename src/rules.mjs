@@ -7,7 +7,7 @@
 // To add a new kind of drought later: add a rule here, add the field to data/droughts.json,
 // and add its label to that league's "droughts" list. Nothing else changes.
 export const RULES = [
-  { field: 'lastAppearance',   teams: r => r.teams },                                          // any playoff game, win, lose or draw
+  { field: 'lastAppearance',   teams: r => (r.appearance === false ? [] : r.teams) },                                          // any playoff game, win, lose or draw
   { field: 'lastSeriesWin',    teams: r => (r.clinched && r.winner ? [r.winner] : []) },       // NFL: any playoff win; soccer: advancing
   { field: 'lastChampionship', teams: r => (r.champion && r.winner ? [r.winner] : []) },
 ];

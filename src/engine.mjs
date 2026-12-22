@@ -1,6 +1,6 @@
 import { LEAGUES, SAME_GAME_WINDOW_MIN } from './config.mjs';
 import { RULES } from './rules.mjs';
-import { MIN, stampWithSeconds } from './time.mjs';
+import { MIN, stampWithSeconds, etDate } from './time.mjs';
 
 export const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -97,7 +97,20 @@ export function evaluateGame(game, state, opts = {}) {
     const school = cfg.vacatedTitles[new Date(game.startsAt).getUTCFullYear()];
     if (school && norm(winner.name).startsWith(norm(school))) champion = false;
   }
-  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion };
+  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion, appearance: game.isAppearance !== false };
+}
+
+// The record kept for the game that last set a clock, so the team page can show the final score and link the box score:
+//   team.games[field] = [espnGameId, "YYYY-MM-DD" (US Eastern date the game started), homeAbbr, homeScore, awayAbbr, awayScore]
+// A game that went to a penalty shootout adds the shootout score (home, away) at the end.
+export function gameInfo(game) {
+  const t = game.teams || [];
+  const home = t.find(x => x.home) || t[0], away = t.find(x => x !== home) || t[1];
+  if (!home || !away || !game.id) return null;
+  const d = etDate(Date.parse(game.startsAt));
+  const info = [String(game.id), `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, home.abbr.toUpperCase(), home.score, away.abbr.toUpperCase(), away.score];
+  if (home.shootout != null && away.shootout != null && Number.isFinite(home.shootout)) info.push(home.shootout, away.shootout);
+  return info.every(x => x === 0 || x) ? info : null;
 }
 
 // Apply one game's result to the data. Only ever moves a date FORWARD.
@@ -124,6 +137,7 @@ export function applyResult(db, teamIdx, game, result, endMs, { rng, nowMs }) {
       if (cur !== null && Date.parse(at) - cur < SAME_GAME_WINDOW_MIN * MIN) continue; // not newer (or same game)
       changes.push({ league: game.league, teamId: team.id, team: team.name, field: rule.field, from: team[rule.field], to: at, gameId: game.id, headline: game.headline });
       team[rule.field] = at;
+      const info = gameInfo(game); if (info) (team.games ||= {})[rule.field] = info; else if (team.games) delete team.games[rule.field];
       if (team.approx) { team.approx = team.approx.filter(f => f !== rule.field); if (!team.approx.length) delete team.approx; }   // a live result carries a real end time
     }
   }

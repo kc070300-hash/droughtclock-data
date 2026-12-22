@@ -168,10 +168,42 @@ export const LEAGUES = {
       ],
     },
   },
+
+  // ---------------- College: football (FBS programs; two clocks: last national championship, last College Football Playoff appearance) ----------------
+  // Titles: the champions the NCAA recognizes (data/history/ncaaf-champions.json); the title game's real end time comes from ESPN for the BCS/CFP years.
+  // Playoff appearances: only College Football Playoff games (2014 on) count. Bowl games and the BCS title game (2006-2013, a title but not a playoff) do not.
+  ncaaf: {
+    name: 'NCAA Football (FBS)', espn: 'football/college-football', scoreboardQuery: 'groups=80', teamsQuery: 'groups=80', standingsQuery: 'group=80',
+    format: 'single', defaultBestOf: null,
+    labelOnly: true,                                     // every bowl is "postseason" on ESPN: only games whose label names the playoff or the national championship count
+    tournamentLabel: /college football playoff|\bcfp\b|\bbcs\b.*national championship|bowl championship series.*championship|national championship game/i,
+    appearanceLabel: /college football playoff|\bcfp\b/i,
+    finalRound: /national championship(?!s)/i,
+    exclude: /\bfcs\b|women|celebration|all-?star|hall of fame|bowl subdivision championship/i,
+    typicalMinutes: 200, minMinutes: 120, maxMinutes: 330, firstSeason: 1998, noPlayoffYears: [],
+    windows: [['01-01', '01-31'], ['12-14', '12-31']],
+    // Before the 12-team playoff (December 2024) the title games and semifinals were all in January
+    windowsByYear: Object.fromEntries(Array.from({ length: 26 }, (_, i) => [1998 + i, [['01-01', '01-31']]])),
+    // games per calendar year: 1 BCS title game to 2014; 3 (two semifinals + final) 2015-2023; 4 first-round + 3 in January 2024; then 4 + 7 from December 2025
+    expectedGames: y => (y >= 1999 && y <= 2014 ? 1 : y >= 2015 && y <= 2023 ? 3 : y === 2024 ? 7 : y === 2025 ? 11 : y >= 2026 ? 7 : null), expectedTolerance: 0,
+    vacatedTitles: { 2005: 'USC' },                        // USC's 2004 BCS title (played January 2005) was vacated
+    partialCoverageThrough: 2001, partialNote: 'ESPN may not label the older BCS title games; those title dates come from the saved list',
+    liveOnlyInWindows: true,
+    schoolAliases: { 'Miami (FL)': ['Miami'], 'Pittsburgh': ['Pitt'] },
+    seed: [{ file: 'ncaaf-champions.json', field: 'lastChampionship', kind: 'champions' }],
+    meta: {
+      name: 'College Football', short: 'NCAAF', group: 'college', layout: 'table', seasonYear: true,
+      intro: 'Every FBS program, ranked by how long it has been. Titles are the national champions the NCAA recognizes; playoff appearances count from the first College Football Playoff (2014).',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last National Championship',        clockLabel: 'Since Last National Championship',       thresholds: [1825, 7300, 14600], featuredYears: 10, short: 'Championship' },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '🏈', label: 'Last Playoff Appearance',           clockLabel: 'Since Last College Football Playoff Appearance', thresholds: [365, 1095, 3650], featuredYears: 5, short: 'Playoff' },
+      ],
+    },
+  },
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 15;
+export const VERSION = 17;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

@@ -3,9 +3,9 @@
 import { LEAGUES, ESPN_BASE, ESPN_V2 } from './config.mjs';
 
 export const scoreboardUrl = (league, yyyymmdd) => `${ESPN_BASE}/${LEAGUES[league].espn}/scoreboard?dates=${yyyymmdd}${LEAGUES[league].scoreboardQuery ? '&' + LEAGUES[league].scoreboardQuery : ''}&limit=300`;
-export const teamsUrlFor = path => `${ESPN_BASE}/${path}/teams?limit=500`;     // college basketball alone has 365 teams
-export const teamsUrl = league => teamsUrlFor(LEAGUES[league].espn);
-export const standingsUrl = league => `${ESPN_V2}/${LEAGUES[league].espn}/standings`;
+export const teamsUrlFor = (path, query) => `${ESPN_BASE}/${path}/teams?limit=500${query ? '&' + query : ''}`;     // college basketball alone has 365 teams
+export const teamsUrl = league => teamsUrlFor(LEAGUES[league].espn, LEAGUES[league].teamsQuery);
+export const standingsUrl = (league, query) => `${ESPN_V2}/${LEAGUES[league].espn}/standings${query ? '?' + query : ''}`;
 export const summaryUrl = (league, id) => `${ESPN_BASE}/${LEAGUES[league].espn}/summary?event=${id}`;
 
 const norm1 = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -22,6 +22,7 @@ function namedWinner(labels) {
 // College basketball: season type 3 also holds the NIT, the CBI, the Crown ...; only the NCAA Tournament (ESPN tournament id 22) is a playoff game for us.
 // Older seasons have no tournament id: then the round labels decide.
 function onlyTournament(cfg, tournamentId, labels, isPost) {
+  if (cfg.labelOnly) return isPost && cfg.tournamentLabel.test(labels.join(' | '));     // college football: every bowl is "postseason"; only the playoff / title games count, by their label
   if (!cfg.tournamentIds) return isPost;
   if (cfg.tournamentIds.includes(tournamentId)) return true;                       // ESPN's own tournament id is conclusive, whatever the season type says
   return isPost && tournamentId === '' && cfg.tournamentLabel.test(labels.join(' | '));
@@ -54,6 +55,7 @@ export function normalizeEvent(league, ev) {
     abbr: String(c.team?.abbreviation || '').toLowerCase(),
     name: String(c.team?.displayName || c.team?.name || ''),
     score: Number(c.score),
+    home: c.homeAway === 'home',
     winner: c.winner === true,
     shootout: c.shootoutScore != null ? Number(c.shootoutScore) : null,
     advance: c.advance === true,                                   // soccer: the team that goes through a two-legged tie
@@ -113,6 +115,7 @@ export function normalizeEvent(league, ev) {
     playIn: seasonType === 5 || /play-?in/i.test(text),
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
+    isAppearance: !cfg.appearanceLabel || cfg.appearanceLabel.test(labels.join(' | ')),    // college football: a BCS title game wins the title but is not a playoff appearance
     isFinalRound: [text, ...labels].some(l => cfg.finalRound.test(l)) || !!(cfg.finalSlug && cfg.finalSlug.test(slug)),
     leg,
     teams,
@@ -182,9 +185,9 @@ export async function lookupEndTime(fetchJson, game, nowMs) {
 }
 
 // Every team ESPN lists for a league: [{ abbr, name, id, logo }]. Used by the audit and by "Sync teams".
-export async function fetchTeamList(fetchJson, league) { return fetchTeamListFor(fetchJson, LEAGUES[league].espn); }
-export async function fetchTeamListFor(fetchJson, espnPath) {
-  const json = await fetchJson(teamsUrlFor(espnPath));
+export async function fetchTeamList(fetchJson, league) { return fetchTeamListFor(fetchJson, LEAGUES[league].espn, LEAGUES[league].teamsQuery); }
+export async function fetchTeamListFor(fetchJson, espnPath, query) {
+  const json = await fetchJson(teamsUrlFor(espnPath, query));
   const teams = json?.sports?.[0]?.leagues?.[0]?.teams || [];
   return teams.map(t => ({
     abbr: String(t.team?.abbreviation || '').toLowerCase(),
@@ -198,8 +201,7 @@ export async function fetchTeamListFor(fetchJson, espnPath) {
 // Which conference/division each team is in: Map(teamId -> "Eastern Conference"). Best effort; empty if ESPN has none.
 export async function fetchGroups(fetchJson, league) {
   const out = new Map();
-  try {
-    const json = await fetchJson(standingsUrl(league));
+  const walkInto = json => {
     (function walk(node, group) {
       if (!node || typeof node !== 'object') return;
       const kids = Array.isArray(node.children) ? node.children : [];
@@ -207,6 +209,12 @@ export async function fetchGroups(fetchJson, league) {
       const entries = node.standings?.entries;
       if (Array.isArray(entries) && group) entries.forEach(e => out.set(String(e.team?.id), group));
     })(json, null);
-  } catch { /* conferences are a nice-to-have */ }
+  };
+  // some sports need a filter to list conferences (college football: group=80); try that first, then the plain address
+  for (const q of [LEAGUES[league].standingsQuery, null]) {
+    if (q === undefined) continue;
+    try { walkInto(await fetchJson(standingsUrl(league, q))); } catch { /* conferences are a nice-to-have */ }
+    if (out.size) break;
+  }
   return out;
 }

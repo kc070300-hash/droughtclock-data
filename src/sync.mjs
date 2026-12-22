@@ -27,7 +27,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const groups = await fetchGroups(fetchJson, lk);
 
     const created = !db.leagues[lk];
-    const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}) });
+    const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}), ...(cfg.meta.seasonYear ? { seasonYear: true } : {}) });
     if (!L.droughts || !L.droughts.length) L.droughts = cfg.meta.droughts.map(d => ({ ...d }));
     L.teams ||= [];
     const fields = L.droughts.map(d => d.field);
