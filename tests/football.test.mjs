@@ -211,3 +211,27 @@ test('Labels: every ESPN name seen in the audit for the playoff years counts, an
   assert.equal(norm('Allstate Sugar Bowl - CFP Semifinal').isAppearance, true);
   assert.equal(norm('Rose Bowl Game Presented by Northwestern Mutual - CFB Semifinal').isAppearance, true);    // ESPN wrote CFB, not CFP, for some years
 });
+test('FCS: the "NCAA Division I Football Championship" semifinals are not College Football Playoff games', () => {
+  assert.equal(countsAsPlayoffGame(norm('NCAA DIVISION I FOOTBALL CHAMPIONSHIP - SEMIFINAL')), false);
+  assert.equal(countsAsPlayoffGame(norm('NCAA Division I Football Championship - Semifinal')), false);
+  assert.equal(countsAsPlayoffGame(norm('Allstate Sugar Bowl - CFP Semifinal')), true);
+});
+test('Sync: wrong FCS playoff dates are cleared, and a program with no national title and no date is dropped', async () => {
+  const mk = (abbr, name, extra = {}) => ({ id: `ncaaf-${abbr}`, abbr, espnId: abbr, name, school: name, logo: 'z', division: 'x', lastChampionship: null, lastAppearance: null, ...extra });
+  const db = { leagues: { ncaaf: { name: 'x', short: 'NCAAF', group: 'college', layout: 'table', status: 'soon', droughts: LEAGUES.ncaaf.meta.droughts.map(d => ({ ...d })), teams: [
+    mk('jsu', 'Jacksonville State Gamecocks', { lastAppearance: '2015-12-19T19:20:58-05:00', approx: ['lastAppearance'] }),
+    mk('ndsu', 'North Dakota State Bison', { lastAppearance: '2016-12-17T00:29:01-05:00', games: { lastAppearance: ['1', '2016-12-16', 'A', 1, 'B', 2] } }),
+    mk('mia', 'Miami Hurricanes', { lastAppearance: '2026-12-20T00:09:00-05:00' }),
+    mk('chi', 'Chicago Maroons', { lastChampionship: '1913-12-01T00:00:00-05:00' })] } } };
+  const entries = (list) => list.map(([id, a, n]) => ({ team: { id, abbreviation: a, displayName: n, location: n } }));
+  const names = Array.from({ length: 110 }, (_, i) => [String(900 + i), `T${i}`, `Team ${i}`]);
+  const standings = { children: [{ name: 'SEC', standings: { entries: entries([['2390', 'MIA', 'Miami Hurricanes'], ['55', 'JSU', 'Jacksonville State Gamecocks'], ...names]) } }] };
+  const lines = await runSync({ db, fetchJson: async () => standings, leagues: ['ncaaf'] });
+  const L = db.leagues.ncaaf.teams;
+  assert.equal(L.find(t => t.abbr === 'jsu').lastAppearance, null);
+  assert.equal(L.find(t => t.abbr === 'jsu').approx, undefined);
+  assert.equal(L.find(t => t.abbr === 'ndsu'), undefined);
+  assert.ok(L.find(t => t.abbr === 'mia').lastAppearance);
+  assert.ok(L.find(t => t.abbr === 'chi'));
+  assert.match(JSON.stringify(lines), /2 wrong playoff date/);
+});

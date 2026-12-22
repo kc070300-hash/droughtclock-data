@@ -348,6 +348,8 @@ test('Probe: reports team counts, conferences, and per-day game counts, round la
   assert.match(md, /2 groups, 3 team rows: Big East Conference \(2\), SEC \(1\)/);
   assert.match(md, /20240408, tournament filter \(groups=100\)\*\*: 2 games, 2 finished; season type\(s\) 3; season slug\(s\) post-season; tournament id\(s\) 22; round labels: NCAA Men's Basketball Championship - National Championship \(2\)/);
   assert.match(md, /20240408, all Division I \(groups=50\): 0 games/);
+  const nf = (await runProbe({ fetchJson: async u => (u.includes('scoreboard') && !u.includes('groups=') ? { events: [ev('A at B', 3, 'post-season', 'Regional - Final', true)] } : u.includes('scoreboard') ? { events: [] } : { events: [] }), espn: 'x/y', dates: ['20240408'] })).join('\n');
+  assert.match(nf, /\*\*20240408, no filter\*\*: 1 games, 1 finished; season type\(s\) 3; .*round labels: Regional - Final/);       // details come from the first filter that returns games, not only the first filter/);
   const rng = (await runProbe({ fetchJson: async u => { if (!u.includes('dates=2024040')) throw new Error('HTTP 404'); return { events: [] }; }, espn: 'x/y', dates: ['20240407-20240409'], filters: [['f', '']] })).join('\n');
   assert.match(rng, /20240407, f: 0 games/); assert.match(rng, /20240409, f: 0 games/); assert.doesNotMatch(rng, /20240407-20240409/);       // a range is asked one day at a time
 });

@@ -40,16 +40,16 @@ export async function runProbe({ fetchJson, espn, dates, filters = null, teamQue
   out.push('', '## Scoreboards (one line per day and filter; ESPN refuses a range of days)');
   for (const spec of dates) {
     for (const d of expandDays(spec)) {
-      let n = 0;
+      let detailed = false;
       for (const [label, q] of (filters || [['tournament filter (groups=100)', 'groups=100'], ['all Division I (groups=50)', 'groups=50'], ['no filter', '']])) {
         const r = await get(`${ESPN_BASE}/${espn}/scoreboard?dates=${d}${q ? '&' + q : ''}&limit=400`);
-        n++;
         if (r.error) { out.push(`- ${d}, ${label}: FAILED (${r.error})`); continue; }
         const ev = r.json?.events || [];
         const comp = e => e.competitions?.[0] || {};
         if (!ev.length) { out.push(`- ${d}, ${label}: 0 games`); continue; }
         const done = ev.filter(e => (e.status?.type?.completed ?? comp(e).status?.type?.completed) === true).length;
-        if (n > 1) { out.push(`- ${d}, ${label}: ${ev.length} games, ${done} finished`); continue; }
+        if (detailed) { out.push(`- ${d}, ${label}: ${ev.length} games, ${done} finished`); continue; }
+        detailed = true;
         const heads = ev.flatMap(e => (comp(e).notes || []).map(n => n.headline || n.text));
         const first = ev[0];
         out.push(`- **${d}, ${label}**: ${ev.length} games, ${done} finished; season type(s) ${uniq(ev.map(e => e.season?.type)).join('/') || '?'}; season slug(s) ${uniq(ev.map(e => e.season?.slug)).join('/') || '?'}; tournament id(s) ${uniq(ev.map(e => comp(e).tournamentId)).join('/') || 'none'}` +
@@ -89,7 +89,8 @@ export const COLLEGE_SPORTS = [
 ];
 
 export async function runProbeCollege({ fetchJson, only = null }) {
-  const sports = COLLEGE_SPORTS.filter(s => !only || s.key === only || s.key.includes(only));
+  const wanted = only ? String(only).split(',').map(x => x.trim()).filter(Boolean) : [];
+  const sports = COLLEGE_SPORTS.filter(s => !wanted.length || wanted.some(w => s.key === w || s.key.includes(w)));
   const parts = await Promise.all(sports.map(async sp => {
     try {
       const lines = await runProbe({ fetchJson, espn: sp.espn, dates: sp.dates, filters: sp.filters,

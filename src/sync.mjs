@@ -69,9 +69,18 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       for (const f of fields) t[f] = null;
       L.teams.push(t); seen.add(t); added++;
     }
+    let retracted = 0;
+    for (const r of cfg.retract || []) {                    // dates an earlier version wrote by mistake (e.g. FCS semifinals counted as playoff games)
+      for (const t of L.teams) {
+        if (!r.teams.some(n => norm(t.name).startsWith(norm(n))) || !t[r.field] || t[r.field] >= r.before) continue;
+        t[r.field] = null; retracted++;
+        if (t.approx) { t.approx = t.approx.filter(f => f !== r.field); if (!t.approx.length) delete t.approx; }
+        if (t.games) { delete t.games[r.field]; if (!Object.keys(t.games).length) delete t.games; }
+      }
+    }
     let pruned = 0;
     if (cfg.teamsFromStandings && list.length >= (cfg.minTeams || 1)) {             // an earlier sync used a longer, unfiltered list: drop what is not in the FBS, but never a program that already has a date
-      const keep = L.teams.filter(t => seen.has(t) || fields.some(f => t[f]));
+      const keep = L.teams.filter(t => seen.has(t) || (fields.some(f => t[f]) && (!cfg.titleOnlyKeep || t[cfg.titleOnlyKeep])));
       pruned = L.teams.length - keep.length; L.teams = keep;
     }
     const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
@@ -106,7 +115,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
     hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
-    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
+    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated${retracted ? `, ${retracted} wrong playoff date(s) cleared` : ''}${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
       `${missing.length && cfg.format !== 'table' ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}${membership}` +
       `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +

@@ -227,3 +227,7 @@ If it does not, the upload did not reach the **main** branch. Check that:
 - the repo's top level shows the `src` and `tests` folders directly (not inside another folder such as `repo-update-14`);
 - on the repo's main page, the branch selector says `main`.
 You can also open `src/config.mjs` on main and search for `VERSION`.
+
+
+### Probing a few college sports
+`espn` = `college:baseball,softball,mens-hockey,womens-hockey,womens-volleyball` probes only those (comma-separated); `college` probes all of them.

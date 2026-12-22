@@ -4,7 +4,7 @@
 // With apply=true it fixes values where ESPN's real end time is known; with allowEstimates it also fills in values
 // from the estimate (flagged in the data as "approx" so the site can say the time of day is an estimate).
 import { LEAGUES, windowsFor, VERSION } from './config.mjs';
-import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList } from './espn.mjs';
+import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetail, fetchTeamList, fetchStandings } from './espn.mjs';
 import { evaluateGame, applyResult, gameInfo, indexTeams, resolveTeam, crossGroup, norm } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
@@ -167,7 +167,7 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
   const idxAll = indexTeams(db);
   for (const league of wanted) {
     try {
-      const list = await fetchTeamList(fetchJson, league);
+      const list = LEAGUES[league].teamsFromStandings ? (await fetchStandings(fetchJson, league)).teams : await fetchTeamList(fetchJson, league);
       if (!list.length) { report.teamCheck.push(`${league}: ESPN's team list came back empty or in an unexpected shape (cannot check)`); continue; }
       const matched = new Set();
       for (const t of list) {

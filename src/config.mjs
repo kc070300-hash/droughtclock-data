@@ -175,11 +175,13 @@ export const LEAGUES = {
   ncaaf: {
     name: 'NCAA Football (FBS)', espn: 'football/college-football', scoreboardQuery: 'groups=80', teamsFromStandings: true, minTeams: 100,
     format: 'single', defaultBestOf: null,
+    titleOnlyKeep: 'lastChampionship',                    // a program that is no longer (or never was) in the FBS stays only if it holds a national title
+    retract: [{ field: 'lastAppearance', teams: ['Jacksonville State', 'Sam Houston', 'North Dakota State'], before: '2018-01-01' }],   // FCS semifinals an earlier version wrote as playoff appearances
     labelOnly: true,                                     // every bowl is "postseason" on ESPN: only games whose label names the playoff or the national championship count
     tournamentLabel: /college football playoff|\bcfp\b|\bsemifinal\b|\bbcs\b.*national championship|bowl championship series.*championship|national championship game/i,
     appearanceLabel: /college football playoff|\bcfp\b|\bsemifinal\b/i,
     finalRound: /national championship(?!s)/i,
-    exclude: /\bfcs\b|women|celebration|all-?star|hall of fame|bowl subdivision championship/i,
+    exclude: /\bfcs\b|division i football championship|women|celebration|all-?star|hall of fame|bowl subdivision championship/i,
     typicalMinutes: 200, minMinutes: 120, maxMinutes: 330, firstSeason: 1998, noPlayoffYears: [],
     windows: [['01-01', '01-31'], ['12-14', '12-31']],
     // Before the playoff (2014) the BCS title game was always in January; since then the semifinals can fall on December 28-31 and the first round is in December
@@ -203,7 +205,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 18;
+export const VERSION = 19;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';
