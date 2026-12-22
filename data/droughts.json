@@ -11621,6 +11621,5316 @@
       ],
       "intro": "Every FBS program, ranked by how long it has been. Titles are the national champions the NCAA recognizes; playoff appearances count from the first College Football Playoff (2014).",
       "seasonYear": true
+    },
+    "ncaaw": {
+      "name": "Women's College Basketball",
+      "short": "WBB",
+      "group": "college",
+      "layout": "table",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last National Championship",
+          "clockLabel": "Since Last National Championship",
+          "thresholds": [
+            1825,
+            7300,
+            14600
+          ],
+          "featuredYears": 10,
+          "short": "Championship"
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "🏀",
+          "label": "Last NCAA Tournament Appearance",
+          "clockLabel": "Since Last NCAA Tournament Appearance",
+          "thresholds": [
+            365,
+            1825,
+            5475
+          ],
+          "featuredYears": 5,
+          "short": "Tournament"
+        }
+      ],
+      "teams": [
+        {
+          "id": "ncaaw-acu",
+          "abbr": "acu",
+          "espnId": "2000",
+          "name": "Abilene Christian Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
+          "division": "United Athletic Conference",
+          "school": "Abilene Christian",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-af",
+          "abbr": "af",
+          "espnId": "2005",
+          "name": "Air Force Falcons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2005.png",
+          "division": "Mountain West Conference",
+          "school": "Air Force",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-akr",
+          "abbr": "akr",
+          "espnId": "2006",
+          "name": "Akron Zips",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2006.png",
+          "division": "Mid-American Conference",
+          "school": "Akron",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-aamu",
+          "abbr": "aamu",
+          "espnId": "2010",
+          "name": "Alabama A&M Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Alabama A&M",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-ala",
+          "abbr": "ala",
+          "espnId": "333",
+          "name": "Alabama Crimson Tide",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+          "division": "Southeastern Conference",
+          "school": "Alabama",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-alst",
+          "abbr": "alst",
+          "espnId": "2011",
+          "name": "Alabama State Lady Hornets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Alabama State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-alcn",
+          "abbr": "alcn",
+          "espnId": "2016",
+          "name": "Alcorn State Lady Braves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2016.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Alcorn State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2005-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-amer",
+          "abbr": "amer",
+          "espnId": "44",
+          "name": "American University Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/44.png",
+          "division": "Patriot League",
+          "school": "American University",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-app",
+          "abbr": "app",
+          "espnId": "2026",
+          "name": "App State Mountaineers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2026.png",
+          "division": "Sun Belt Conference",
+          "school": "App State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1999-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-asu",
+          "abbr": "asu",
+          "espnId": "9",
+          "name": "Arizona State Sun Devils",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+          "division": "Big 12 Conference",
+          "school": "Arizona State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ariz",
+          "abbr": "ariz",
+          "espnId": "12",
+          "name": "Arizona Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+          "division": "Big 12 Conference",
+          "school": "Arizona",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ark",
+          "abbr": "ark",
+          "espnId": "8",
+          "name": "Arkansas Razorbacks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
+          "division": "Southeastern Conference",
+          "school": "Arkansas",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-arst",
+          "abbr": "arst",
+          "espnId": "2032",
+          "name": "Arkansas State Red Wolves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+          "division": "Sun Belt Conference",
+          "school": "Arkansas State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uapb",
+          "abbr": "uapb",
+          "espnId": "2029",
+          "name": "Arkansas-Pine Bluff Golden Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2029.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Arkansas-Pine Bluff",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-army",
+          "abbr": "army",
+          "espnId": "349",
+          "name": "Army Black Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
+          "division": "Patriot League",
+          "school": "Army",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-aub",
+          "abbr": "aub",
+          "espnId": "2",
+          "name": "Auburn Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
+          "division": "Southeastern Conference",
+          "school": "Auburn",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-apsu",
+          "abbr": "apsu",
+          "espnId": "2046",
+          "name": "Austin Peay Governors",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2046.png",
+          "division": "United Athletic Conference",
+          "school": "Austin Peay",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2010-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-byu",
+          "abbr": "byu",
+          "espnId": "252",
+          "name": "BYU Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+          "division": "Big 12 Conference",
+          "school": "BYU",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ball",
+          "abbr": "ball",
+          "espnId": "2050",
+          "name": "Ball State Cardinals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2050.png",
+          "division": "Mid-American Conference",
+          "school": "Ball State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bay",
+          "abbr": "bay",
+          "espnId": "239",
+          "name": "Baylor Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
+          "division": "Big 12 Conference",
+          "school": "Baylor",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2019-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bell",
+          "abbr": "bell",
+          "espnId": "91",
+          "name": "Bellarmine Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/91.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Bellarmine",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-bel",
+          "abbr": "bel",
+          "espnId": "2057",
+          "name": "Belmont Bruins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2057.png",
+          "division": "Missouri Valley Conference",
+          "school": "Belmont",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bcu",
+          "abbr": "bcu",
+          "espnId": "2065",
+          "name": "Bethune-Cookman Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Bethune-Cookman",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bing",
+          "abbr": "bing",
+          "espnId": "2066",
+          "name": "Binghamton Bearcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2066.png",
+          "division": "America East Conference",
+          "school": "Binghamton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-bois",
+          "abbr": "bois",
+          "espnId": "68",
+          "name": "Boise State Broncos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
+          "division": "Pac-12 Conference",
+          "school": "Boise State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bc",
+          "abbr": "bc",
+          "espnId": "103",
+          "name": "Boston College Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Boston College",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bu",
+          "abbr": "bu",
+          "espnId": "104",
+          "name": "Boston University Terriers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/104.png",
+          "division": "Patriot League",
+          "school": "Boston University",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bgsu",
+          "abbr": "bgsu",
+          "espnId": "189",
+          "name": "Bowling Green Falcons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
+          "division": "Mid-American Conference",
+          "school": "Bowling Green",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2011-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-brad",
+          "abbr": "brad",
+          "espnId": "71",
+          "name": "Bradley Braves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/71.png",
+          "division": "Missouri Valley Conference",
+          "school": "Bradley",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-brwn",
+          "abbr": "brwn",
+          "espnId": "225",
+          "name": "Brown Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/225.png",
+          "division": "Ivy League",
+          "school": "Brown",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1994-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-bry",
+          "abbr": "bry",
+          "espnId": "2803",
+          "name": "Bryant Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
+          "division": "America East Conference",
+          "school": "Bryant",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-buck",
+          "abbr": "buck",
+          "espnId": "2083",
+          "name": "Bucknell Bison",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2083.png",
+          "division": "Patriot League",
+          "school": "Bucknell",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-buf",
+          "abbr": "buf",
+          "espnId": "2084",
+          "name": "Buffalo Bulls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
+          "division": "Mid-American Conference",
+          "school": "Buffalo",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-btlr",
+          "abbr": "btlr",
+          "espnId": "2086",
+          "name": "Butler Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2086.png",
+          "division": "Big East Conference",
+          "school": "Butler",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1996-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cp",
+          "abbr": "cp",
+          "espnId": "13",
+          "name": "Cal Poly Mustangs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/13.png",
+          "division": "Big West Conference",
+          "school": "Cal Poly",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2013-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-csub",
+          "abbr": "csub",
+          "espnId": "2934",
+          "name": "Cal State Bakersfield Roadrunners",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
+          "division": "Big West Conference",
+          "school": "Cal State Bakersfield",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-csuf",
+          "abbr": "csuf",
+          "espnId": "2239",
+          "name": "Cal State Fullerton Titans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2239.png",
+          "division": "Big West Conference",
+          "school": "Cal State Fullerton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1991-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-csun",
+          "abbr": "csun",
+          "espnId": "2463",
+          "name": "Cal State Northridge Matadors",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2463.png",
+          "division": "Big West Conference",
+          "school": "Cal State Northridge",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cbu",
+          "abbr": "cbu",
+          "espnId": "2856",
+          "name": "California Baptist Lancers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2856.png",
+          "division": "Big West Conference",
+          "school": "California Baptist",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cal",
+          "abbr": "cal",
+          "espnId": "25",
+          "name": "California Golden Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
+          "division": "Atlantic Coast Conference",
+          "school": "California",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cam",
+          "abbr": "cam",
+          "espnId": "2097",
+          "name": "Campbell Fighting Camels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
+          "division": "Coastal Athletic Association",
+          "school": "Campbell",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2000-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-can",
+          "abbr": "can",
+          "espnId": "2099",
+          "name": "Canisius Golden Griffins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2099.png",
+          "division": "Metro Conference",
+          "school": "Canisius",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2005-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cark",
+          "abbr": "cark",
+          "espnId": "2110",
+          "name": "Central Arkansas Sugar Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2110.png",
+          "division": "United Athletic Conference",
+          "school": "Central Arkansas",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ccsu",
+          "abbr": "ccsu",
+          "espnId": "2115",
+          "name": "Central Connecticut Blue Devils",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2115.png",
+          "division": "Northeast Conference",
+          "school": "Central Connecticut",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-cmu",
+          "abbr": "cmu",
+          "espnId": "2117",
+          "name": "Central Michigan Chippewas",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
+          "division": "Mid-American Conference",
+          "school": "Central Michigan",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cofc",
+          "abbr": "cofc",
+          "espnId": "232",
+          "name": "Charleston Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/232.png",
+          "division": "Coastal Athletic Association",
+          "school": "Charleston",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-chso",
+          "abbr": "chso",
+          "espnId": "2127",
+          "name": "Charleston Southern Buccaneers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2127.png",
+          "division": "Big South Conference",
+          "school": "Charleston Southern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-clt",
+          "abbr": "clt",
+          "espnId": "2429",
+          "name": "Charlotte 49ers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png",
+          "division": "American Conference",
+          "school": "Charlotte",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-utc",
+          "abbr": "utc",
+          "espnId": "236",
+          "name": "Chattanooga Mocs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/236.png",
+          "division": "Southern Conference",
+          "school": "Chattanooga",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-chst",
+          "abbr": "chst",
+          "espnId": "2130",
+          "name": "Chicago State Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2130.png",
+          "division": "Northeast Conference",
+          "school": "Chicago State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-cin",
+          "abbr": "cin",
+          "espnId": "2132",
+          "name": "Cincinnati Bearcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
+          "division": "Big 12 Conference",
+          "school": "Cincinnati",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-clem",
+          "abbr": "clem",
+          "espnId": "228",
+          "name": "Clemson Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Clemson",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cle",
+          "abbr": "cle",
+          "espnId": "325",
+          "name": "Cleveland State Vikings",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
+          "division": "Horizon League",
+          "school": "Cleveland State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ccu",
+          "abbr": "ccu",
+          "espnId": "324",
+          "name": "Coastal Carolina Chanticleers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/324.png",
+          "division": "Sun Belt Conference",
+          "school": "Coastal Carolina",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-colg",
+          "abbr": "colg",
+          "espnId": "2142",
+          "name": "Colgate Raiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
+          "division": "Patriot League",
+          "school": "Colgate",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2004-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-colo",
+          "abbr": "colo",
+          "espnId": "38",
+          "name": "Colorado Buffaloes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/38.png",
+          "division": "Big 12 Conference",
+          "school": "Colorado",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-csu",
+          "abbr": "csu",
+          "espnId": "36",
+          "name": "Colorado State Rams",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/36.png",
+          "division": "Pac-12 Conference",
+          "school": "Colorado State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-colu",
+          "abbr": "colu",
+          "espnId": "171",
+          "name": "Columbia Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/171.png",
+          "division": "Ivy League",
+          "school": "Columbia",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-copp",
+          "abbr": "copp",
+          "espnId": "2154",
+          "name": "Coppin State Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Coppin State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-cor",
+          "abbr": "cor",
+          "espnId": "172",
+          "name": "Cornell Big Red",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
+          "division": "Ivy League",
+          "school": "Cornell",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-crei",
+          "abbr": "crei",
+          "espnId": "156",
+          "name": "Creighton Bluejays",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/156.png",
+          "division": "Big East Conference",
+          "school": "Creighton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-dart",
+          "abbr": "dart",
+          "espnId": "159",
+          "name": "Dartmouth Big Green",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/159.png",
+          "division": "Ivy League",
+          "school": "Dartmouth",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2009-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-dav",
+          "abbr": "dav",
+          "espnId": "2166",
+          "name": "Davidson Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2166.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Davidson",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-day",
+          "abbr": "day",
+          "espnId": "2168",
+          "name": "Dayton Flyers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2168.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Dayton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-dep",
+          "abbr": "dep",
+          "espnId": "305",
+          "name": "DePaul Blue Demons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+          "division": "Big East Conference",
+          "school": "DePaul",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-del",
+          "abbr": "del",
+          "espnId": "48",
+          "name": "Delaware Blue Hens",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
+          "division": "Conference USA",
+          "school": "Delaware",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-dsu",
+          "abbr": "dsu",
+          "espnId": "2169",
+          "name": "Delaware State Hornets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2169.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Delaware State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2007-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-den",
+          "abbr": "den",
+          "espnId": "2172",
+          "name": "Denver Pioneers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+          "division": "West Coast Conference",
+          "school": "Denver",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2001-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-detm",
+          "abbr": "detm",
+          "espnId": "2174",
+          "name": "Detroit Mercy Titans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2174.png",
+          "division": "Horizon League",
+          "school": "Detroit Mercy",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1997-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-drke",
+          "abbr": "drke",
+          "espnId": "2181",
+          "name": "Drake Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
+          "division": "Missouri Valley Conference",
+          "school": "Drake",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-drex",
+          "abbr": "drex",
+          "espnId": "2182",
+          "name": "Drexel Dragons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2182.png",
+          "division": "Coastal Athletic Association",
+          "school": "Drexel",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-duke",
+          "abbr": "duke",
+          "espnId": "150",
+          "name": "Duke Blue Devils",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Duke",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-duq",
+          "abbr": "duq",
+          "espnId": "2184",
+          "name": "Duquesne Dukes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Duquesne",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ecu",
+          "abbr": "ecu",
+          "espnId": "151",
+          "name": "East Carolina Pirates",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/151.png",
+          "division": "American Conference",
+          "school": "East Carolina",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-etsu",
+          "abbr": "etsu",
+          "espnId": "2193",
+          "name": "East Tennessee State Buccaneers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2193.png",
+          "division": "Southern Conference",
+          "school": "East Tennessee State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2010-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-etam",
+          "abbr": "etam",
+          "espnId": "2837",
+          "name": "East Texas A&M Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2837.png",
+          "division": "Southland Conference",
+          "school": "East Texas A&M",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-eiu",
+          "abbr": "eiu",
+          "espnId": "2197",
+          "name": "Eastern Illinois Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2197.png",
+          "division": "Ohio Valley Conference",
+          "school": "Eastern Illinois",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1988-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-eku",
+          "abbr": "eku",
+          "espnId": "2198",
+          "name": "Eastern Kentucky Colonels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2198.png",
+          "division": "United Athletic Conference",
+          "school": "Eastern Kentucky",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2005-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-emu",
+          "abbr": "emu",
+          "espnId": "2199",
+          "name": "Eastern Michigan Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+          "division": "Mid-American Conference",
+          "school": "Eastern Michigan",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2012-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ewu",
+          "abbr": "ewu",
+          "espnId": "331",
+          "name": "Eastern Washington Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
+          "division": "Big Sky Conference",
+          "school": "Eastern Washington",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-elon",
+          "abbr": "elon",
+          "espnId": "2210",
+          "name": "Elon Phoenix",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2210.png",
+          "division": "Coastal Athletic Association",
+          "school": "Elon",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-evan",
+          "abbr": "evan",
+          "espnId": "339",
+          "name": "Evansville Purple Aces",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/339.png",
+          "division": "Missouri Valley Conference",
+          "school": "Evansville",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2009-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fair",
+          "abbr": "fair",
+          "espnId": "2217",
+          "name": "Fairfield Stags",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2217.png",
+          "division": "Metro Conference",
+          "school": "Fairfield",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fdu",
+          "abbr": "fdu",
+          "espnId": "161",
+          "name": "Fairleigh Dickinson Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
+          "division": "Northeast Conference",
+          "school": "Fairleigh Dickinson",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-famu",
+          "abbr": "famu",
+          "espnId": "50",
+          "name": "Florida A&M Rattlers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Florida A&M",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1999-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fau",
+          "abbr": "fau",
+          "espnId": "2226",
+          "name": "Florida Atlantic Owls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
+          "division": "American Conference",
+          "school": "Florida Atlantic",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fla",
+          "abbr": "fla",
+          "espnId": "57",
+          "name": "Florida Gators",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+          "division": "Southeastern Conference",
+          "school": "Florida",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fgcu",
+          "abbr": "fgcu",
+          "espnId": "526",
+          "name": "Florida Gulf Coast Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Florida Gulf Coast",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fiu",
+          "abbr": "fiu",
+          "espnId": "2229",
+          "name": "Florida International Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2229.png",
+          "division": "Conference USA",
+          "school": "Florida International",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2002-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fsu",
+          "abbr": "fsu",
+          "espnId": "52",
+          "name": "Florida State Seminoles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Florida State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-for",
+          "abbr": "for",
+          "espnId": "2230",
+          "name": "Fordham Rams",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2230.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Fordham",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fres",
+          "abbr": "fres",
+          "espnId": "278",
+          "name": "Fresno State Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
+          "division": "Pac-12 Conference",
+          "school": "Fresno State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-fur",
+          "abbr": "fur",
+          "espnId": "231",
+          "name": "Furman Paladins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/231.png",
+          "division": "Southern Conference",
+          "school": "Furman",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2000-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gweb",
+          "abbr": "gweb",
+          "espnId": "2241",
+          "name": "Gardner-Webb Runnin' Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2241.png",
+          "division": "Big South Conference",
+          "school": "Gardner-Webb",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gmu",
+          "abbr": "gmu",
+          "espnId": "2244",
+          "name": "George Mason Patriots",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2244.png",
+          "division": "Atlantic 10 Conference",
+          "school": "George Mason",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gw",
+          "abbr": "gw",
+          "espnId": "45",
+          "name": "George Washington Revolutionaries",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/45.png",
+          "division": "Atlantic 10 Conference",
+          "school": "George Washington",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gtwn",
+          "abbr": "gtwn",
+          "espnId": "46",
+          "name": "Georgetown Hoyas",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/46.png",
+          "division": "Big East Conference",
+          "school": "Georgetown",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2012-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uga",
+          "abbr": "uga",
+          "espnId": "61",
+          "name": "Georgia Lady Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+          "division": "Southeastern Conference",
+          "school": "Georgia",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gaso",
+          "abbr": "gaso",
+          "espnId": "290",
+          "name": "Georgia Southern Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+          "division": "Sun Belt Conference",
+          "school": "Georgia Southern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1994-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gast",
+          "abbr": "gast",
+          "espnId": "2247",
+          "name": "Georgia State Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
+          "division": "Sun Belt Conference",
+          "school": "Georgia State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gt",
+          "abbr": "gt",
+          "espnId": "59",
+          "name": "Georgia Tech Yellow Jackets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Georgia Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gonz",
+          "abbr": "gonz",
+          "espnId": "2250",
+          "name": "Gonzaga Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2250.png",
+          "division": "Pac-12 Conference",
+          "school": "Gonzaga",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gram",
+          "abbr": "gram",
+          "espnId": "2755",
+          "name": "Grambling Lady Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Grambling",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gcu",
+          "abbr": "gcu",
+          "espnId": "2253",
+          "name": "Grand Canyon Lopes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
+          "division": "Mountain West Conference",
+          "school": "Grand Canyon",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-gb",
+          "abbr": "gb",
+          "espnId": "2739",
+          "name": "Green Bay Phoenix",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2739.png",
+          "division": "Horizon League",
+          "school": "Green Bay",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-hamp",
+          "abbr": "hamp",
+          "espnId": "2261",
+          "name": "Hampton Lady Pirates",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2261.png",
+          "division": "Coastal Athletic Association",
+          "school": "Hampton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-harv",
+          "abbr": "harv",
+          "espnId": "108",
+          "name": "Harvard Crimson",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/108.png",
+          "division": "Ivy League",
+          "school": "Harvard",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-haw",
+          "abbr": "haw",
+          "espnId": "62",
+          "name": "Hawai'i Rainbow Wahine",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
+          "division": "Mountain West Conference",
+          "school": "Hawai'i",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-hpu",
+          "abbr": "hpu",
+          "espnId": "2272",
+          "name": "High Point Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2272.png",
+          "division": "Big South Conference",
+          "school": "High Point",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-hof",
+          "abbr": "hof",
+          "espnId": "2275",
+          "name": "Hofstra Pride",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2275.png",
+          "division": "Coastal Athletic Association",
+          "school": "Hofstra",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-hc",
+          "abbr": "hc",
+          "espnId": "107",
+          "name": "Holy Cross Crusaders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/107.png",
+          "division": "Patriot League",
+          "school": "Holy Cross",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-hcu",
+          "abbr": "hcu",
+          "espnId": "2277",
+          "name": "Houston Christian Huskies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2277.png",
+          "division": "Southland Conference",
+          "school": "Houston Christian",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-hou",
+          "abbr": "hou",
+          "espnId": "248",
+          "name": "Houston Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+          "division": "Big 12 Conference",
+          "school": "Houston",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2011-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-how",
+          "abbr": "how",
+          "espnId": "47",
+          "name": "Howard Bison",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/47.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Howard",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-iuin",
+          "abbr": "iuin",
+          "espnId": "85",
+          "name": "IU Indianapolis Jaguars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+          "division": "Horizon League",
+          "school": "IU Indianapolis",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-idst",
+          "abbr": "idst",
+          "espnId": "304",
+          "name": "Idaho State Bengals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/304.png",
+          "division": "Big Sky Conference",
+          "school": "Idaho State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-idho",
+          "abbr": "idho",
+          "espnId": "70",
+          "name": "Idaho Vandals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/70.png",
+          "division": "Big Sky Conference",
+          "school": "Idaho",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ill",
+          "abbr": "ill",
+          "espnId": "356",
+          "name": "Illinois Fighting Illini",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+          "division": "Big Ten Conference",
+          "school": "Illinois",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ilst",
+          "abbr": "ilst",
+          "espnId": "2287",
+          "name": "Illinois State Redbirds",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2287.png",
+          "division": "Missouri Valley Conference",
+          "school": "Illinois State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uiw",
+          "abbr": "uiw",
+          "espnId": "2916",
+          "name": "Incarnate Word Cardinals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
+          "division": "Southland Conference",
+          "school": "Incarnate Word",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-iu",
+          "abbr": "iu",
+          "espnId": "84",
+          "name": "Indiana Hoosiers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+          "division": "Big Ten Conference",
+          "school": "Indiana",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-inst",
+          "abbr": "inst",
+          "espnId": "282",
+          "name": "Indiana State Sycamores",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/282.png",
+          "division": "Missouri Valley Conference",
+          "school": "Indiana State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-iona",
+          "abbr": "iona",
+          "espnId": "314",
+          "name": "Iona Gaels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/314.png",
+          "division": "Metro Conference",
+          "school": "Iona",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-iowa",
+          "abbr": "iowa",
+          "espnId": "2294",
+          "name": "Iowa Hawkeyes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+          "division": "Big Ten Conference",
+          "school": "Iowa",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-isu",
+          "abbr": "isu",
+          "espnId": "66",
+          "name": "Iowa State Cyclones",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/66.png",
+          "division": "Big 12 Conference",
+          "school": "Iowa State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-jkst",
+          "abbr": "jkst",
+          "espnId": "2296",
+          "name": "Jackson State Lady Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Jackson State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-jax",
+          "abbr": "jax",
+          "espnId": "294",
+          "name": "Jacksonville Dolphins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/294.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Jacksonville",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-jxst",
+          "abbr": "jxst",
+          "espnId": "55",
+          "name": "Jacksonville State Gamecocks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+          "division": "Conference USA",
+          "school": "Jacksonville State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-jmu",
+          "abbr": "jmu",
+          "espnId": "256",
+          "name": "James Madison Dukes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+          "division": "Sun Belt Conference",
+          "school": "James Madison",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-kc",
+          "abbr": "kc",
+          "espnId": "140",
+          "name": "Kansas City Roos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+          "division": "Summit League",
+          "school": "Kansas City",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-ku",
+          "abbr": "ku",
+          "espnId": "2305",
+          "name": "Kansas Jayhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
+          "division": "Big 12 Conference",
+          "school": "Kansas",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ksu",
+          "abbr": "ksu",
+          "espnId": "2306",
+          "name": "Kansas State Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2306.png",
+          "division": "Big 12 Conference",
+          "school": "Kansas State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-kenn",
+          "abbr": "kenn",
+          "espnId": "338",
+          "name": "Kennesaw State Owls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/338.png",
+          "division": "Conference USA",
+          "school": "Kennesaw State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-kent",
+          "abbr": "kent",
+          "espnId": "2309",
+          "name": "Kent State Golden Flashes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+          "division": "Mid-American Conference",
+          "school": "Kent State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uk",
+          "abbr": "uk",
+          "espnId": "96",
+          "name": "Kentucky Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
+          "division": "Southeastern Conference",
+          "school": "Kentucky",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nola",
+          "abbr": "nola",
+          "espnId": "2443",
+          "name": "LSU New Orleans Privateers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2443.png",
+          "division": "Southland Conference",
+          "school": "LSU New Orleans",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1987-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lsu",
+          "abbr": "lsu",
+          "espnId": "99",
+          "name": "LSU Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
+          "division": "Southeastern Conference",
+          "school": "LSU",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2023-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-las",
+          "abbr": "las",
+          "espnId": "2325",
+          "name": "La Salle Explorers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2325.png",
+          "division": "Atlantic 10 Conference",
+          "school": "La Salle",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1989-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-laf",
+          "abbr": "laf",
+          "espnId": "322",
+          "name": "Lafayette Leopards",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/322.png",
+          "division": "Patriot League",
+          "school": "Lafayette",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-lam",
+          "abbr": "lam",
+          "espnId": "2320",
+          "name": "Lamar Cardinals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2320.png",
+          "division": "Southland Conference",
+          "school": "Lamar",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2010-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lem",
+          "abbr": "lem",
+          "espnId": "2330",
+          "name": "Le Moyne Dolphins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2330.png",
+          "division": "Northeast Conference",
+          "school": "Le Moyne",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-leh",
+          "abbr": "leh",
+          "espnId": "2329",
+          "name": "Lehigh Mountain Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2329.png",
+          "division": "Patriot League",
+          "school": "Lehigh",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lib",
+          "abbr": "lib",
+          "espnId": "2335",
+          "name": "Liberty Flames",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png",
+          "division": "Conference USA",
+          "school": "Liberty",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lin",
+          "abbr": "lin",
+          "espnId": "2815",
+          "name": "Lindenwood Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2815.png",
+          "division": "Ohio Valley Conference",
+          "school": "Lindenwood",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-lip",
+          "abbr": "lip",
+          "espnId": "288",
+          "name": "Lipscomb Bisons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/288.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Lipscomb",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2004-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lr",
+          "abbr": "lr",
+          "espnId": "2031",
+          "name": "Little Rock Trojans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2031.png",
+          "division": "United Athletic Conference",
+          "school": "Little Rock",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lbsu",
+          "abbr": "lbsu",
+          "espnId": "299",
+          "name": "Long Beach State Beach",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/299.png",
+          "division": "Big West Conference",
+          "school": "Long Beach State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-liu",
+          "abbr": "liu",
+          "espnId": "112358",
+          "name": "Long Island University Sharks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/112358.png",
+          "division": "Northeast Conference",
+          "school": "Long Island University",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2001-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-long",
+          "abbr": "long",
+          "espnId": "2344",
+          "name": "Longwood Lancers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2344.png",
+          "division": "Big South Conference",
+          "school": "Longwood",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ul",
+          "abbr": "ul",
+          "espnId": "309",
+          "name": "Louisiana Ragin' Cajuns",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png",
+          "division": "Sun Belt Conference",
+          "school": "Louisiana",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2007-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lt",
+          "abbr": "lt",
+          "espnId": "2348",
+          "name": "Louisiana Tech Lady Techsters",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+          "division": "Sun Belt Conference",
+          "school": "Louisiana Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1988-03-25T00:00:00Z",
+          "lastAppearance": "2011-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lou",
+          "abbr": "lou",
+          "espnId": "97",
+          "name": "Louisville Cardinals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Louisville",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-luc",
+          "abbr": "luc",
+          "espnId": "2350",
+          "name": "Loyola Chicago Ramblers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Loyola Chicago",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-l-md",
+          "abbr": "l-md",
+          "espnId": "2352",
+          "name": "Loyola Maryland Greyhounds",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2352.png",
+          "division": "Patriot League",
+          "school": "Loyola Maryland",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1995-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-lmu",
+          "abbr": "lmu",
+          "espnId": "2351",
+          "name": "Loyola Marymount Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
+          "division": "West Coast Conference",
+          "school": "Loyola Marymount",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2004-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-me",
+          "abbr": "me",
+          "espnId": "311",
+          "name": "Maine Black Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/311.png",
+          "division": "America East Conference",
+          "school": "Maine",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-man",
+          "abbr": "man",
+          "espnId": "2363",
+          "name": "Manhattan Jaspers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2363.png",
+          "division": "Metro Conference",
+          "school": "Manhattan",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mrst",
+          "abbr": "mrst",
+          "espnId": "2368",
+          "name": "Marist Red Foxes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2368.png",
+          "division": "Metro Conference",
+          "school": "Marist",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-marq",
+          "abbr": "marq",
+          "espnId": "269",
+          "name": "Marquette Golden Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/269.png",
+          "division": "Big East Conference",
+          "school": "Marquette",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mrsh",
+          "abbr": "mrsh",
+          "espnId": "276",
+          "name": "Marshall Thundering Herd",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
+          "division": "Sun Belt Conference",
+          "school": "Marshall",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-umes",
+          "abbr": "umes",
+          "espnId": "2379",
+          "name": "Maryland Eastern Shore Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Maryland Eastern Shore",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-md",
+          "abbr": "md",
+          "espnId": "120",
+          "name": "Maryland Terrapins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
+          "division": "Big Ten Conference",
+          "school": "Maryland",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2006-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mass",
+          "abbr": "mass",
+          "espnId": "113",
+          "name": "Massachusetts Minutewomen",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+          "division": "Mid-American Conference",
+          "school": "Massachusetts",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mcn",
+          "abbr": "mcn",
+          "espnId": "2377",
+          "name": "McNeese Cowgirls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2377.png",
+          "division": "Southland Conference",
+          "school": "McNeese",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2012-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mem",
+          "abbr": "mem",
+          "espnId": "235",
+          "name": "Memphis Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+          "division": "American Conference",
+          "school": "Memphis",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1998-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mer",
+          "abbr": "mer",
+          "espnId": "2382",
+          "name": "Mercer Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png",
+          "division": "Southern Conference",
+          "school": "Mercer",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-merc",
+          "abbr": "merc",
+          "espnId": "2385",
+          "name": "Mercyhurst Lakers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png",
+          "division": "Northeast Conference",
+          "school": "Mercyhurst",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-mrmk",
+          "abbr": "mrmk",
+          "espnId": "2771",
+          "name": "Merrimack Warriors",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2771.png",
+          "division": "Metro Conference",
+          "school": "Merrimack",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-m-oh",
+          "abbr": "m-oh",
+          "espnId": "193",
+          "name": "Miami (OH) RedHawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/193.png",
+          "division": "Mid-American Conference",
+          "school": "Miami (OH)",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mia",
+          "abbr": "mia",
+          "espnId": "2390",
+          "name": "Miami Hurricanes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Miami",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-msu",
+          "abbr": "msu",
+          "espnId": "127",
+          "name": "Michigan State Spartans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+          "division": "Big Ten Conference",
+          "school": "Michigan State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mich",
+          "abbr": "mich",
+          "espnId": "130",
+          "name": "Michigan Wolverines",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+          "division": "Big Ten Conference",
+          "school": "Michigan",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mtsu",
+          "abbr": "mtsu",
+          "espnId": "2393",
+          "name": "Middle Tennessee Blue Raiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2393.png",
+          "division": "Conference USA",
+          "school": "Middle Tennessee",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-milw",
+          "abbr": "milw",
+          "espnId": "270",
+          "name": "Milwaukee Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/270.png",
+          "division": "Horizon League",
+          "school": "Milwaukee",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-minn",
+          "abbr": "minn",
+          "espnId": "135",
+          "name": "Minnesota Golden Gophers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
+          "division": "Big Ten Conference",
+          "school": "Minnesota",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-msst",
+          "abbr": "msst",
+          "espnId": "344",
+          "name": "Mississippi State Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/344.png",
+          "division": "Southeastern Conference",
+          "school": "Mississippi State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mvsu",
+          "abbr": "mvsu",
+          "espnId": "2400",
+          "name": "Mississippi Valley State Devilettes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Mississippi Valley State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-most",
+          "abbr": "most",
+          "espnId": "2623",
+          "name": "Missouri State Lady Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2623.png",
+          "division": "Conference USA",
+          "school": "Missouri State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-miz",
+          "abbr": "miz",
+          "espnId": "142",
+          "name": "Missouri Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+          "division": "Southeastern Conference",
+          "school": "Missouri",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-monm",
+          "abbr": "monm",
+          "espnId": "2405",
+          "name": "Monmouth Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2405.png",
+          "division": "Coastal Athletic Association",
+          "school": "Monmouth",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mont",
+          "abbr": "mont",
+          "espnId": "149",
+          "name": "Montana Lady Griz",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/149.png",
+          "division": "Big Sky Conference",
+          "school": "Montana",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mtst",
+          "abbr": "mtst",
+          "espnId": "147",
+          "name": "Montana State Bobcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
+          "division": "Big Sky Conference",
+          "school": "Montana State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-more",
+          "abbr": "more",
+          "espnId": "2413",
+          "name": "Morehead State Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2413.png",
+          "division": "Ohio Valley Conference",
+          "school": "Morehead State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-morg",
+          "abbr": "morg",
+          "espnId": "2415",
+          "name": "Morgan State Lady Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2415.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Morgan State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-msm",
+          "abbr": "msm",
+          "espnId": "116",
+          "name": "Mount St. Mary's Mountaineers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/116.png",
+          "division": "Metro Conference",
+          "school": "Mount St. Mary's",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-mur",
+          "abbr": "mur",
+          "espnId": "93",
+          "name": "Murray State Racers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/93.png",
+          "division": "Missouri Valley Conference",
+          "school": "Murray State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ncsu",
+          "abbr": "ncsu",
+          "espnId": "152",
+          "name": "NC State Wolfpack",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/152.png",
+          "division": "Atlantic Coast Conference",
+          "school": "NC State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-njit",
+          "abbr": "njit",
+          "espnId": "2885",
+          "name": "NJIT Highlanders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2885.png",
+          "division": "America East Conference",
+          "school": "NJIT",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-navy",
+          "abbr": "navy",
+          "espnId": "2426",
+          "name": "Navy Midshipmen",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2426.png",
+          "division": "Patriot League",
+          "school": "Navy",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2013-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-neb",
+          "abbr": "neb",
+          "espnId": "158",
+          "name": "Nebraska Cornhuskers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+          "division": "Big Ten Conference",
+          "school": "Nebraska",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nev",
+          "abbr": "nev",
+          "espnId": "2440",
+          "name": "Nevada Wolf Pack",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2440.png",
+          "division": "Mountain West Conference",
+          "school": "Nevada",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unh",
+          "abbr": "unh",
+          "espnId": "160",
+          "name": "New Hampshire Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
+          "division": "America East Conference",
+          "school": "New Hampshire",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-nhvn",
+          "abbr": "nhvn",
+          "espnId": "2441",
+          "name": "New Haven Chargers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
+          "division": "Northeast Conference",
+          "school": "New Haven",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unm",
+          "abbr": "unm",
+          "espnId": "167",
+          "name": "New Mexico Lobos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+          "division": "Mountain West Conference",
+          "school": "New Mexico",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nmsu",
+          "abbr": "nmsu",
+          "espnId": "166",
+          "name": "New Mexico State Aggies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+          "division": "Conference USA",
+          "school": "New Mexico State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nia",
+          "abbr": "nia",
+          "espnId": "315",
+          "name": "Niagara Purple Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/315.png",
+          "division": "Metro Conference",
+          "school": "Niagara",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-nich",
+          "abbr": "nich",
+          "espnId": "2447",
+          "name": "Nicholls Colonels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2447.png",
+          "division": "Southland Conference",
+          "school": "Nicholls",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-norf",
+          "abbr": "norf",
+          "espnId": "2450",
+          "name": "Norfolk State Spartans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "Norfolk State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-una",
+          "abbr": "una",
+          "espnId": "2453",
+          "name": "North Alabama Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2453.png",
+          "division": "United Athletic Conference",
+          "school": "North Alabama",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-ncat",
+          "abbr": "ncat",
+          "espnId": "2448",
+          "name": "North Carolina A&T Aggies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2448.png",
+          "division": "Coastal Athletic Association",
+          "school": "North Carolina A&T",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nccu",
+          "abbr": "nccu",
+          "espnId": "2428",
+          "name": "North Carolina Central Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "North Carolina Central",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unc",
+          "abbr": "unc",
+          "espnId": "153",
+          "name": "North Carolina Tar Heels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+          "division": "Atlantic Coast Conference",
+          "school": "North Carolina",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1994-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-und",
+          "abbr": "und",
+          "espnId": "155",
+          "name": "North Dakota Fighting Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+          "division": "Summit League",
+          "school": "North Dakota",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ndsu",
+          "abbr": "ndsu",
+          "espnId": "2449",
+          "name": "North Dakota State Bison",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+          "division": "Summit League",
+          "school": "North Dakota State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unf",
+          "abbr": "unf",
+          "espnId": "2454",
+          "name": "North Florida Ospreys",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+          "division": "Atlantic Sun Conference",
+          "school": "North Florida",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unt",
+          "abbr": "unt",
+          "espnId": "249",
+          "name": "North Texas Mean Green",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+          "division": "American Conference",
+          "school": "North Texas",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1986-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ne",
+          "abbr": "ne",
+          "espnId": "111",
+          "name": "Northeastern Huskies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/111.png",
+          "division": "Coastal Athletic Association",
+          "school": "Northeastern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1999-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nau",
+          "abbr": "nau",
+          "espnId": "2464",
+          "name": "Northern Arizona Lumberjacks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2464.png",
+          "division": "Big Sky Conference",
+          "school": "Northern Arizona",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-unco",
+          "abbr": "unco",
+          "espnId": "2458",
+          "name": "Northern Colorado Bears",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
+          "division": "Big Sky Conference",
+          "school": "Northern Colorado",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-niu",
+          "abbr": "niu",
+          "espnId": "2459",
+          "name": "Northern Illinois Huskies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2459.png",
+          "division": "Horizon League",
+          "school": "Northern Illinois",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1995-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uni",
+          "abbr": "uni",
+          "espnId": "2460",
+          "name": "Northern Iowa Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2460.png",
+          "division": "Missouri Valley Conference",
+          "school": "Northern Iowa",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nku",
+          "abbr": "nku",
+          "espnId": "94",
+          "name": "Northern Kentucky Norse",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
+          "division": "Horizon League",
+          "school": "Northern Kentucky",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-nwst",
+          "abbr": "nwst",
+          "espnId": "2466",
+          "name": "Northwestern State Lady Demons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2466.png",
+          "division": "Southland Conference",
+          "school": "Northwestern State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nu",
+          "abbr": "nu",
+          "espnId": "77",
+          "name": "Northwestern Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+          "division": "Big Ten Conference",
+          "school": "Northwestern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-nd",
+          "abbr": "nd",
+          "espnId": "87",
+          "name": "Notre Dame Fighting Irish",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Notre Dame",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2018-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-oak",
+          "abbr": "oak",
+          "espnId": "2473",
+          "name": "Oakland Golden Grizzlies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2473.png",
+          "division": "Horizon League",
+          "school": "Oakland",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ohio",
+          "abbr": "ohio",
+          "espnId": "195",
+          "name": "Ohio Bobcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
+          "division": "Mid-American Conference",
+          "school": "Ohio",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-osu",
+          "abbr": "osu",
+          "espnId": "194",
+          "name": "Ohio State Buckeyes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+          "division": "Big Ten Conference",
+          "school": "Ohio State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ou",
+          "abbr": "ou",
+          "espnId": "201",
+          "name": "Oklahoma Sooners",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+          "division": "Southeastern Conference",
+          "school": "Oklahoma",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-okst",
+          "abbr": "okst",
+          "espnId": "197",
+          "name": "Oklahoma State Cowgirls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+          "division": "Big 12 Conference",
+          "school": "Oklahoma State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-odu",
+          "abbr": "odu",
+          "espnId": "295",
+          "name": "Old Dominion Monarchs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
+          "division": "Sun Belt Conference",
+          "school": "Old Dominion",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1985-03-25T00:00:00Z",
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-miss",
+          "abbr": "miss",
+          "espnId": "145",
+          "name": "Ole Miss Rebels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+          "division": "Southeastern Conference",
+          "school": "Ole Miss",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-oma",
+          "abbr": "oma",
+          "espnId": "2437",
+          "name": "Omaha Mavericks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+          "division": "Summit League",
+          "school": "Omaha",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-oru",
+          "abbr": "oru",
+          "espnId": "198",
+          "name": "Oral Roberts Golden Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+          "division": "Summit League",
+          "school": "Oral Roberts",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2013-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ore",
+          "abbr": "ore",
+          "espnId": "2483",
+          "name": "Oregon Ducks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+          "division": "Big Ten Conference",
+          "school": "Oregon",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-orst",
+          "abbr": "orst",
+          "espnId": "204",
+          "name": "Oregon State Beavers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+          "division": "Pac-12 Conference",
+          "school": "Oregon State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pac",
+          "abbr": "pac",
+          "espnId": "279",
+          "name": "Pacific Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/279.png",
+          "division": "West Coast Conference",
+          "school": "Pacific",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-psu",
+          "abbr": "psu",
+          "espnId": "213",
+          "name": "Penn State Lady Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
+          "division": "Big Ten Conference",
+          "school": "Penn State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-penn",
+          "abbr": "penn",
+          "espnId": "219",
+          "name": "Pennsylvania Quakers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png",
+          "division": "Ivy League",
+          "school": "Pennsylvania",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-pepp",
+          "abbr": "pepp",
+          "espnId": "2492",
+          "name": "Pepperdine Waves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2492.png",
+          "division": "West Coast Conference",
+          "school": "Pepperdine",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2006-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pitt",
+          "abbr": "pitt",
+          "espnId": "221",
+          "name": "Pittsburgh Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Pittsburgh",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-port",
+          "abbr": "port",
+          "espnId": "2501",
+          "name": "Portland Pilots",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2501.png",
+          "division": "West Coast Conference",
+          "school": "Portland",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-prst",
+          "abbr": "prst",
+          "espnId": "2502",
+          "name": "Portland State Vikings",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2502.png",
+          "division": "Big Sky Conference",
+          "school": "Portland State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pv",
+          "abbr": "pv",
+          "espnId": "2504",
+          "name": "Prairie View A&M Lady Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Prairie View A&M",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pres",
+          "abbr": "pres",
+          "espnId": "2506",
+          "name": "Presbyterian Blue Hose",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2506.png",
+          "division": "Big South Conference",
+          "school": "Presbyterian",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-prin",
+          "abbr": "prin",
+          "espnId": "163",
+          "name": "Princeton Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/163.png",
+          "division": "Ivy League",
+          "school": "Princeton",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-prov",
+          "abbr": "prov",
+          "espnId": "2507",
+          "name": "Providence Friars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2507.png",
+          "division": "Big East Conference",
+          "school": "Providence",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1992-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pur",
+          "abbr": "pur",
+          "espnId": "2509",
+          "name": "Purdue Boilermakers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+          "division": "Big Ten Conference",
+          "school": "Purdue",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1999-03-25T00:00:00Z",
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-pfw",
+          "abbr": "pfw",
+          "espnId": "2870",
+          "name": "Purdue Fort Wayne Mastodons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2870.png",
+          "division": "Horizon League",
+          "school": "Purdue Fort Wayne",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-quc",
+          "abbr": "quc",
+          "espnId": "2511",
+          "name": "Queens University Royals",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2511.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Queens University",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-quin",
+          "abbr": "quin",
+          "espnId": "2514",
+          "name": "Quinnipiac Bobcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2514.png",
+          "division": "Metro Conference",
+          "school": "Quinnipiac",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rad",
+          "abbr": "rad",
+          "espnId": "2515",
+          "name": "Radford Highlanders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2515.png",
+          "division": "Big South Conference",
+          "school": "Radford",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uri",
+          "abbr": "uri",
+          "espnId": "227",
+          "name": "Rhode Island Rams",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/227.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Rhode Island",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rice",
+          "abbr": "rice",
+          "espnId": "242",
+          "name": "Rice Owls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
+          "division": "American Conference",
+          "school": "Rice",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rich",
+          "abbr": "rich",
+          "espnId": "257",
+          "name": "Richmond Spiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/257.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Richmond",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rid",
+          "abbr": "rid",
+          "espnId": "2520",
+          "name": "Rider Broncs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2520.png",
+          "division": "Metro Conference",
+          "school": "Rider",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-rmu",
+          "abbr": "rmu",
+          "espnId": "2523",
+          "name": "Robert Morris Colonials",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
+          "division": "Horizon League",
+          "school": "Robert Morris",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rutg",
+          "abbr": "rutg",
+          "espnId": "164",
+          "name": "Rutgers Scarlet Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+          "division": "Big Ten Conference",
+          "school": "Rutgers",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sela",
+          "abbr": "sela",
+          "espnId": "2545",
+          "name": "SE Louisiana Lady Lions",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2545.png",
+          "division": "Southland Conference",
+          "school": "SE Louisiana",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-siue",
+          "abbr": "siue",
+          "espnId": "2565",
+          "name": "SIU Edwardsville Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2565.png",
+          "division": "Ohio Valley Conference",
+          "school": "SIU Edwardsville",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-smu",
+          "abbr": "smu",
+          "espnId": "2567",
+          "name": "SMU Mustangs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
+          "division": "Atlantic Coast Conference",
+          "school": "SMU",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sac",
+          "abbr": "sac",
+          "espnId": "16",
+          "name": "Sacramento State Hornets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/16.png",
+          "division": "Big West Conference",
+          "school": "Sacramento State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-shu",
+          "abbr": "shu",
+          "espnId": "2529",
+          "name": "Sacred Heart Pioneers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
+          "division": "Metro Conference",
+          "school": "Sacred Heart",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-joes",
+          "abbr": "joes",
+          "espnId": "2603",
+          "name": "Saint Joseph's Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2603.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Saint Joseph's",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-slu",
+          "abbr": "slu",
+          "espnId": "139",
+          "name": "Saint Louis Billikens",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
+          "division": "Atlantic 10 Conference",
+          "school": "Saint Louis",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-smc",
+          "abbr": "smc",
+          "espnId": "2608",
+          "name": "Saint Mary's Gaels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2608.png",
+          "division": "West Coast Conference",
+          "school": "Saint Mary's",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2001-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-spu",
+          "abbr": "spu",
+          "espnId": "2612",
+          "name": "Saint Peter's Peacocks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2612.png",
+          "division": "Metro Conference",
+          "school": "Saint Peter's",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2002-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-shsu",
+          "abbr": "shsu",
+          "espnId": "2534",
+          "name": "Sam Houston Bearkats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2534.png",
+          "division": "Conference USA",
+          "school": "Sam Houston",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-sam",
+          "abbr": "sam",
+          "espnId": "2535",
+          "name": "Samford Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png",
+          "division": "Southern Conference",
+          "school": "Samford",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sdsu",
+          "abbr": "sdsu",
+          "espnId": "21",
+          "name": "San Diego State Aztecs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
+          "division": "Pac-12 Conference",
+          "school": "San Diego State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usd",
+          "abbr": "usd",
+          "espnId": "301",
+          "name": "San Diego Toreros",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/301.png",
+          "division": "West Coast Conference",
+          "school": "San Diego",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2008-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sf",
+          "abbr": "sf",
+          "espnId": "2539",
+          "name": "San Francisco Dons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2539.png",
+          "division": "West Coast Conference",
+          "school": "San Francisco",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sjsu",
+          "abbr": "sjsu",
+          "espnId": "23",
+          "name": "San José State Spartans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/23.png",
+          "division": "Mountain West Conference",
+          "school": "San José State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-scu",
+          "abbr": "scu",
+          "espnId": "2541",
+          "name": "Santa Clara Broncos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2541.png",
+          "division": "West Coast Conference",
+          "school": "Santa Clara",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2005-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sea",
+          "abbr": "sea",
+          "espnId": "2547",
+          "name": "Seattle U Redhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2547.png",
+          "division": "West Coast Conference",
+          "school": "Seattle U",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-hall",
+          "abbr": "hall",
+          "espnId": "2550",
+          "name": "Seton Hall Pirates",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png",
+          "division": "Big East Conference",
+          "school": "Seton Hall",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sie",
+          "abbr": "sie",
+          "espnId": "2561",
+          "name": "Siena Saints",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2561.png",
+          "division": "Metro Conference",
+          "school": "Siena",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2001-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usa",
+          "abbr": "usa",
+          "espnId": "6",
+          "name": "South Alabama Jaguars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
+          "division": "Sun Belt Conference",
+          "school": "South Alabama",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1987-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sc",
+          "abbr": "sc",
+          "espnId": "2579",
+          "name": "South Carolina Gamecocks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+          "division": "Southeastern Conference",
+          "school": "South Carolina",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2024-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-scst",
+          "abbr": "scst",
+          "espnId": "2569",
+          "name": "South Carolina State Lady Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
+          "division": "Mid-Eastern Athletic Conference",
+          "school": "South Carolina State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1983-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-upst",
+          "abbr": "upst",
+          "espnId": "2908",
+          "name": "South Carolina Upstate Spartans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2908.png",
+          "division": "Big South Conference",
+          "school": "South Carolina Upstate",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-sdak",
+          "abbr": "sdak",
+          "espnId": "233",
+          "name": "South Dakota Coyotes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/233.png",
+          "division": "Summit League",
+          "school": "South Dakota",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sdst",
+          "abbr": "sdst",
+          "espnId": "2571",
+          "name": "South Dakota State Jackrabbits",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+          "division": "Summit League",
+          "school": "South Dakota State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usf",
+          "abbr": "usf",
+          "espnId": "58",
+          "name": "South Florida Bulls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/58.png",
+          "division": "American Conference",
+          "school": "South Florida",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-semo",
+          "abbr": "semo",
+          "espnId": "2546",
+          "name": "Southeast Missouri State Redhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
+          "division": "Ohio Valley Conference",
+          "school": "Southeast Missouri State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2007-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-siu",
+          "abbr": "siu",
+          "espnId": "79",
+          "name": "Southern Illinois Salukis",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/79.png",
+          "division": "Missouri Valley Conference",
+          "school": "Southern Illinois",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1992-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usi",
+          "abbr": "usi",
+          "espnId": "88",
+          "name": "Southern Indiana Screaming Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
+          "division": "Ohio Valley Conference",
+          "school": "Southern Indiana",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-sou",
+          "abbr": "sou",
+          "espnId": "2582",
+          "name": "Southern Jaguars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Southern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usm",
+          "abbr": "usm",
+          "espnId": "2572",
+          "name": "Southern Miss Lady Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
+          "division": "Sun Belt Conference",
+          "school": "Southern Miss",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1996-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-suu",
+          "abbr": "suu",
+          "espnId": "253",
+          "name": "Southern Utah Thunderbirds",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
+          "division": "Big Sky Conference",
+          "school": "Southern Utah",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sbu",
+          "abbr": "sbu",
+          "espnId": "179",
+          "name": "St. Bonaventure Bonnies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/179.png",
+          "division": "Atlantic 10 Conference",
+          "school": "St. Bonaventure",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2016-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sju",
+          "abbr": "sju",
+          "espnId": "2599",
+          "name": "St. John's Red Storm",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png",
+          "division": "Big East Conference",
+          "school": "St. John's",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-stmn",
+          "abbr": "stmn",
+          "espnId": "2900",
+          "name": "St. Thomas Tommies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+          "division": "Summit League",
+          "school": "St. Thomas",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-stan",
+          "abbr": "stan",
+          "espnId": "24",
+          "name": "Stanford Cardinal",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Stanford",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2021-03-25T00:00:00Z",
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sfa",
+          "abbr": "sfa",
+          "espnId": "2617",
+          "name": "Stephen F. Austin Ladyjacks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2617.png",
+          "division": "Southland Conference",
+          "school": "Stephen F. Austin",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-stet",
+          "abbr": "stet",
+          "espnId": "56",
+          "name": "Stetson Hatters",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png",
+          "division": "Atlantic Sun Conference",
+          "school": "Stetson",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2013-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sto",
+          "abbr": "sto",
+          "espnId": "284",
+          "name": "Stonehill Skyhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png",
+          "division": "Northeast Conference",
+          "school": "Stonehill",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-stbk",
+          "abbr": "stbk",
+          "espnId": "2619",
+          "name": "Stony Brook Seawolves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
+          "division": "Coastal Athletic Association",
+          "school": "Stony Brook",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-syr",
+          "abbr": "syr",
+          "espnId": "183",
+          "name": "Syracuse Orange",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Syracuse",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tcu",
+          "abbr": "tcu",
+          "espnId": "2628",
+          "name": "TCU Horned Frogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png",
+          "division": "Big 12 Conference",
+          "school": "TCU",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tar",
+          "abbr": "tar",
+          "espnId": "2627",
+          "name": "Tarleton State Texans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2627.png",
+          "division": "United Athletic Conference",
+          "school": "Tarleton State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-tem",
+          "abbr": "tem",
+          "espnId": "218",
+          "name": "Temple Owls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/218.png",
+          "division": "American Conference",
+          "school": "Temple",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tenn",
+          "abbr": "tenn",
+          "espnId": "2633",
+          "name": "Tennessee Lady Volunteers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633_ncw.png",
+          "division": "Southeastern Conference",
+          "school": "Tennessee",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2008-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tnst",
+          "abbr": "tnst",
+          "espnId": "2634",
+          "name": "Tennessee State Lady Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
+          "division": "Ohio Valley Conference",
+          "school": "Tennessee State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tntc",
+          "abbr": "tntc",
+          "espnId": "2635",
+          "name": "Tennessee Tech Golden Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2635.png",
+          "division": "Southern Conference",
+          "school": "Tennessee Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ta&m",
+          "abbr": "ta&m",
+          "espnId": "245",
+          "name": "Texas A&M Aggies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
+          "division": "Southeastern Conference",
+          "school": "Texas A&M",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2011-03-25T00:00:00Z",
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-amcc",
+          "abbr": "amcc",
+          "espnId": "357",
+          "name": "Texas A&M-Corpus Christi Islanders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/357.png",
+          "division": "Southland Conference",
+          "school": "Texas A&M-Corpus Christi",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tex",
+          "abbr": "tex",
+          "espnId": "251",
+          "name": "Texas Longhorns",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+          "division": "Southeastern Conference",
+          "school": "Texas",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1986-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-txso",
+          "abbr": "txso",
+          "espnId": "2640",
+          "name": "Texas Southern Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png",
+          "division": "Southwestern Athletic Conference",
+          "school": "Texas Southern",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-txst",
+          "abbr": "txst",
+          "espnId": "326",
+          "name": "Texas State Bobcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/326.png",
+          "division": "Pac-12 Conference",
+          "school": "Texas State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ttu",
+          "abbr": "ttu",
+          "espnId": "2641",
+          "name": "Texas Tech Lady Raiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png",
+          "division": "Big 12 Conference",
+          "school": "Texas Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1993-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tol",
+          "abbr": "tol",
+          "espnId": "2649",
+          "name": "Toledo Rockets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+          "division": "Mid-American Conference",
+          "school": "Toledo",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tow",
+          "abbr": "tow",
+          "espnId": "119",
+          "name": "Towson Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/119.png",
+          "division": "Coastal Athletic Association",
+          "school": "Towson",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2019-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-troy",
+          "abbr": "troy",
+          "espnId": "2653",
+          "name": "Troy Trojans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2653.png",
+          "division": "Sun Belt Conference",
+          "school": "Troy",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tuln",
+          "abbr": "tuln",
+          "espnId": "2655",
+          "name": "Tulane Green Wave",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+          "division": "American Conference",
+          "school": "Tulane",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-tlsa",
+          "abbr": "tlsa",
+          "espnId": "202",
+          "name": "Tulsa Golden Hurricane",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/202.png",
+          "division": "American Conference",
+          "school": "Tulsa",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2013-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uab",
+          "abbr": "uab",
+          "espnId": "5",
+          "name": "UAB Blazers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/5.png",
+          "division": "American Conference",
+          "school": "UAB",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2000-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ualb",
+          "abbr": "ualb",
+          "espnId": "399",
+          "name": "UAlbany Great Danes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/399.png",
+          "division": "America East Conference",
+          "school": "UAlbany",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucd",
+          "abbr": "ucd",
+          "espnId": "302",
+          "name": "UC Davis Aggies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
+          "division": "Mountain West Conference",
+          "school": "UC Davis",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uci",
+          "abbr": "uci",
+          "espnId": "300",
+          "name": "UC Irvine Anteaters",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/300.png",
+          "division": "Big West Conference",
+          "school": "UC Irvine",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucr",
+          "abbr": "ucr",
+          "espnId": "27",
+          "name": "UC Riverside Highlanders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/27.png",
+          "division": "Big West Conference",
+          "school": "UC Riverside",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2010-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucsd",
+          "abbr": "ucsd",
+          "espnId": "28",
+          "name": "UC San Diego Tritons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/28.png",
+          "division": "Big West Conference",
+          "school": "UC San Diego",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucsb",
+          "abbr": "ucsb",
+          "espnId": "2540",
+          "name": "UC Santa Barbara Gauchos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2540.png",
+          "division": "Big West Conference",
+          "school": "UC Santa Barbara",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2012-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucf",
+          "abbr": "ucf",
+          "espnId": "2116",
+          "name": "UCF Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png",
+          "division": "Big 12 Conference",
+          "school": "UCF",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-ucla",
+          "abbr": "ucla",
+          "espnId": "26",
+          "name": "UCLA Bruins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+          "division": "Big Ten Conference",
+          "school": "UCLA",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2026-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-conn",
+          "abbr": "conn",
+          "espnId": "41",
+          "name": "UConn Huskies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+          "division": "Big East Conference",
+          "school": "UConn",
+          "sport": "Women's Basketball",
+          "lastChampionship": "2025-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uic",
+          "abbr": "uic",
+          "espnId": "82",
+          "name": "UIC Flames",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/82.png",
+          "division": "Missouri Valley Conference",
+          "school": "UIC",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-ulm",
+          "abbr": "ulm",
+          "espnId": "2433",
+          "name": "UL Monroe Warhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
+          "division": "Sun Belt Conference",
+          "school": "UL Monroe",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "1987-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-umbc",
+          "abbr": "umbc",
+          "espnId": "2378",
+          "name": "UMBC Retrievers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2378.png",
+          "division": "America East Conference",
+          "school": "UMBC",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2007-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uml",
+          "abbr": "uml",
+          "espnId": "2349",
+          "name": "UMass Lowell River Hawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
+          "division": "America East Conference",
+          "school": "UMass Lowell",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unca",
+          "abbr": "unca",
+          "espnId": "2427",
+          "name": "UNC Asheville Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2427.png",
+          "division": "Big South Conference",
+          "school": "UNC Asheville",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2017-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uncg",
+          "abbr": "uncg",
+          "espnId": "2430",
+          "name": "UNC Greensboro Spartans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2430.png",
+          "division": "Southern Conference",
+          "school": "UNC Greensboro",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uncw",
+          "abbr": "uncw",
+          "espnId": "350",
+          "name": "UNC Wilmington Seahawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/350.png",
+          "division": "Coastal Athletic Association",
+          "school": "UNC Wilmington",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-unlv",
+          "abbr": "unlv",
+          "espnId": "2439",
+          "name": "UNLV Lady Rebels",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
+          "division": "Mountain West Conference",
+          "school": "UNLV",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usc",
+          "abbr": "usc",
+          "espnId": "30",
+          "name": "USC Trojans",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+          "division": "Big Ten Conference",
+          "school": "USC",
+          "sport": "Women's Basketball",
+          "lastChampionship": "1984-03-25T00:00:00Z",
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uta",
+          "abbr": "uta",
+          "espnId": "250",
+          "name": "UT Arlington Mavericks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/250.png",
+          "division": "United Athletic Conference",
+          "school": "UT Arlington",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-utm",
+          "abbr": "utm",
+          "espnId": "2630",
+          "name": "UT Martin Skyhawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2630.png",
+          "division": "Ohio Valley Conference",
+          "school": "UT Martin",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2024-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-rgv",
+          "abbr": "rgv",
+          "espnId": "292",
+          "name": "UT Rio Grande Valley Vaqueros",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/292.png",
+          "division": "Southland Conference",
+          "school": "UT Rio Grande Valley",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-utep",
+          "abbr": "utep",
+          "espnId": "2638",
+          "name": "UTEP Miners",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2638.png",
+          "division": "Mountain West Conference",
+          "school": "UTEP",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2012-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-utsa",
+          "abbr": "utsa",
+          "espnId": "2636",
+          "name": "UTSA Roadrunners",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
+          "division": "American Conference",
+          "school": "UTSA",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-usu",
+          "abbr": "usu",
+          "espnId": "328",
+          "name": "Utah State Aggies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/328.png",
+          "division": "Pac-12 Conference",
+          "school": "Utah State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-utu",
+          "abbr": "utu",
+          "espnId": "3101",
+          "name": "Utah Tech Trailblazers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
+          "division": "Big Sky Conference",
+          "school": "Utah Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-utah",
+          "abbr": "utah",
+          "espnId": "254",
+          "name": "Utah Utes",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+          "division": "Big 12 Conference",
+          "school": "Utah",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uvu",
+          "abbr": "uvu",
+          "espnId": "3084",
+          "name": "Utah Valley Wolverines",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3084.png",
+          "division": "Big West Conference",
+          "school": "Utah Valley",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-vcu",
+          "abbr": "vcu",
+          "espnId": "2670",
+          "name": "VCU Rams",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2670.png",
+          "division": "Atlantic 10 Conference",
+          "school": "VCU",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-val",
+          "abbr": "val",
+          "espnId": "2674",
+          "name": "Valparaiso Beacons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2674.png",
+          "division": "Missouri Valley Conference",
+          "school": "Valparaiso",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2004-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-van",
+          "abbr": "van",
+          "espnId": "238",
+          "name": "Vanderbilt Commodores",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
+          "division": "Southeastern Conference",
+          "school": "Vanderbilt",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uvm",
+          "abbr": "uvm",
+          "espnId": "261",
+          "name": "Vermont Catamounts",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+          "division": "America East Conference",
+          "school": "Vermont",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-vill",
+          "abbr": "vill",
+          "espnId": "222",
+          "name": "Villanova Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+          "division": "Big East Conference",
+          "school": "Villanova",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uva",
+          "abbr": "uva",
+          "espnId": "258",
+          "name": "Virginia Cavaliers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Virginia",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-vt",
+          "abbr": "vt",
+          "espnId": "259",
+          "name": "Virginia Tech Hokies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/259.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Virginia Tech",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wag",
+          "abbr": "wag",
+          "espnId": "2681",
+          "name": "Wagner Seahawks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2681.png",
+          "division": "Northeast Conference",
+          "school": "Wagner",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-wake",
+          "abbr": "wake",
+          "espnId": "154",
+          "name": "Wake Forest Demon Deacons",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+          "division": "Atlantic Coast Conference",
+          "school": "Wake Forest",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wash",
+          "abbr": "wash",
+          "espnId": "264",
+          "name": "Washington Huskies",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+          "division": "Big Ten Conference",
+          "school": "Washington",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wsu",
+          "abbr": "wsu",
+          "espnId": "265",
+          "name": "Washington State Cougars",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/265.png",
+          "division": "Pac-12 Conference",
+          "school": "Washington State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2023-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-web",
+          "abbr": "web",
+          "espnId": "2692",
+          "name": "Weber State Wildcats",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2692.png",
+          "division": "Big Sky Conference",
+          "school": "Weber State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-uwf",
+          "abbr": "uwf",
+          "espnId": "2697",
+          "name": "West Florida Argonauts",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2697.png",
+          "division": "Atlantic Sun Conference",
+          "school": "West Florida",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-wga",
+          "abbr": "wga",
+          "espnId": "2698",
+          "name": "West Georgia Wolves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+          "division": "United Athletic Conference",
+          "school": "West Georgia",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-wvu",
+          "abbr": "wvu",
+          "espnId": "277",
+          "name": "West Virginia Mountaineers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
+          "division": "Big 12 Conference",
+          "school": "West Virginia",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wcu",
+          "abbr": "wcu",
+          "espnId": "2717",
+          "name": "Western Carolina Catamounts",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2717.png",
+          "division": "Southern Conference",
+          "school": "Western Carolina",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2009-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wiu",
+          "abbr": "wiu",
+          "espnId": "2710",
+          "name": "Western Illinois Leathernecks",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2710.png",
+          "division": "Ohio Valley Conference",
+          "school": "Western Illinois",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2026-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wku",
+          "abbr": "wku",
+          "espnId": "98",
+          "name": "Western Kentucky Lady Toppers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
+          "division": "Conference USA",
+          "school": "Western Kentucky",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wmu",
+          "abbr": "wmu",
+          "espnId": "2711",
+          "name": "Western Michigan Broncos",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
+          "division": "Mid-American Conference",
+          "school": "Western Michigan",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2003-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wich",
+          "abbr": "wich",
+          "espnId": "2724",
+          "name": "Wichita State Shockers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+          "division": "American Conference",
+          "school": "Wichita State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-w&m",
+          "abbr": "w&m",
+          "espnId": "2729",
+          "name": "William & Mary Tribe",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2729.png",
+          "division": "Coastal Athletic Association",
+          "school": "William & Mary",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2025-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-win",
+          "abbr": "win",
+          "espnId": "2737",
+          "name": "Winthrop Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2737.png",
+          "division": "Big South Conference",
+          "school": "Winthrop",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2014-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wis",
+          "abbr": "wis",
+          "espnId": "275",
+          "name": "Wisconsin Badgers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
+          "division": "Big Ten Conference",
+          "school": "Wisconsin",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2010-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wof",
+          "abbr": "wof",
+          "espnId": "2747",
+          "name": "Wofford Terriers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2747.png",
+          "division": "Southern Conference",
+          "school": "Wofford",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-wrst",
+          "abbr": "wrst",
+          "espnId": "2750",
+          "name": "Wright State Raiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2750.png",
+          "division": "Horizon League",
+          "school": "Wright State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-wyo",
+          "abbr": "wyo",
+          "espnId": "2751",
+          "name": "Wyoming Cowgirls",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
+          "division": "Mountain West Conference",
+          "school": "Wyoming",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2021-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-xav",
+          "abbr": "xav",
+          "espnId": "2752",
+          "name": "Xavier Musketeers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2752.png",
+          "division": "Big East Conference",
+          "school": "Xavier",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2011-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-yale",
+          "abbr": "yale",
+          "espnId": "43",
+          "name": "Yale Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/43.png",
+          "division": "Ivy League",
+          "school": "Yale",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": null
+        },
+        {
+          "id": "ncaaw-ysu",
+          "abbr": "ysu",
+          "espnId": "2754",
+          "name": "Youngstown State Penguins",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2754.png",
+          "division": "Horizon League",
+          "school": "Youngstown State",
+          "sport": "Women's Basketball",
+          "lastChampionship": null,
+          "lastAppearance": "2000-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        }
+      ],
+      "intro": "Every Division I program, ranked by how long it has been."
     }
   }
 }
