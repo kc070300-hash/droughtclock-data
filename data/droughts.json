@@ -9451,10 +9451,28 @@
           "division": "Southeastern Conference",
           "school": "Alabama",
           "lastChampionship": "2021-01-12T04:45:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-01-02T00:13:10Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastChampionship": [
+              "401240174",
+              "2021-01-11",
+              "ALA",
+              52,
+              "OSU",
+              24
+            ],
+            "lastAppearance": [
+              "401769072",
+              "2026-01-01",
+              "IU",
+              38,
+              "ALA",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaf-alst",
@@ -9597,7 +9615,17 @@
           "division": "Big 12 Conference",
           "school": "Arizona State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-01-01T22:06:25Z",
+          "games": {
+            "lastAppearance": [
+              "401677182",
+              "2025-01-01",
+              "ASU",
+              31,
+              "TEX",
+              39
+            ]
+          }
         },
         {
           "id": "ncaaf-ariz",
@@ -9716,7 +9744,17 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastChampionship": [
+              "310102483",
+              "2011-01-10",
+              "ORE",
+              19,
+              "AUB",
+              22
+            ]
+          }
         },
         {
           "id": "ncaaf-augs",
@@ -9837,10 +9875,20 @@
           "division": "Big 12 Conference",
           "school": "BYU",
           "lastChampionship": "1985-01-02T04:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-12-19T04:19:38Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401874295",
+              "2026-12-18",
+              "BYU",
+              31,
+              "IU",
+              21
+            ]
+          }
         },
         {
           "id": "ncaaf-bak",
@@ -10049,7 +10097,17 @@
           "division": "Pac-12 Conference",
           "school": "Boise State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-12-20T00:18:05Z",
+          "games": {
+            "lastAppearance": [
+              "401874297",
+              "2026-12-19",
+              "TEX",
+              44,
+              "BOIS",
+              18
+            ]
+          }
         },
         {
           "id": "ncaaf-bc",
@@ -10561,10 +10619,28 @@
           "division": "Atlantic Coast Conference",
           "school": "Clemson",
           "lastChampionship": "2019-01-08T04:45:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2024-12-22T00:36:44Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401677176",
+              "2024-12-21",
+              "TEX",
+              38,
+              "CLEM",
+              24
+            ],
+            "lastChampionship": [
+              "401032087",
+              "2019-01-07",
+              "ALA",
+              16,
+              "CLEM",
+              44
+            ]
+          }
         },
         {
           "id": "ncaaf-ccu",
@@ -11332,7 +11408,17 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastChampionship": [
+              "290080201",
+              "2009-01-08",
+              "OKLA",
+              14,
+              "FLA",
+              24
+            ]
+          }
         },
         {
           "id": "ncaaf-fiu",
@@ -11357,7 +11443,17 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastChampionship": [
+              "340060002",
+              "2014-01-06",
+              "AUB",
+              31,
+              "FSU",
+              34
+            ]
+          }
         },
         {
           "id": "ncaaf-for",
@@ -11566,7 +11662,25 @@
           "division": "Southeastern Conference",
           "school": "Georgia",
           "lastChampionship": "2023-01-10T04:30:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-01-02T04:47:08Z",
+          "games": {
+            "lastAppearance": [
+              "401769073",
+              "2026-01-01",
+              "UGA",
+              34,
+              "MISS",
+              39
+            ],
+            "lastChampionship": [
+              "401442010",
+              "2023-01-09",
+              "UGA",
+              65,
+              "TCU",
+              7
+            ]
+          },
           "approx": [
             "lastChampionship"
           ]
@@ -12028,11 +12142,26 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
           "division": "Big Ten Conference",
           "school": "Indiana",
-          "lastChampionship": "2026-01-20T03:50:00Z",
-          "lastAppearance": null,
-          "approx": [
-            "lastChampionship"
-          ]
+          "lastChampionship": "2026-01-20T04:20:16Z",
+          "lastAppearance": "2026-12-19T04:19:38Z",
+          "games": {
+            "lastAppearance": [
+              "401874295",
+              "2026-12-18",
+              "BYU",
+              31,
+              "IU",
+              21
+            ],
+            "lastChampionship": [
+              "401769076",
+              "2026-01-19",
+              "IU",
+              27,
+              "MIA",
+              21
+            ]
+          }
         },
         {
           "id": "ncaaf-inst",
@@ -12065,10 +12194,20 @@
           "division": "Big Ten Conference",
           "school": "Iowa",
           "lastChampionship": "1958-12-01T00:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-12-19T20:41:52Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401874296",
+              "2026-12-19",
+              "TENN",
+              24,
+              "IOWA",
+              25
+            ]
+          }
         },
         {
           "id": "ncaaf-isu",
@@ -12123,7 +12262,17 @@
           "division": "Sun Belt - East",
           "school": "James Madison",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-12-21T04:33:00Z",
+          "games": {
+            "lastAppearance": [
+              "401779843",
+              "2025-12-20",
+              "ORE",
+              51,
+              "JMU",
+              34
+            ]
+          }
         },
         {
           "id": "ncaaf-jcu",
@@ -12320,11 +12469,26 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
           "division": "Southeastern Conference",
           "school": "LSU",
-          "lastChampionship": "2020-01-14T04:45:00Z",
-          "lastAppearance": null,
-          "approx": [
-            "lastChampionship"
-          ]
+          "lastChampionship": "2020-01-14T04:59:28Z",
+          "lastAppearance": "2020-01-14T04:59:28Z",
+          "games": {
+            "lastChampionship": [
+              "401135295",
+              "2020-01-13",
+              "LSU",
+              42,
+              "CLEM",
+              25
+            ],
+            "lastAppearance": [
+              "401135295",
+              "2020-01-13",
+              "LSU",
+              42,
+              "CLEM",
+              25
+            ]
+          }
         },
         {
           "id": "ncaaf-ulv",
@@ -12902,10 +13066,20 @@
           "division": "Atlantic Coast Conference",
           "school": "Miami",
           "lastChampionship": "2002-01-04T04:15:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-12-20T05:09:07Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401874298",
+              "2026-12-19",
+              "MIA",
+              35,
+              "TTU",
+              33
+            ]
+          }
         },
         {
           "id": "ncaaf-msu",
@@ -12941,7 +13115,25 @@
           "division": "Big Ten Conference",
           "school": "Michigan",
           "lastChampionship": "2024-01-09T04:30:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2024-01-09T04:11:51Z",
+          "games": {
+            "lastAppearance": [
+              "401551789",
+              "2024-01-08",
+              "MICH",
+              34,
+              "WASH",
+              13
+            ],
+            "lastChampionship": [
+              "401551789",
+              "2024-01-08",
+              "MICH",
+              34,
+              "WASH",
+              13
+            ]
+          },
           "approx": [
             "lastChampionship"
           ]
@@ -13687,10 +13879,20 @@
           "division": "FBS Independents",
           "school": "Notre Dame",
           "lastChampionship": "1989-01-02T04:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2025-01-21T04:07:32Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401677192",
+              "2025-01-20",
+              "ND",
+              23,
+              "OSU",
+              34
+            ]
+          }
         },
         {
           "id": "ncaaf-obe",
@@ -13744,11 +13946,26 @@
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
           "division": "Big Ten Conference",
           "school": "Ohio State",
-          "lastChampionship": "2025-01-21T03:50:00Z",
-          "lastAppearance": null,
-          "approx": [
-            "lastChampionship"
-          ]
+          "lastChampionship": "2025-01-21T04:07:32Z",
+          "lastAppearance": "2026-01-01T03:50:02Z",
+          "games": {
+            "lastAppearance": [
+              "401769070",
+              "2025-12-31",
+              "OSU",
+              14,
+              "MIA",
+              24
+            ],
+            "lastChampionship": [
+              "401677192",
+              "2025-01-20",
+              "ND",
+              23,
+              "OSU",
+              34
+            ]
+          }
         },
         {
           "id": "ncaaf-okbu",
@@ -13770,10 +13987,20 @@
           "division": "Southeastern Conference",
           "school": "Oklahoma",
           "lastChampionship": "2001-01-04T04:15:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2025-12-20T04:41:24Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401779840",
+              "2025-12-19",
+              "OU",
+              24,
+              "ALA",
+              34
+            ]
+          }
         },
         {
           "id": "ncaaf-okst",
@@ -13806,10 +14033,20 @@
           "division": "Southeastern Conference",
           "school": "Ole Miss",
           "lastChampionship": "1960-12-01T00:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-01-09T04:29:48Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401769075",
+              "2026-01-08",
+              "MISS",
+              27,
+              "MIA",
+              31
+            ]
+          }
         },
         {
           "id": "ncaaf-uoo",
@@ -13831,7 +14068,17 @@
           "division": "Big Ten Conference",
           "school": "Oregon",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-01-10T04:08:32Z",
+          "games": {
+            "lastAppearance": [
+              "401769074",
+              "2026-01-09",
+              "IU",
+              56,
+              "ORE",
+              22
+            ]
+          }
         },
         {
           "id": "ncaaf-orst",
@@ -13897,10 +14144,20 @@
           "division": "Big Ten Conference",
           "school": "Penn State",
           "lastChampionship": "1987-01-02T04:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2025-01-10T04:14:23Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401677189",
+              "2025-01-09",
+              "PSU",
+              24,
+              "ND",
+              27
+            ]
+          }
         },
         {
           "id": "ncaaf-penn",
@@ -14410,10 +14667,20 @@
           "division": "Southeastern Conference",
           "school": "Texas A&M",
           "lastChampionship": "1939-12-01T00:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2025-12-20T20:32:28Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401779841",
+              "2025-12-20",
+              "TA&M",
+              3,
+              "MIA",
+              10
+            ]
+          }
         },
         {
           "id": "ncaaf-tex",
@@ -14424,10 +14691,20 @@
           "division": "Southeastern Conference",
           "school": "Texas",
           "lastChampionship": "2006-01-05T04:30:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2026-12-20T00:18:05Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401874297",
+              "2026-12-19",
+              "TEX",
+              44,
+              "BOIS",
+              18
+            ]
+          }
         },
         {
           "id": "ncaaf-txst",
@@ -14796,10 +15073,20 @@
           "division": "Big Ten Conference",
           "school": "Washington",
           "lastChampionship": "1992-01-02T04:00:00Z",
-          "lastAppearance": null,
+          "lastAppearance": "2024-01-09T04:11:51Z",
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401551789",
+              "2024-01-08",
+              "MICH",
+              34,
+              "WASH",
+              13
+            ]
+          }
         },
         {
           "id": "ncaaf-wumo",
