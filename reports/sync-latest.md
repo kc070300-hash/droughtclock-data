@@ -1,8 +1,23 @@
 # Sync teams (code version 21)
 
-- ncaab: 365 teams from ESPN (0 added, 0 updated), conferences found for 365
-- ncaaw: created league, 363 teams from ESPN (363 added, 0 updated), conferences found for 363
-- ncaab: 0 program(s) updated from ncaab-champions.json
-- ncaab: 0 program(s) updated from ncaab-appearances.json; NOT matched to a team (check the spelling): Oklahoma City (1973), NYU (1963), Loyola (LA) (1958), CCNY (1950), Hardin-Simmons (1957), Cal State Los Angeles (1974), Catholic (1944), Hartford (2021), Lebanon Valley (1953), Springfield (1940), Trinity (TX) (1969), Tufts (1945), Wayne State (MI) (1956), West Texas A&M (1955), Williams (1955)
-- ncaaw: 17 program(s) updated from ncaaw-champions.json
-- ncaaw: 299 program(s) updated from ncaaw-appearances.json; NOT matched to a team (check the spelling): Saint Francis (PA) (2018), Hartford (2011), Penn (2017), Savannah State (2015), St. Francis Brooklyn (2015), Cheyney (1984)
+- ncaawv: created league, 347 teams from ESPN (347 added, 0 updated), conferences found for 347
+- ncaamh: created league, 62 teams from ESPN (62 added, 0 updated), conferences found for 62
+- ncaawh: created league, 45 teams from ESPN (45 added, 0 updated), no conference info
+- ncaabsb: created league, 365 teams from ESPN (76 smaller-division programs left out) (365 added, 0 updated), conferences found for 365
+- ncaasb: created league, 366 teams from ESPN (80 smaller-division programs left out) (366 added, 0 updated), conferences found for 366
+- ncaams: created league, 213 teams from ESPN (58 smaller-division programs left out) (213 added, 0 updated), conferences found for 213
+- ncaaws: created league, 348 teams from ESPN (70 smaller-division programs left out) (348 added, 0 updated), conferences found for 348
+- ncaawv: 13 program(s) updated from ncaawv-champions.json
+- ncaawv: 261 program(s) updated from ncaawv-appearances.json; NOT matched to a team (check the spelling): Penn (2010), Lamar (2008), Sam Houston State (1996)
+- ncaamh: 24 program(s) updated from ncaamh-champions.json
+- ncaamh: 54 program(s) updated from ncaamh-appearances.json; NOT matched to a team (check the spelling): Miami (2015), American International (2022), Mercyhurst (2005), Alabama Huntsville (2010), Wayne State (2003)
+- ncaawh: 5 program(s) updated from ncaawh-champions.json
+- ncaawh: 28 program(s) updated from ncaawh-appearances.json; NOT matched to a team (check the spelling): North Dakota (2013), Niagara (2002), Long Island (2023)
+- ncaabsb: 32 program(s) updated from ncaabsb-champions.json
+- ncaabsb: 114 program(s) updated from ncaabsb-appearances.json; NOT matched to a team (check the spelling): Cal State Los Angeles (1977), Ithaca (1962), NYU (1969), Rollins (1954), Springfield (1955), UTRGV (1971), Tufts (1950)
+- ncaasb: 14 program(s) updated from ncaasb-champions.json
+- ncaasb: 87 program(s) updated from ncaasb-appearances.json
+- ncaams: 27 program(s) updated from ncaams-champions.json
+- ncaams: 183 program(s) updated from ncaams-appearances.json; NOT matched to a team (check the spelling): Penn (2024)
+- ncaaws: 11 program(s) updated from ncaaws-champions.json
+- ncaaws: 243 program(s) updated from ncaaws-appearances.json; NOT matched to a team (check the spelling): Hartford (2006), Colorado College (2013), Penn (2010), Saint Francis (PA) (2017), Mississippi Valley State (2012), USC Upstate (2024)
