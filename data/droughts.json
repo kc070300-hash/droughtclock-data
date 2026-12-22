@@ -9373,6 +9373,21 @@
           ],
           "featuredYears": 5,
           "short": "Playoff"
+        },
+        {
+          "key": "conference",
+          "field": "lastConference",
+          "icon": "🎖️",
+          "label": "Last Conference Title Game Win",
+          "clockLabel": "Since Last Conference Championship Game Win",
+          "thresholds": [
+            730,
+            2555,
+            5110
+          ],
+          "featuredYears": 5,
+          "short": "Conference",
+          "neverLabel": "None since 2002"
         }
       ],
       "teams": [
@@ -9385,7 +9400,8 @@
           "division": "Mountain West Conference",
           "school": "Air Force",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-akr",
@@ -9396,7 +9412,8 @@
           "division": "Mid-American Conference",
           "school": "Akron",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ala",
@@ -9428,7 +9445,8 @@
               "ALA",
               3
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-app",
@@ -9439,7 +9457,8 @@
           "division": "Sun Belt - East",
           "school": "App State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-asu",
@@ -9460,7 +9479,8 @@
               "TEX",
               39
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ariz",
@@ -9471,7 +9491,8 @@
           "division": "Big 12 Conference",
           "school": "Arizona",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ark",
@@ -9485,7 +9506,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-arst",
@@ -9496,7 +9518,8 @@
           "division": "Sun Belt - West",
           "school": "Arkansas State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-army",
@@ -9510,7 +9533,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-aub",
@@ -9534,7 +9558,8 @@
               "AUB",
               22
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-byu",
@@ -9558,7 +9583,8 @@
               "IU",
               21
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ball",
@@ -9569,7 +9595,8 @@
           "division": "Mid-American Conference",
           "school": "Ball State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-bay",
@@ -9580,7 +9607,8 @@
           "division": "Big 12 Conference",
           "school": "Baylor",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-bois",
@@ -9601,7 +9629,8 @@
               "BOIS",
               18
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-bc",
@@ -9612,7 +9641,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Boston College",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-bgsu",
@@ -9623,7 +9653,8 @@
           "division": "Mid-American Conference",
           "school": "Bowling Green",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-buf",
@@ -9634,7 +9665,8 @@
           "division": "Mid-American Conference",
           "school": "Buffalo",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-cal",
@@ -9648,7 +9680,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-cmu",
@@ -9659,7 +9692,8 @@
           "division": "Mid-American Conference",
           "school": "Central Michigan",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-clt",
@@ -9670,7 +9704,8 @@
           "division": "American Conference",
           "school": "Charlotte",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-chi",
@@ -9684,7 +9719,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-cin",
@@ -9705,7 +9741,8 @@
               "CIN",
               6
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-clem",
@@ -9737,7 +9774,8 @@
               "CLEM",
               44
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ccu",
@@ -9748,7 +9786,8 @@
           "division": "Sun Belt - East",
           "school": "Coastal Carolina",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-colo",
@@ -9762,7 +9801,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-csu",
@@ -9773,7 +9813,8 @@
           "division": "Pac-12 Conference",
           "school": "Colorado State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-cor",
@@ -9787,7 +9828,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-del",
@@ -9798,7 +9840,8 @@
           "division": "Conference USA",
           "school": "Delaware",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-duke",
@@ -9809,7 +9852,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Duke",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ecu",
@@ -9820,7 +9864,8 @@
           "division": "American Conference",
           "school": "East Carolina",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-emu",
@@ -9831,7 +9876,8 @@
           "division": "Mid-American Conference",
           "school": "Eastern Michigan",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-fau",
@@ -9842,7 +9888,8 @@
           "division": "American Conference",
           "school": "Florida Atlantic",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-fla",
@@ -9866,7 +9913,8 @@
               "FLA",
               24
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-fiu",
@@ -9877,7 +9925,8 @@
           "division": "Conference USA",
           "school": "Florida International",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-fsu",
@@ -9910,7 +9959,8 @@
               "ORE",
               59
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-fres",
@@ -9921,7 +9971,8 @@
           "division": "Pac-12 Conference",
           "school": "Fresno State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-uga",
@@ -9953,7 +10004,8 @@
           },
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-gaso",
@@ -9964,7 +10016,8 @@
           "division": "Sun Belt - East",
           "school": "Georgia Southern",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-gast",
@@ -9975,7 +10028,8 @@
           "division": "Sun Belt - East",
           "school": "Georgia State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-gt",
@@ -9989,7 +10043,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-harv",
@@ -10003,7 +10058,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-haw",
@@ -10014,7 +10070,8 @@
           "division": "Mountain West Conference",
           "school": "Hawai'i",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-hou",
@@ -10025,7 +10082,8 @@
           "division": "Big 12 Conference",
           "school": "Houston",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ill",
@@ -10039,7 +10097,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-iu",
@@ -10068,7 +10127,8 @@
               "MIA",
               21
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-iowa",
@@ -10092,7 +10152,8 @@
               "IOWA",
               25
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-isu",
@@ -10103,7 +10164,8 @@
           "division": "Big 12 Conference",
           "school": "Iowa State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-jxst",
@@ -10114,7 +10176,8 @@
           "division": "Conference USA",
           "school": "Jacksonville State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-jmu",
@@ -10135,7 +10198,8 @@
               "JMU",
               34
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ku",
@@ -10146,7 +10210,8 @@
           "division": "Big 12 Conference",
           "school": "Kansas",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ksu",
@@ -10157,7 +10222,8 @@
           "division": "Big 12 Conference",
           "school": "Kansas State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-kenn",
@@ -10168,7 +10234,8 @@
           "division": "Conference USA",
           "school": "Kennesaw State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-kent",
@@ -10179,7 +10246,8 @@
           "division": "Mid-American Conference",
           "school": "Kent State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-uk",
@@ -10190,7 +10258,8 @@
           "division": "Southeastern Conference",
           "school": "Kentucky",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-lsu",
@@ -10219,7 +10288,8 @@
               "CLEM",
               25
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-laf",
@@ -10233,7 +10303,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-lib",
@@ -10244,7 +10315,8 @@
           "division": "Conference USA",
           "school": "Liberty",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ul",
@@ -10255,7 +10327,8 @@
           "division": "Sun Belt - West",
           "school": "Louisiana",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-lt",
@@ -10266,7 +10339,8 @@
           "division": "Sun Belt - West",
           "school": "Louisiana Tech",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-lou",
@@ -10277,7 +10351,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Louisville",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-mrsh",
@@ -10288,7 +10363,8 @@
           "division": "Sun Belt - East",
           "school": "Marshall",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-md",
@@ -10302,7 +10378,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-mass",
@@ -10313,7 +10390,8 @@
           "division": "Mid-American Conference",
           "school": "Massachusetts",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-mem",
@@ -10324,7 +10402,8 @@
           "division": "American Conference",
           "school": "Memphis",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-m-oh",
@@ -10335,7 +10414,8 @@
           "division": "Mid-American Conference",
           "school": "Miami (OH)",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-mia",
@@ -10359,7 +10439,8 @@
               "TTU",
               33
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-msu",
@@ -10384,7 +10465,8 @@
               "MSU",
               0
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-mich",
@@ -10416,7 +10498,8 @@
           },
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-mtsu",
@@ -10427,7 +10510,8 @@
           "division": "Conference USA",
           "school": "Middle Tennessee",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-minn",
@@ -10441,7 +10525,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-msst",
@@ -10452,7 +10537,8 @@
           "division": "Southeastern Conference",
           "school": "Mississippi State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-miz",
@@ -10463,7 +10549,8 @@
           "division": "Southeastern Conference",
           "school": "Missouri",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ncsu",
@@ -10474,7 +10561,8 @@
           "division": "Atlantic Coast Conference",
           "school": "NC State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-navy",
@@ -10485,7 +10573,8 @@
           "division": "American Conference",
           "school": "Navy",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-neb",
@@ -10499,7 +10588,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-nev",
@@ -10510,7 +10600,8 @@
           "division": "Mountain West Conference",
           "school": "Nevada",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-unm",
@@ -10521,7 +10612,8 @@
           "division": "Mountain West Conference",
           "school": "New Mexico",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-nmsu",
@@ -10532,7 +10624,8 @@
           "division": "Conference USA",
           "school": "New Mexico State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-unc",
@@ -10543,7 +10636,8 @@
           "division": "Atlantic Coast Conference",
           "school": "North Carolina",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ndsu",
@@ -10554,7 +10648,8 @@
           "division": "Mountain West Conference",
           "school": "North Dakota State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-unt",
@@ -10565,7 +10660,8 @@
           "division": "American Conference",
           "school": "North Texas",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-niu",
@@ -10576,7 +10672,8 @@
           "division": "Mountain West Conference",
           "school": "Northern Illinois",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-nu",
@@ -10587,7 +10684,8 @@
           "division": "Big Ten Conference",
           "school": "Northwestern",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-nd",
@@ -10611,7 +10709,8 @@
               "OSU",
               34
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ohio",
@@ -10622,7 +10721,8 @@
           "division": "Mid-American Conference",
           "school": "Ohio",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-osu",
@@ -10651,7 +10751,8 @@
               "OSU",
               34
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ou",
@@ -10675,7 +10776,8 @@
               "ALA",
               34
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-okst",
@@ -10686,7 +10788,8 @@
           "division": "Big 12 Conference",
           "school": "Oklahoma State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-odu",
@@ -10697,7 +10800,8 @@
           "division": "Sun Belt - East",
           "school": "Old Dominion",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-miss",
@@ -10721,7 +10825,8 @@
               "MIA",
               31
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ore",
@@ -10742,7 +10847,8 @@
               "ORE",
               22
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-orst",
@@ -10753,7 +10859,8 @@
           "division": "Pac-12 Conference",
           "school": "Oregon State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-psu",
@@ -10777,7 +10884,8 @@
               "ND",
               27
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-pitt",
@@ -10791,7 +10899,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-prin",
@@ -10805,7 +10914,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-rice",
@@ -10816,7 +10926,8 @@
           "division": "American Conference",
           "school": "Rice",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-rutg",
@@ -10830,7 +10941,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-sac",
@@ -10841,7 +10953,8 @@
           "division": "Mid-American Conference",
           "school": "Sacramento State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-sdsu",
@@ -10852,7 +10965,8 @@
           "division": "Pac-12 Conference",
           "school": "San Diego State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-sjsu",
@@ -10863,7 +10977,8 @@
           "division": "Mountain West Conference",
           "school": "San José State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-usa",
@@ -10874,7 +10989,8 @@
           "division": "Sun Belt - West",
           "school": "South Alabama",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-usf",
@@ -10885,7 +11001,8 @@
           "division": "American Conference",
           "school": "South Florida",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-stan",
@@ -10899,7 +11016,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-syr",
@@ -10913,7 +11031,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-tem",
@@ -10924,7 +11043,8 @@
           "division": "American Conference",
           "school": "Temple",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ta&m",
@@ -10948,7 +11068,8 @@
               "MIA",
               10
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-tex",
@@ -10972,7 +11093,8 @@
               "BOIS",
               18
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-txst",
@@ -10983,7 +11105,8 @@
           "division": "Pac-12 Conference",
           "school": "Texas State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-tlsa",
@@ -10994,7 +11117,8 @@
           "division": "American Conference",
           "school": "Tulsa",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-uab",
@@ -11005,7 +11129,8 @@
           "division": "American Conference",
           "school": "UAB",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ucf",
@@ -11016,7 +11141,8 @@
           "division": "Big 12 Conference",
           "school": "UCF",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ucla",
@@ -11030,7 +11156,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-conn",
@@ -11041,7 +11168,8 @@
           "division": "FBS Independents",
           "school": "UConn",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-ulm",
@@ -11052,7 +11180,8 @@
           "division": "Sun Belt - West",
           "school": "UL Monroe",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-unlv",
@@ -11063,7 +11192,8 @@
           "division": "Mountain West Conference",
           "school": "UNLV",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-usc",
@@ -11077,7 +11207,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-usu",
@@ -11088,7 +11219,8 @@
           "division": "Pac-12 Conference",
           "school": "Utah State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-utah",
@@ -11099,7 +11231,8 @@
           "division": "Big 12 Conference",
           "school": "Utah",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-van",
@@ -11110,7 +11243,8 @@
           "division": "Southeastern Conference",
           "school": "Vanderbilt",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-uva",
@@ -11121,7 +11255,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Virginia",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-vt",
@@ -11132,7 +11267,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Virginia Tech",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wake",
@@ -11143,7 +11279,8 @@
           "division": "Atlantic Coast Conference",
           "school": "Wake Forest",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wash",
@@ -11167,7 +11304,8 @@
               "WASH",
               13
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-wsu",
@@ -11178,7 +11316,8 @@
           "division": "Pac-12 Conference",
           "school": "Washington State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wvu",
@@ -11189,7 +11328,8 @@
           "division": "Big 12 Conference",
           "school": "West Virginia",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wku",
@@ -11200,7 +11340,8 @@
           "division": "Conference USA",
           "school": "Western Kentucky",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wis",
@@ -11211,7 +11352,8 @@
           "division": "Big Ten Conference",
           "school": "Wisconsin",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-yale",
@@ -11225,7 +11367,8 @@
           "lastAppearance": null,
           "approx": [
             "lastChampionship"
-          ]
+          ],
+          "lastConference": null
         },
         {
           "id": "ncaaf-utsa",
@@ -11236,7 +11379,8 @@
           "division": "American Conference",
           "school": "UTSA",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-tuln",
@@ -11257,7 +11401,8 @@
               "TULN",
               10
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-smu",
@@ -11278,7 +11423,8 @@
               "SMU",
               10
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-ttu",
@@ -11299,7 +11445,8 @@
               "TTU",
               33
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-tcu",
@@ -11323,7 +11470,8 @@
               "TCU",
               7
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-pur",
@@ -11334,7 +11482,8 @@
           "division": "Big Ten Conference",
           "school": "Purdue",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-most",
@@ -11345,7 +11494,8 @@
           "division": "Conference USA",
           "school": "Missouri State",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-shsu",
@@ -11356,7 +11506,8 @@
           "division": "Conference USA",
           "school": "Sam Houston",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-tol",
@@ -11367,7 +11518,8 @@
           "division": "Mid-American Conference",
           "school": "Toledo",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wmu",
@@ -11378,7 +11530,8 @@
           "division": "Mid-American Conference",
           "school": "Western Michigan",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-wyo",
@@ -11389,7 +11542,8 @@
           "division": "Mountain West Conference",
           "school": "Wyoming",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-utep",
@@ -11400,7 +11554,8 @@
           "division": "Mountain West Conference",
           "school": "UTEP",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-tenn",
@@ -11424,7 +11579,8 @@
               "IOWA",
               25
             ]
-          }
+          },
+          "lastConference": null
         },
         {
           "id": "ncaaf-sc",
@@ -11435,7 +11591,8 @@
           "division": "Southeastern Conference",
           "school": "South Carolina",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-usm",
@@ -11446,7 +11603,8 @@
           "division": "Sun Belt - West",
           "school": "Southern Miss",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         },
         {
           "id": "ncaaf-troy",
@@ -11457,7 +11615,8 @@
           "division": "Sun Belt - West",
           "school": "Troy",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": null,
+          "lastConference": null
         }
       ],
       "intro": "Every FBS program, ranked by how long it has been. Titles are the national champions the NCAA recognizes; playoff appearances count from the first College Football Playoff (2014).",
