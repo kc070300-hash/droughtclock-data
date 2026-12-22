@@ -9,5 +9,6 @@
 export const RULES = [
   { field: 'lastAppearance',   teams: r => (r.appearance === false ? [] : r.teams) },                                          // any playoff game, win, lose or draw
   { field: 'lastSeriesWin',    teams: r => (r.clinched && r.winner ? [r.winner] : []) },       // NFL: any playoff win; soccer: advancing
+  { field: 'lastConference',   teams: r => (r.conferenceTitle && r.winner ? [r.winner] : []) },                                       // college football: won a conference championship game
   { field: 'lastChampionship', teams: r => (r.champion && r.winner ? [r.winner] : []) },
 ];

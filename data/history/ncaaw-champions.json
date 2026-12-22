@@ -1,0 +1,76 @@
+{
+ "source": "NCAA Division I women's basketball tournament: most recent appearance and most recent title for each school (Wikipedia list pages, retrieved December 2026). Only the latest year per school is stored. The ESPN audit replaces these estimates with real game times wherever ESPN has the games.",
+ "estimate": {
+  "monthDay": "03-25"
+ },
+ "champions": [
+  [
+   1984,
+   "USC"
+  ],
+  [
+   1985,
+   "Old Dominion"
+  ],
+  [
+   1986,
+   "Texas"
+  ],
+  [
+   1988,
+   "Louisiana Tech"
+  ],
+  [
+   1993,
+   "Texas Tech"
+  ],
+  [
+   1994,
+   "North Carolina"
+  ],
+  [
+   1999,
+   "Purdue"
+  ],
+  [
+   2006,
+   "Maryland"
+  ],
+  [
+   2008,
+   "Tennessee"
+  ],
+  [
+   2011,
+   "Texas A&M"
+  ],
+  [
+   2018,
+   "Notre Dame"
+  ],
+  [
+   2019,
+   "Baylor"
+  ],
+  [
+   2021,
+   "Stanford"
+  ],
+  [
+   2023,
+   "LSU"
+  ],
+  [
+   2024,
+   "South Carolina"
+  ],
+  [
+   2025,
+   "UConn"
+  ],
+  [
+   2026,
+   "UCLA"
+  ]
+ ]
+}

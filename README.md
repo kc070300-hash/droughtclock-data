@@ -231,3 +231,15 @@ You can also open `src/config.mjs` on main and search for `VERSION`.
 
 ### Probing a few college sports
 `espn` = `college:baseball,softball,mens-hockey,womens-hockey,womens-volleyball` probes only those (comma-separated); `college` probes all of them.
+
+## Other college sports (version 21)
+
+Eight leagues, one Other College page: `ncaaw` (women's basketball), `ncaawv` (women's volleyball), `ncaamh` / `ncaawh` (men's / women's hockey), `ncaabsb` (baseball), `ncaasb` (softball), `ncaams` / `ncaaws` (men's / women's soccer).
+Each has two clocks: last national championship and last NCAA tournament appearance (baseball and softball: last College World Series appearance).
+
+Order of the steps:
+1. Sync teams `ncaab,ncaaw` first (they supply the Division I school list), then `ncaawv,ncaamh,ncaawh,ncaabsb,ncaasb,ncaams,ncaaws`. Football: sync `ncaaf` again to add the conference clock.
+2. The saved lists in `data/history/<league>-appearances.json` / `-champions.json` are applied as estimates (marked approximate). The Audit replaces them with real game times wherever ESPN has the games.
+3. Audit each league with `--from 2015` (apply + allow estimates). Leagues are created with status `soon` and stay hidden until flipped to `live`.
+
+Football also has a third clock, "Last Conference Title Game Win" (conference championship games, replayed from 2002; no saved list, "None since 2002" for programs that have not won one).

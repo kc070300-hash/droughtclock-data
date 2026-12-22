@@ -60,7 +60,7 @@ function runSeeds(db, lk) {
   for (const sd of [].concat(cfg.seed)) {
     try {
       const json = read(`../data/history/${sd.file}`);
-      const r = sd.kind === 'lastYear' ? applyLastYear(db, lk, lastYearSeed(json), sd.field, cfg.schoolAliases || {}, json.through) : applySeed(db, lk, championSeed(json), sd.field, cfg.schoolAliases || {});
+      const r = sd.kind === 'lastYear' ? applyLastYear(db, lk, lastYearSeed(json), sd.field, cfg.schoolAliases || {}, json.through, json.monthDay || '03-20') : applySeed(db, lk, championSeed(json), sd.field, cfg.schoolAliases || {});
       lines.push(`${lk}: ${r.changes.length} program(s) updated from ${sd.file}` + (r.unmatched.length ? `; NOT matched to a team (check the spelling): ${r.unmatched.join(', ')}` : ''));
     } catch (e) { lines.push(`${lk}: could not read ${sd.file} (${e.message})`); }
   }

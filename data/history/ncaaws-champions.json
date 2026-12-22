@@ -1,0 +1,52 @@
+{
+ "source": "NCAA Division I women's soccer tournament: most recent appearance and most recent title for each school (Wikipedia list pages, retrieved December 2026). Only the latest year per school is stored. The ESPN audit replaces these estimates with real game times wherever ESPN has the games.",
+ "estimate": {
+  "monthDay": "12-01"
+ },
+ "champions": [
+  [
+   1985,
+   "George Mason"
+  ],
+  [
+   1998,
+   "Florida"
+  ],
+  [
+   2005,
+   "Portland"
+  ],
+  [
+   2010,
+   "Notre Dame"
+  ],
+  [
+   2015,
+   "Penn State"
+  ],
+  [
+   2016,
+   "USC"
+  ],
+  [
+   2019,
+   "Stanford"
+  ],
+  [
+   2020,
+   "Santa Clara"
+  ],
+  [
+   2022,
+   "UCLA"
+  ],
+  [
+   2024,
+   "North Carolina"
+  ],
+  [
+   2025,
+   "Florida State"
+  ]
+ ]
+}

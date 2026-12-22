@@ -69,7 +69,7 @@ export const lastYearSeed = json => json.schools.filter(r => r[3] > 0).map(([sch
 // For a program the official list names a LAST YEAR. If the data already has a date in that year (an exact ESPN time) it is kept; if the year differs (ESPN's coverage is
 // incomplete before 2002, or ESPN counts an appearance the NCAA vacated) the official year wins and the date is marked as an estimate (20 March).
 // A date newer than the list itself (set live after the list was written) is never touched.
-export function applyLastYear(db, lk, entries, field, aliases = {}, through = 9999) {
+export function applyLastYear(db, lk, entries, field, aliases = {}, through = 9999, monthDay = '03-20') {
   const L = db.leagues[lk], changes = [], unmatched = [];
   if (!L) return { changes, unmatched };
   const bySchool = new Map((L.teams || []).filter(t => t.school).map(t => [norm(t.school), t]));
@@ -78,7 +78,7 @@ export function applyLastYear(db, lk, entries, field, aliases = {}, through = 99
     if (!t) { unmatched.push(`${e.school} (${e.year})`); continue; }
     const curYear = t[field] ? new Date(t[field]).getUTCFullYear() : null;
     if (curYear === e.year || (curYear !== null && curYear > through)) continue;
-    const at = `${e.year}-03-20T00:00:00Z`;
+    const at = `${e.year}-${monthDay}T00:00:00Z`;
     changes.push({ league: lk, team: t.name, before: t[field] || null, after: at, season: e.year });
     t[field] = at;
     const ap = new Set(t.approx || []); ap.add(field); t.approx = [...ap];

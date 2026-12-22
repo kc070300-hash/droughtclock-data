@@ -19,6 +19,22 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       } else list = await fetchTeamList(fetchJson, lk);
     } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
     if (!list.length) { lines.push(`${lk}: ESPN returned no teams (skipped)`); continue; }
+    // Baseball, softball and soccer: ESPN's list also holds smaller divisions. Keep only the schools that already play Division I basketball (synced first).
+    let schoolDivision = null, filteredOut = 0;
+    if (cfg.sameSchoolAs) {
+      const known = new Map();
+      const al = cfg.schoolAliases || {};
+      for (const base of cfg.sameSchoolAs) for (const t of (db.leagues[base]?.teams || [])) if (t.school && !known.has(norm(t.school))) known.set(norm(t.school), t.division);
+      if (!known.size) { lines.push(`${lk}: needs the Division I school list first: run Sync teams for ${cfg.sameSchoolAs.join(' and ')}, then this one (skipped)`); continue; }
+      const reverse = new Map();
+      for (const [a, list2] of Object.entries(al)) for (const b of list2) { reverse.set(norm(b), a); }
+      const keyOf = loc => [norm(loc), reverse.has(norm(loc)) ? norm(reverse.get(norm(loc))) : null, ...(al[loc] || []).map(norm)].filter(Boolean).find(k => known.has(k));
+      schoolDivision = new Map();
+      const kept = [];
+      for (const e of list) { const k = keyOf(e.location); if (k) { kept.push(e); schoolDivision.set(e.id, known.get(k)); } }
+      filteredOut = list.length - kept.length; list = kept;
+      if (!list.length) { lines.push(`${lk}: none of ESPN's teams matched a Division I basketball school (skipped)`); continue; }
+    }
     if (logosOnly) {
       let fixed = 0;
       for (const t of db.leagues[lk].teams) {
@@ -28,13 +44,19 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       lines.push(`${lk}: refreshed ${fixed} logo(s) from ESPN's team list (teams and drought dates untouched)`);
       continue;
     }
-    const groups = standings ? standings.groups : (await fetchStandings(fetchJson, lk)).groups;
+    const groups = standings ? standings.groups : (schoolDivision ? schoolDivision : (await fetchStandings(fetchJson, lk)).groups);
 
     const created = !db.leagues[lk];
     const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}), ...(cfg.meta.seasonYear ? { seasonYear: true } : {}) });
+    let newClocks = 0;
     if (!L.droughts || !L.droughts.length) L.droughts = cfg.meta.droughts.map(d => ({ ...d }));
+    else if (JSON.stringify(L.droughts) !== JSON.stringify(cfg.meta.droughts)) {          // a clock was added or renamed since the league was created (e.g. football's conference title)
+      newClocks = cfg.meta.droughts.filter(d => !L.droughts.some(x => x.field === d.field)).length;
+      L.droughts = cfg.meta.droughts.map(d => ({ ...d }));
+    }
     L.teams ||= [];
     const fields = L.droughts.map(d => d.field);
+    for (const t of L.teams) for (const f of fields) if (!(f in t)) t[f] = null;
 
     const byEspn = new Map(L.teams.filter(t => t.espnId).map(t => [t.espnId, t]));
     const byAbbr = new Map(L.teams.map(t => [t.abbr, t]));
@@ -49,12 +71,14 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
         let id = `${lk}-${e.abbr}`; if (L.teams.some(x => x.id === id)) id = `${id}-${e.id}`;       // two programs can share an abbreviation
         t = { id, abbr: e.abbr, espnId: e.id, name: e.name, logo: e.logo, division };
         if (cfg.meta.group === 'college') t.school = e.location;
+        if (cfg.meta.sport) t.sport = cfg.meta.sport;
         for (const f of fields) t[f] = null;
         L.teams.push(t); added++;
       } else {
         const before = JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]);
         t.espnId = e.id; t.name = e.name || t.name; t.abbr = e.abbr || t.abbr;
         if (cfg.meta.group === 'college' && e.location) t.school = e.location;
+        if (cfg.meta.sport) t.sport = cfg.meta.sport;
         if (e.logo) t.logo = e.logo;
         if (groups.get(e.id)) t.division = groups.get(e.id); else t.division ||= division;
         if (JSON.stringify([t.espnId, t.name, t.logo, t.abbr, t.division]) !== before) updated++;
@@ -115,7 +139,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
     hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
-    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated${retracted ? `, ${retracted} wrong playoff date(s) cleared` : ''}${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
+    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN${filteredOut ? ` (${filteredOut} smaller-division programs left out)` : ''}${newClocks ? ` (${newClocks} new clock(s) added to every team)` : ''} (${added} added, ${updated} updated${retracted ? `, ${retracted} wrong playoff date(s) cleared` : ''}${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
       `${missing.length && cfg.format !== 'table' ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}${membership}` +
       `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +

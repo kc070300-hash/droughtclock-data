@@ -22,7 +22,10 @@ function namedWinner(labels) {
 // College basketball: season type 3 also holds the NIT, the CBI, the Crown ...; only the NCAA Tournament (ESPN tournament id 22) is a playoff game for us.
 // Older seasons have no tournament id: then the round labels decide.
 function onlyTournament(cfg, tournamentId, labels, isPost) {
-  if (cfg.labelOnly) return isPost && cfg.tournamentLabel.test(labels.join(' | '));     // college football: every bowl is "postseason"; only the playoff / title games count, by their label
+  if (cfg.labelOnly) {                                                              // every bowl is "postseason" (football), volleyball's tournament is "regular season" on ESPN: the label alone decides
+    const lab = labels.join(' | ');
+    return (cfg.labelAlone || isPost) && (cfg.tournamentLabel.test(lab) || !!(cfg.conferenceLabel && cfg.conferenceLabel.test(lab)));
+  }
   if (!cfg.tournamentIds) return isPost;
   if (cfg.tournamentIds.includes(tournamentId)) return true;                       // ESPN's own tournament id is conclusive, whatever the season type says
   return isPost && tournamentId === '' && cfg.tournamentLabel.test(labels.join(' | '));
@@ -112,9 +115,10 @@ export function normalizeEvent(league, ev) {
       seasonType === 3 || /post|playoff/i.test(slug) ||
       (!!cfg.postseasonSlug && cfg.postseasonSlug.test(slug) && !/^(regular|pre-?season|off-?season)/i.test(slug)) ||
       (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text)))),
-    playIn: seasonType === 5 || /play-?in/i.test(text),
+    playIn: (seasonType === 5 && !cfg.labelOnly) || /play-?in/i.test(text),   // ESPN's season type 5 is the NBA play-in; in sports that go by labels (college baseball's World Series) it is a normal phase
     excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
     headline: headline || comp.series?.title || ev.name || '',
+    isConference: !!cfg.conferenceLabel && cfg.conferenceLabel.test(labels.join(' | ')) && !(cfg.tournamentLabel && cfg.tournamentLabel.test(labels.join(' | '))),   // a conference championship game (football)
     isAppearance: !cfg.appearanceLabel || cfg.appearanceLabel.test(labels.join(' | ')),    // college football: a BCS title game wins the title but is not a playoff appearance
     isFinalRound: [text, ...labels].some(l => cfg.finalRound.test(l)) || !!(cfg.finalSlug && cfg.finalSlug.test(slug)),
     leg,
@@ -208,10 +212,10 @@ export async function fetchStandings(fetchJson, league) {
       const kids = Array.isArray(node.children) ? node.children : [];
       kids.forEach(c => walk(c, c.name || group));
       const entries = node.standings?.entries;
-      if (Array.isArray(entries) && group) entries.forEach(e => {
+      if (Array.isArray(entries)) entries.forEach(e => {
         const t = e.team || {}, id = String(t.id ?? '');
         if (!id) return;
-        groups.set(id, group);
+        if (group) groups.set(id, group);
         const abbr = String(t.abbreviation || '').toLowerCase();
         if (abbr && !teams.has(id)) teams.set(id, { abbr, name: String(t.displayName || ''), location: String(t.location || ''), id, logo: t.logos?.[0]?.href || '' });
       });

@@ -21,6 +21,23 @@
 // The single clock for the table leagues (World Soccer)
 const TITLE_CLOCK = { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last League Title', clockLabel: 'Since Last League Title', thresholds: [1095, 3650, 7300], featuredYears: 10, short: 'League Title' };
 
+
+// Shared by the other-college sports
+const colChamp = { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last National Championship', clockLabel: 'Since Last National Championship', thresholds: [1825, 7300, 14600], featuredYears: 10, short: 'Championship' };
+const colApp = (icon, label, clockLabel, short = 'Tournament') => ({ key: 'appearance', field: 'lastAppearance', icon, label, clockLabel, thresholds: [365, 1825, 5475], featuredYears: 5, short });
+// School names in the saved lists that ESPN spells differently ("location" in ESPN's team data)
+const SCHOOL_ALIASES = {
+  'Miami (FL)': ['Miami'], 'UMass': ['Massachusetts'], 'Cal Baptist': ['California Baptist'], 'California Baptist': ['Cal Baptist'], 'IU Indy': ['IU Indianapolis'], 'LIU': ['Long Island University', 'LIU Brooklyn'],
+  'Louisiana-Monroe': ['UL Monroe'], 'Loyola (MD)': ['Loyola Maryland'], 'Albany': ['UAlbany'], 'American': ['American University'], 'Appalachian State': ['App State'], 'Southeastern Louisiana': ['SE Louisiana'],
+  'Seattle': ['Seattle U'], 'San Jose State': ['San José State'], 'FIU': ['Florida International'], 'Grambling State': ['Grambling'], 'Grambling': ['Grambling State'], 'New Orleans': ['UNO', 'LSU New Orleans'],
+  'Saint Francis': ['Saint Francis (PA)'], 'Saint Francis (PA)': ['Saint Francis'], 'Hawaii': ["Hawai'i"], 'UConn': ['Connecticut'], 'Tennessee\u2013Martin': ['UT Martin'], 'UT Martin': ['Tennessee-Martin'],
+  'Southern Mississippi': ['Southern Miss'], 'McNeese State': ['McNeese'], 'Nicholls State': ['Nicholls'], 'Texas A&M-Corpus Christi': ['Texas A&M-CC', 'A&M-Corpus Christi'], 'SIU Edwardsville': ['SIUE'],
+  'Little Rock': ['Arkansas-Little Rock'], 'Kansas City': ['UMKC'], 'Houston Christian': ['Houston Baptist'], 'Charleston': ['College of Charleston'], 'Cal State Northridge': ['CSU Northridge'],
+  'UT Rio Grande Valley': ['UTRGV'], 'Pitt': ['Pittsburgh'], 'Green Bay': ['Wisconsin-Green Bay'], 'Omaha': ['Nebraska Omaha'], 'USC': ['Southern California'], 'Boston University': ['Boston U'],
+  'Mississippi Valley State': ['Mississippi Valley'], 'Alabama Huntsville': ['Alabama-Huntsville', 'Alabama Huntsville'], 'UMass Lowell': ['UMass-Lowell'], 'RIT': ['Rochester Institute of Technology'],
+  'Purdue Fort Wayne': ['Purdue-Fort Wayne', 'Fort Wayne'], 'Maryland Eastern Shore': ['UMES'], 'UC San Diego': ['UC San Diego'], 'Saint Mary\'s': ["Saint Mary's (CA)"], 'St. Thomas': ['St. Thomas-Minnesota'],
+};
+
 export const LEAGUES = {
   nfl: { name: 'NFL', espn: 'football/nfl',   format: 'single', defaultBestOf: null, finalRound: /super bowl/i,        exclude: /pro bowl/i, typicalMinutes: 200, minMinutes: 120, maxMinutes: 270, windows: [['01-01', '02-28']] },
   mlb: { name: 'MLB', espn: 'baseball/mlb',   format: 'series', defaultBestOf: null, finalRound: /world series/i,       exclude: null,        typicalMinutes: 185, minMinutes: 105, maxMinutes: 480, windows: [['09-25', '11-10']],
@@ -178,16 +195,18 @@ export const LEAGUES = {
     titleOnlyKeep: 'lastChampionship',                    // a program that is no longer (or never was) in the FBS stays only if it holds a national title
     retract: [{ field: 'lastAppearance', teams: ['Jacksonville State', 'Sam Houston', 'North Dakota State'], before: '2018-01-01' }],   // FCS semifinals an earlier version wrote as playoff appearances
     labelOnly: true,                                     // every bowl is "postseason" on ESPN: only games whose label names the playoff or the national championship count
+    labelAlone: true,                                    // some conference championship games are "regular season" on ESPN: the label alone decides
+    // Conference championship games ("SEC Championship", "Big Ten Championship Game" ...): any label with "championship" that is not a national, playoff or bowl title
+    conferenceLabel: /^(?!.*(national|playoff|\bcfp\b|\bbcs\b|division i football|subdivision|bowl|celebration)).*\bchampionship\b/i,
     tournamentLabel: /college football playoff|\bcfp\b|\bsemifinal\b|\bbcs\b.*national championship|bowl championship series.*championship|national championship game/i,
     appearanceLabel: /college football playoff|\bcfp\b|\bsemifinal\b/i,
     finalRound: /national championship(?!s)/i,
     exclude: /\bfcs\b|division i football championship|women|celebration|all-?star|hall of fame|bowl subdivision championship/i,
     typicalMinutes: 200, minMinutes: 120, maxMinutes: 330, firstSeason: 1998, noPlayoffYears: [],
-    windows: [['01-01', '01-31'], ['12-14', '12-31']],
-    // Before the playoff (2014) the BCS title game was always in January; since then the semifinals can fall on December 28-31 and the first round is in December
-    windowsByYear: Object.fromEntries(Array.from({ length: 16 }, (_, i) => [1998 + i, [['01-01', '01-31']]])),
-    // Playoff games per calendar year (the semifinals of Dec 28-31 count in the year they were played): the BCS title game alone 2007-2014, then by the calendar of each season
-    expectedGames: y => (y >= 2007 && y <= 2014 ? 1 : ({ 2015: 5, 2016: 3, 2017: 1, 2018: 5, 2019: 3, 2020: 1, 2021: 5, 2022: 3, 2023: 1, 2024: 7, 2025: 11, 2026: 11 })[y] ?? null), expectedTolerance: 0,
+    // Playoff games are in January and (since 2014) in December; conference championship games are played in the last days of November and the first week of December
+    windows: [['01-01', '01-31'], ['11-26', '12-31']],
+    windowsByYear: Object.fromEntries(Array.from({ length: 16 }, (_, i) => [1998 + i, [['01-01', '01-31'], ['11-28', '12-12']]])),
+    expectedGames: () => null,                           // the count now includes conference championship games (about ten a year), so there is no fixed number to expect
     vacatedTitles: { 2005: 'USC' },                        // USC's 2004 BCS title (played January 2005) was vacated
     partialCoverageThrough: 2006, partialNote: 'ESPN does not label the 2002-2006 title games (they are listed under the bowl name only); those title dates come from the saved list',
     liveOnlyInWindows: true,
@@ -199,13 +218,146 @@ export const LEAGUES = {
       droughts: [
         { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last National Championship',        clockLabel: 'Since Last National Championship',       thresholds: [1825, 7300, 14600], featuredYears: 10, short: 'Championship' },
         { key: 'appearance',   field: 'lastAppearance',   icon: '🏈', label: 'Last Playoff Appearance',           clockLabel: 'Since Last College Football Playoff Appearance', thresholds: [365, 1095, 3650], featuredYears: 5, short: 'Playoff' },
+        { key: 'conference',   field: 'lastConference',   icon: '🎖️', label: 'Last Conference Title Game Win',     clockLabel: 'Since Last Conference Championship Game Win', thresholds: [730, 2555, 5110], featuredYears: 5, short: 'Conference', neverLabel: 'None since 2002' },
       ],
     },
+  },
+
+  // ================= Other college sports (each sport is its own league; the site's "Other College" page merges them) =================
+  // Two clocks each: last national championship, and last NCAA tournament appearance (baseball and softball: last College World Series appearance, since no complete
+  // history of the regionals exists). Titles and the older appearances come from saved lists in data/history/; ESPN's games take over wherever it has them.
+  // The 8 sports share the Division I school list: ESPN's lists for baseball, softball and soccer also hold smaller divisions, so they are filtered with sameSchoolAs.
+
+  // ---------------- Women's basketball (ESPN tournament id 22, same layout as the men's) ----------------
+  ncaaw: {
+    name: "NCAA Women's Basketball", espn: 'basketball/womens-college-basketball', scoreboardQuery: 'groups=50',
+    format: 'single', defaultBestOf: null, tournamentIds: ['22'],
+    tournamentLabel: /ncaa women's basketball championship|national championship|final four|first four|regional|sweet (16|sixteen)|elite (8|eight)|^championship at\b/i,   // only used when ESPN gives no tournament id (2001, 2005)
+    finalRound: /national championship(?!s)|^championship at\b/i,
+    exclude: /\bwnit\b|\bwbit\b|invitation|\bwbi\b/i,
+    typicalMinutes: 130, minMinutes: 90, maxMinutes: 220, firstSeason: 1982, noPlayoffYears: [2020],
+    windows: [['03-12', '04-12']],
+    finalIsLastGameBefore: 2010, minPlayoffGames: 60,
+    expectedGames: y => (y === 2020 ? 0 : y >= 2022 ? 67 : y >= 1994 ? 63 : null), expectedTolerance: 0,
+    partialCoverageThrough: 2001, partialNote: 'ESPN is incomplete in the early years; older appearances come from the saved list',
+    liveOnlyInWindows: true,
+    schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaaw-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaaw-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Women's College Basketball", short: 'WBB', sport: "Women's Basketball", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('🏀', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
+  },
+
+  // ---------------- Women's volleyball (NCAA tournament games are filed as "regular season" on ESPN: the label alone decides) ----------------
+  ncaawv: {
+    name: "NCAA Women's Volleyball", espn: 'volleyball/womens-college-volleyball', teamsFromStandings: true, standingsQuery: 'level=3', minTeams: 300,
+    format: 'single', defaultBestOf: null, labelOnly: true, labelAlone: true,
+    tournamentLabel: /ncaa women's volleyball championship/i, finalRound: /^ncaa women's volleyball championship$/i, exclude: null,
+    typicalMinutes: 130, minMinutes: 60, maxMinutes: 240, firstSeason: 2010, noPlayoffYears: [],
+    windows: [['11-25', '12-28']], windowsByYear: { 2021: [['04-01', '04-30'], ['11-25', '12-28']] },   // spring 2021: the 2020 season was moved to the spring
+    // 64 teams: 63 matches
+    expectedGames: y => (y >= 2010 ? 63 : null), expectedTolerance: 2,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of volleyball before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaawv-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaawv-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Women's College Volleyball", short: 'WVB', sport: "Women's Volleyball", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('🏐', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
+  },
+
+  // ---------------- Men's hockey ----------------
+  ncaamh: {
+    name: "NCAA Men's Hockey", espn: 'hockey/mens-college-hockey', teamsFromStandings: true, minTeams: 50,
+    format: 'single', defaultBestOf: null, labelOnly: true,
+    tournamentLabel: /ncaa men's hockey (championship|national championship)/i, finalRound: /national championship/i, exclude: null,
+    typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['03-20', '04-16']],
+    expectedGames: y => (y === 2020 ? 0 : y >= 2013 ? 15 : null), expectedTolerance: 1,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college hockey before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaamh-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaamh-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Men's College Hockey", short: 'MHK', sport: "Men's Hockey", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('🏒', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
+  },
+
+  // ---------------- Women's hockey ----------------
+  ncaawh: {
+    name: "NCAA Women's Hockey", espn: 'hockey/womens-college-hockey', teamsFromStandings: true, minTeams: 35,
+    format: 'single', defaultBestOf: null, labelOnly: true,
+    tournamentLabel: /ncaa women's ice hockey championship/i, finalRound: /^ncaa women's ice hockey championship$/i, exclude: null,
+    typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['03-05', '03-31']],
+    expectedGames: y => (y === 2020 ? 0 : y >= 2016 ? 7 : null), expectedTolerance: 1,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of women\'s hockey before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaawh-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaawh-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Women's College Hockey", short: 'WHK', sport: "Women's Hockey", group: 'college', layout: 'table', intro: 'Every program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('🏒', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
+  },
+
+  // ---------------- Baseball (clock = College World Series, Omaha; the final is a best-of-three since 2003) ----------------
+  ncaabsb: {
+    name: "NCAA Baseball", espn: 'baseball/college-baseball', sameSchoolAs: ['ncaab', 'ncaaw'],
+    format: 'series', defaultBestOf: null, labelOnly: true, labelAlone: true,
+    inferBestOf: (text, y) => (/championship finals?/i.test(text) && y >= 2003 ? 3 : 1),
+    tournamentLabel: /college world series|\bmcws\b/i, finalRound: /championship finals?\b/i, exclude: null,
+    typicalMinutes: 195, minMinutes: 100, maxMinutes: 360, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['06-08', '06-30']], finalIsLastGameBefore: 2100, minPlayoffGames: 8,
+    expectedGames: y => (y === 2020 ? 0 : null),
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college baseball before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaabsb-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaabsb-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "College Baseball", short: 'BSB', sport: 'Baseball', group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been. Appearances count the College World Series in Omaha.',
+      droughts: [colChamp, colApp('⚾', 'Last College World Series Appearance', 'Since Last College World Series Appearance', 'World Series')] },
+  },
+
+  // ---------------- Softball (clock = Women's College World Series, Oklahoma City; the final is a best-of-three since 2005) ----------------
+  ncaasb: {
+    name: "NCAA Softball", espn: 'baseball/college-softball', sameSchoolAs: ['ncaab', 'ncaaw'],
+    format: 'series', defaultBestOf: null, labelOnly: true, labelAlone: true,
+    inferBestOf: (text, y) => (/championship finals?/i.test(text) && y >= 2005 ? 3 : 1),
+    tournamentLabel: /college world series|\bwcws\b/i, finalRound: /championship finals?\b/i, exclude: null,
+    typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['05-25', '06-12']], finalIsLastGameBefore: 2100, minPlayoffGames: 8,
+    expectedGames: y => (y === 2020 ? 0 : null),
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college softball before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaasb-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaasb-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "College Softball", short: 'SB', sport: 'Softball', group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been. Appearances count the Women\'s College World Series.',
+      droughts: [colChamp, colApp('🥎', 'Last Women\'s College World Series Appearance', 'Since Last Women\'s College World Series Appearance', 'World Series')] },
+  },
+
+  // ---------------- Men's soccer (ESPN labels no rounds: the NCAA tournament is found by date window; the title game is the last game of the window) ----------------
+  ncaams: {
+    name: "NCAA Men's Soccer", espn: 'soccer/usa.ncaa.m.1', sameSchoolAs: ['ncaab', 'ncaaw'],
+    format: 'soccer', defaultBestOf: null, postseasonSlug: /./, finalRound: /(?!)/, exclude: null,
+    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['11-18', '12-20']], windowsByYear: { 2021: [['04-01', '05-20'], ['11-18', '12-20']] },
+    finalIsLastGameBefore: 2100, minPlayoffGames: 30,
+    expectedGames: () => null,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college soccer before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaams-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaams-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Men's College Soccer", short: 'MSOC', sport: "Men's Soccer", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('⚽', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
+  },
+
+  // ---------------- Women's soccer ----------------
+  ncaaws: {
+    name: "NCAA Women's Soccer", espn: 'soccer/usa.ncaa.w.1', sameSchoolAs: ['ncaab', 'ncaaw'],
+    format: 'soccer', defaultBestOf: null, postseasonSlug: /./, finalRound: /(?!)/, exclude: null,
+    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020],
+    windows: [['11-06', '12-12']], windowsByYear: { 2021: [['04-01', '05-20'], ['11-06', '12-12']] },
+    finalIsLastGameBefore: 2100, minPlayoffGames: 30,
+    expectedGames: () => null,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college soccer before about 2015 is unknown; older appearances come from the saved list',
+    liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
+    seed: [{ file: 'ncaaws-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaaws-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: { name: "Women's College Soccer", short: 'WSOC', sport: "Women's Soccer", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
+      droughts: [colChamp, colApp('⚽', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
   },
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 19;
+export const VERSION = 21;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

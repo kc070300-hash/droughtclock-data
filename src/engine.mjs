@@ -97,7 +97,7 @@ export function evaluateGame(game, state, opts = {}) {
     const school = cfg.vacatedTitles[new Date(game.startsAt).getUTCFullYear()];
     if (school && norm(winner.name).startsWith(norm(school))) champion = false;
   }
-  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion, appearance: game.isAppearance !== false };
+  return { winner: winner.abbr, loser: loser.abbr, teams, clinched, champion, appearance: game.isAppearance !== false && !game.isConference, conferenceTitle: !!game.isConference };
 }
 
 // The record kept for the game that last set a clock, so the team page can show the final score and link the box score:

@@ -8,7 +8,7 @@ import { scoreboardUrl, normalizeScoreboard, countsAsPlayoffGame, lookupEndDetai
 import { evaluateGame, applyResult, gameInfo, indexTeams, resolveTeam, crossGroup, norm } from './engine.mjs';
 import { MIN, formatET, stampWithSeconds, toIso } from './time.mjs';
 
-const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance'];
+const FIELDS = ['lastChampionship', 'lastSeriesWin', 'lastAppearance', 'lastConference'];
 const PRECISE_TOLERANCE_MIN = 6;    // vs ESPN's game clock (its end-of-game entries are accurate to the second)
 const ESTIMATE_TOLERANCE_MIN = 100; // vs start + typical length (rough)
 const DAY_MS = 24 * 3600 * 1000;

@@ -36,7 +36,9 @@ test('Football: only playoff and national-championship games count, never ordina
   assert.equal(countsAsPlayoffGame(norm('Tostitos BCS National Championship Game')), true);
   assert.equal(countsAsPlayoffGame(norm('Gasparilla Bowl')), false);
   assert.equal(countsAsPlayoffGame(norm('Rose Bowl Game')), false);
-  assert.equal(countsAsPlayoffGame(norm('SEC Championship')), false);
+  assert.equal(norm('SEC Championship').isConference, true);                  // counted, but as a conference game: never a playoff appearance or a national title
+  assert.equal(norm('SEC Championship').isFinalRound, false);
+  assert.equal(norm('College Football Playoff National Championship Presented by AT&T').isConference, false);
   assert.equal(countsAsPlayoffGame(norm('Week 5', { type: 2 })), false);
 });
 test('Football: a BCS title game wins the title but is not a playoff appearance; a CFP game is both', () => {
@@ -234,4 +236,14 @@ test('Sync: wrong FCS playoff dates are cleared, and a program with no national 
   assert.ok(L.find(t => t.abbr === 'mia').lastAppearance);
   assert.ok(L.find(t => t.abbr === 'chi'));
   assert.match(JSON.stringify(lines), /2 wrong playoff date/);
+});
+
+test('Conference title: the winner of a conference championship game gets lastConference, and nothing else', async () => {
+  const db = mkDb(); const NOW = Date.parse('2026-12-06T12:00:00Z');
+  const ev = fev({ id: 501, date: '2026-12-06T01:00:00Z', headline: 'SEC Championship Game', a: 'IU', b: 'OSU', aId: 84, bId: 194, aName: 'Indiana Hoosiers', bName: 'Ohio State Buckeyes', sa: 31, sb: 20, type: 2 });
+  await runUpdate({ db, state: { processed: [], series: {} }, fetchJson: feedOf({ [scoreboardUrl('ncaaf', etDate(NOW - 864e5))]: { events: [ev] } }), nowMs: NOW, rng });
+  assert.ok(T(db, 'iu').lastConference);
+  assert.equal(T(db, 'iu').lastAppearance, null);
+  assert.equal(T(db, 'iu').lastChampionship, null);
+  assert.equal(T(db, 'osu').lastConference ?? null, null);
 });
