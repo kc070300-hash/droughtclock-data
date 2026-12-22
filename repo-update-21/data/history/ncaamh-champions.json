@@ -1,0 +1,104 @@
+{
+ "source": "NCAA Division I men's ice hockey tournament: most recent appearance and most recent title for each school (Wikipedia list pages, retrieved December 2026). Only the latest year per school is stored. The ESPN audit replaces these estimates with real game times wherever ESPN has the games.",
+ "estimate": {
+  "monthDay": "04-01"
+ },
+ "champions": [
+  [
+   1957,
+   "Colorado College"
+  ],
+  [
+   1970,
+   "Cornell"
+  ],
+  [
+   1975,
+   "Michigan Tech"
+  ],
+  [
+   1984,
+   "Bowling Green"
+  ],
+  [
+   1985,
+   "Rensselaer"
+  ],
+  [
+   1989,
+   "Harvard"
+  ],
+  [
+   1991,
+   "Northern Michigan"
+  ],
+  [
+   1994,
+   "Lake Superior State"
+  ],
+  [
+   1998,
+   "Michigan"
+  ],
+  [
+   1999,
+   "Maine"
+  ],
+  [
+   2003,
+   "Minnesota"
+  ],
+  [
+   2006,
+   "Wisconsin"
+  ],
+  [
+   2007,
+   "Michigan State"
+  ],
+  [
+   2009,
+   "Boston University"
+  ],
+  [
+   2012,
+   "Boston College"
+  ],
+  [
+   2013,
+   "Yale"
+  ],
+  [
+   2014,
+   "Union"
+  ],
+  [
+   2015,
+   "Providence"
+  ],
+  [
+   2016,
+   "North Dakota"
+  ],
+  [
+   2019,
+   "Minnesota Duluth"
+  ],
+  [
+   2021,
+   "UMass"
+  ],
+  [
+   2023,
+   "Quinnipiac"
+  ],
+  [
+   2025,
+   "Western Michigan"
+  ],
+  [
+   2026,
+   "Denver"
+  ]
+ ]
+}
