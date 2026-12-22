@@ -198,23 +198,31 @@ export async function fetchTeamListFor(fetchJson, espnPath, query) {
   })).filter(t => t.abbr);
 }
 
-// Which conference/division each team is in: Map(teamId -> "Eastern Conference"). Best effort; empty if ESPN has none.
-export async function fetchGroups(fetchJson, league) {
-  const out = new Map();
+// The standings list every team of a conference, and for college football they are the only complete list of the FBS: ESPN's team list ignores the FBS filter and stops at 500 of ~700 programs.
+// Returns { groups: Map(teamId -> "Big Ten Conference"), teams: [same shape as fetchTeamListFor] }.
+export async function fetchStandings(fetchJson, league) {
+  const groups = new Map(), teams = new Map();
   const walkInto = json => {
     (function walk(node, group) {
       if (!node || typeof node !== 'object') return;
       const kids = Array.isArray(node.children) ? node.children : [];
       kids.forEach(c => walk(c, c.name || group));
       const entries = node.standings?.entries;
-      if (Array.isArray(entries) && group) entries.forEach(e => out.set(String(e.team?.id), group));
+      if (Array.isArray(entries) && group) entries.forEach(e => {
+        const t = e.team || {}, id = String(t.id ?? '');
+        if (!id) return;
+        groups.set(id, group);
+        const abbr = String(t.abbreviation || '').toLowerCase();
+        if (abbr && !teams.has(id)) teams.set(id, { abbr, name: String(t.displayName || ''), location: String(t.location || ''), id, logo: t.logos?.[0]?.href || '' });
+      });
     })(json, null);
   };
   // some sports need a filter to list conferences (college football: group=80); try that first, then the plain address
   for (const q of [LEAGUES[league].standingsQuery, null]) {
     if (q === undefined) continue;
     try { walkInto(await fetchJson(standingsUrl(league, q))); } catch { /* conferences are a nice-to-have */ }
-    if (out.size) break;
+    if (groups.size) break;
   }
-  return out;
+  return { groups, teams: [...teams.values()] };
 }
+export async function fetchGroups(fetchJson, league) { return (await fetchStandings(fetchJson, league)).groups; }

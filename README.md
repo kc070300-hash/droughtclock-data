@@ -194,11 +194,13 @@ Two clocks per FBS program: **last national championship** and **last College Fo
 - **Playoff appearances** count only College Football Playoff games (2014 on, including the 12-team format from December 2024). Ordinary bowl games do not count. The BCS title game (2006-2013) gives the winner a title but is not a playoff appearance.
 - The football page shows the **season** (the 2025 champion, crowned in January 2026, shows 2025).
 - The 5-minute updater only watches football from 14 December to 31 January.
-- Steps: deploy the site, then Actions -> **Sync teams** (`ncaaf`, status `soon`), then **Audit / backfill** (`ncaaf`, from 2002, apply + allow estimates), preview at `/ncaaf.html?showsoon=1`, then Sync teams again with status `live`.
+- The list of programs comes from ESPN's conference standings (138 FBS programs): ESPN's own team list ignores the FBS filter and cuts off at 500 of about 700 programs. A Sync removes programs left over from an earlier, longer list unless they already carry a date.
+- Title games of 2002-2006 are not labelled by ESPN, so those titles keep the dates from the saved list. Semifinals (ESPN calls some of them "CFB Semifinal") and the December first round count as playoff games.
+- Steps: Actions -> **Sync teams** (`ncaaf`, status `soon`), then **Audit / backfill** (`ncaaf`, from 2002, apply + allow estimates), preview at `/ncaaf.html?showsoon=1`, then Sync teams again with status `live`.
 
 ## Probing several new sports at once
 
-Actions -> **Probe ESPN** with `espn` = `college` and `dates` = `auto` runs the nine college sports and the NRL in one go and writes one report (`reports/probe-latest.md`). `college:softball` (or any part of a sport's name) runs just that one.
+Actions -> **Probe ESPN** with `espn` = `college` and `dates` = `auto` (ESPN refuses a range of days, so the probe asks one day at a time) runs the nine college sports and the NRL in one go and writes one report (`reports/probe-latest.md`). `college:softball` (or any part of a sport's name) runs just that one.
 
 ---
 

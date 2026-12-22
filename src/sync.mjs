@@ -2,7 +2,7 @@
 // It creates the league if it is new (status "soon"), adds missing teams with empty drought dates, and refreshes names/logos.
 // It never touches existing drought dates. Run the Audit afterwards to fill the dates in.
 import { LEAGUES } from './config.mjs';
-import { fetchTeamList, fetchTeamListFor, fetchGroups } from './espn.mjs';
+import { fetchTeamList, fetchTeamListFor, fetchStandings } from './espn.mjs';
 import { norm } from './engine.mjs';
 import { clubKey } from './names.mjs';
 
@@ -12,8 +12,12 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const cfg = LEAGUES[lk];
     const logosOnly = !!cfg && !cfg.meta && !!db.leagues[lk];          // the big four: refresh logos, never touch teams or dates
     if (!cfg || (!cfg.meta && !logosOnly)) { lines.push(`${lk}: no sync settings in config.mjs (skipped)`); continue; }
-    let list;
-    try { list = await fetchTeamList(fetchJson, lk); } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
+    let list, standings = null;
+    try {
+      if (cfg.teamsFromStandings) {                  // college football: the conference standings are the list of FBS programs
+        standings = await fetchStandings(fetchJson, lk); list = standings.teams;
+      } else list = await fetchTeamList(fetchJson, lk);
+    } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
     if (!list.length) { lines.push(`${lk}: ESPN returned no teams (skipped)`); continue; }
     if (logosOnly) {
       let fixed = 0;
@@ -24,7 +28,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       lines.push(`${lk}: refreshed ${fixed} logo(s) from ESPN's team list (teams and drought dates untouched)`);
       continue;
     }
-    const groups = await fetchGroups(fetchJson, lk);
+    const groups = standings ? standings.groups : (await fetchStandings(fetchJson, lk)).groups;
 
     const created = !db.leagues[lk];
     const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}), ...(cfg.meta.seasonYear ? { seasonYear: true } : {}) });
@@ -65,6 +69,11 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       for (const f of fields) t[f] = null;
       L.teams.push(t); seen.add(t); added++;
     }
+    let pruned = 0;
+    if (cfg.teamsFromStandings && list.length >= (cfg.minTeams || 1)) {             // an earlier sync used a longer, unfiltered list: drop what is not in the FBS, but never a program that already has a date
+      const keep = L.teams.filter(t => seen.has(t) || fields.some(f => t[f]));
+      pruned = L.teams.length - keep.length; L.teams = keep;
+    }
     const missing = L.teams.filter(t => !seen.has(t)).map(t => t.name);
     // League tables (World Soccer): clubs on ESPN's list are in the league this season; the rest are kept as "former" (still searchable, hidden from the default table)
     let membership = '';
@@ -97,7 +106,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
     hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
-    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated)` +
+    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN (${added} added, ${updated} updated${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
       `${missing.length && cfg.format !== 'table' ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}${membership}` +
       `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +

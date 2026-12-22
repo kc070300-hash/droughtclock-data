@@ -173,21 +173,21 @@ export const LEAGUES = {
   // Titles: the champions the NCAA recognizes (data/history/ncaaf-champions.json); the title game's real end time comes from ESPN for the BCS/CFP years.
   // Playoff appearances: only College Football Playoff games (2014 on) count. Bowl games and the BCS title game (2006-2013, a title but not a playoff) do not.
   ncaaf: {
-    name: 'NCAA Football (FBS)', espn: 'football/college-football', scoreboardQuery: 'groups=80', teamsQuery: 'groups=80', standingsQuery: 'group=80',
+    name: 'NCAA Football (FBS)', espn: 'football/college-football', scoreboardQuery: 'groups=80', teamsFromStandings: true, minTeams: 100,
     format: 'single', defaultBestOf: null,
     labelOnly: true,                                     // every bowl is "postseason" on ESPN: only games whose label names the playoff or the national championship count
-    tournamentLabel: /college football playoff|\bcfp\b|\bbcs\b.*national championship|bowl championship series.*championship|national championship game/i,
-    appearanceLabel: /college football playoff|\bcfp\b/i,
+    tournamentLabel: /college football playoff|\bcfp\b|\bsemifinal\b|\bbcs\b.*national championship|bowl championship series.*championship|national championship game/i,
+    appearanceLabel: /college football playoff|\bcfp\b|\bsemifinal\b/i,
     finalRound: /national championship(?!s)/i,
     exclude: /\bfcs\b|women|celebration|all-?star|hall of fame|bowl subdivision championship/i,
     typicalMinutes: 200, minMinutes: 120, maxMinutes: 330, firstSeason: 1998, noPlayoffYears: [],
     windows: [['01-01', '01-31'], ['12-14', '12-31']],
-    // Before the 12-team playoff (December 2024) the title games and semifinals were all in January
-    windowsByYear: Object.fromEntries(Array.from({ length: 26 }, (_, i) => [1998 + i, [['01-01', '01-31']]])),
-    // games per calendar year: 1 BCS title game to 2014; 3 (two semifinals + final) 2015-2023; 4 first-round + 3 in January 2024; then 4 + 7 from December 2025
-    expectedGames: y => (y >= 1999 && y <= 2014 ? 1 : y >= 2015 && y <= 2023 ? 3 : y === 2024 ? 7 : y === 2025 ? 11 : y >= 2026 ? 7 : null), expectedTolerance: 0,
+    // Before the playoff (2014) the BCS title game was always in January; since then the semifinals can fall on December 28-31 and the first round is in December
+    windowsByYear: Object.fromEntries(Array.from({ length: 16 }, (_, i) => [1998 + i, [['01-01', '01-31']]])),
+    // Playoff games per calendar year (the semifinals of Dec 28-31 count in the year they were played): the BCS title game alone 2007-2014, then by the calendar of each season
+    expectedGames: y => (y >= 2007 && y <= 2014 ? 1 : ({ 2015: 5, 2016: 3, 2017: 1, 2018: 5, 2019: 3, 2020: 1, 2021: 5, 2022: 3, 2023: 1, 2024: 7, 2025: 11, 2026: 11 })[y] ?? null), expectedTolerance: 0,
     vacatedTitles: { 2005: 'USC' },                        // USC's 2004 BCS title (played January 2005) was vacated
-    partialCoverageThrough: 2001, partialNote: 'ESPN may not label the older BCS title games; those title dates come from the saved list',
+    partialCoverageThrough: 2006, partialNote: 'ESPN does not label the 2002-2006 title games (they are listed under the bowl name only); those title dates come from the saved list',
     liveOnlyInWindows: true,
     schoolAliases: { 'Miami (FL)': ['Miami'], 'Pittsburgh': ['Pitt'] },
     seed: [{ file: 'ncaaf-champions.json', field: 'lastChampionship', kind: 'champions' }],
@@ -203,7 +203,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 17;
+export const VERSION = 18;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

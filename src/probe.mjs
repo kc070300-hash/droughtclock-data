@@ -2,6 +2,13 @@
 import { ESPN_BASE, ESPN_V2 } from './config.mjs';
 
 const uniq = a => [...new Set(a.filter(x => x !== undefined && x !== null && x !== ''))];
+export function expandDays(spec) {
+  const m = /^(\d{8})-(\d{8})$/.exec(spec);
+  if (!m) return [spec];
+  const out = []; let t = Date.UTC(+m[1].slice(0, 4), +m[1].slice(4, 6) - 1, +m[1].slice(6)); const end = Date.UTC(+m[2].slice(0, 4), +m[2].slice(4, 6) - 1, +m[2].slice(6));
+  for (; t <= end && out.length < 16; t += 864e5) { const d = new Date(t); out.push(`${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`); }
+  return out;
+}
 const top = (arr, n = 8) => { const c = {}; arr.forEach(x => { c[x] = (c[x] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k} (${v})`); };
 
 export async function runProbe({ fetchJson, espn, dates, filters = null, teamQueries = null }) {
@@ -14,32 +21,41 @@ export async function runProbe({ fetchJson, espn, dates, filters = null, teamQue
     if (r.error) { out.push(`- ${label}: FAILED (${r.error})`); continue; }
     const teams = r.json?.sports?.[0]?.leagues?.[0]?.teams || [];
     out.push(`- ${label}: ${teams.length} teams${teams.length ? `; for example ${teams.slice(0, 4).map(t => `${t.team?.displayName} (id ${t.team?.id}, ${t.team?.abbreviation})`).join('; ')}` : ''}`);
+    if (teams.length && label === (teamQueries ? teamQueries[0][0] : 'no filter')) {
+      const t0 = teams[Math.floor(teams.length / 2)].team || {};
+      out.push(`  - fields on a team: ${Object.keys(t0).join(', ')}; inactive: ${teams.filter(t => t.team?.isActive === false).length}; last team in the list: ${teams[teams.length - 1].team?.displayName}`);
+      out.push(`  - raw sample (${t0.displayName}): ${JSON.stringify({ ...t0, logos: undefined, links: undefined }).slice(0, 420)}`);
+    }
   }
 
   out.push('', '## Conferences (standings)');
-  for (const [label, q] of [['plain', ''], ['group=80', '?group=80'], ['group=50', '?group=50']]) {
+  for (const [label, q] of [['plain', ''], ['level=3', '?level=3'], ['group=50', '?group=50'], ['group=80', '?group=80']]) {
     const st = await get(`${ESPN_V2}/${espn}/standings${q}`);
     if (st.error) { out.push(`- ${label}: FAILED (${st.error})`); continue; }
-    const groups = []; let entries = 0;
-    (function walk(n) { if (!n || typeof n !== 'object') return; (n.children || []).forEach(c => { groups.push(c.name); walk(c); }); entries += (n.standings?.entries || []).length; })(st.json);
-    out.push(`- ${label}: ${groups.length} groups, ${entries} team rows${groups.length ? `; for example ${uniq(groups).slice(0, 6).join(', ')}` : ''}`);
-    if (groups.length && entries) break;
+    const rows = []; let entries = 0;
+    (function walk(n) { if (!n || typeof n !== 'object') return; (n.children || []).forEach(c => { rows.push(`${c.name} (${(c.standings?.entries || []).length})`); walk(c); }); entries += (n.standings?.entries || []).length; })(st.json);
+    out.push(`- ${label}: ${rows.length} groups, ${entries} team rows${rows.length ? `: ${rows.slice(0, 14).join(', ')}${rows.length > 14 ? ', ...' : ''}` : ''}`);
   }
 
-  out.push('', '## Scoreboards (one block per day and filter)');
-  for (const d of dates) {
-    for (const [label, q] of (filters || [['tournament filter (groups=100)', 'groups=100'], ['all Division I (groups=50)', 'groups=50'], ['no filter', '']])) {
-      const r = await get(`${ESPN_BASE}/${espn}/scoreboard?dates=${d}${q ? '&' + q : ''}&limit=400`);
-      if (r.error) { out.push(`- ${d}, ${label}: FAILED (${r.error})`); continue; }
-      const ev = r.json?.events || [];
-      const comp = e => e.competitions?.[0] || {};
-      const done = ev.filter(e => (e.status?.type?.completed ?? comp(e).status?.type?.completed) === true).length;
-      const heads = ev.flatMap(e => (comp(e).notes || []).map(n => n.headline || n.text));
-      const first = ev[0];
-      out.push(`- **${d}, ${label}**: ${ev.length} games, ${done} finished` +
-        (ev.length ? `; season type(s) ${uniq(ev.map(e => e.season?.type)).join('/') || '?'}; season slug(s) ${uniq(ev.map(e => e.season?.slug)).join('/') || '?'}; tournament id(s) ${uniq(ev.map(e => comp(e).tournamentId)).join('/') || 'none'}` +
-          `; round labels: ${top(heads).join(' | ') || 'none'}` +
-          `; example: ${first.name} (${first.status?.type?.description || '?'}; ${(comp(first).competitors || []).map(c => `${c.team?.abbreviation} ${c.score ?? ''}`).join(' - ')})` : ''));
+  out.push('', '## Scoreboards (one line per day and filter; ESPN refuses a range of days)');
+  for (const spec of dates) {
+    for (const d of expandDays(spec)) {
+      let n = 0;
+      for (const [label, q] of (filters || [['tournament filter (groups=100)', 'groups=100'], ['all Division I (groups=50)', 'groups=50'], ['no filter', '']])) {
+        const r = await get(`${ESPN_BASE}/${espn}/scoreboard?dates=${d}${q ? '&' + q : ''}&limit=400`);
+        n++;
+        if (r.error) { out.push(`- ${d}, ${label}: FAILED (${r.error})`); continue; }
+        const ev = r.json?.events || [];
+        const comp = e => e.competitions?.[0] || {};
+        if (!ev.length) { out.push(`- ${d}, ${label}: 0 games`); continue; }
+        const done = ev.filter(e => (e.status?.type?.completed ?? comp(e).status?.type?.completed) === true).length;
+        if (n > 1) { out.push(`- ${d}, ${label}: ${ev.length} games, ${done} finished`); continue; }
+        const heads = ev.flatMap(e => (comp(e).notes || []).map(n => n.headline || n.text));
+        const first = ev[0];
+        out.push(`- **${d}, ${label}**: ${ev.length} games, ${done} finished; season type(s) ${uniq(ev.map(e => e.season?.type)).join('/') || '?'}; season slug(s) ${uniq(ev.map(e => e.season?.slug)).join('/') || '?'}; tournament id(s) ${uniq(ev.map(e => comp(e).tournamentId)).join('/') || 'none'}` +
+          `; round labels: ${top(heads).join(' | ') || 'none'}; competition types: ${top(ev.map(e => comp(e).type?.text || comp(e).type?.abbreviation)).join(' | ') || 'none'}` +
+          `; example: ${first.name} (${first.status?.type?.description || '?'}; ${(comp(first).competitors || []).map(c => `${c.team?.abbreviation} ${c.score ?? ''}`).join(' - ')})`);
+      }
     }
   }
   out.push('');
@@ -49,8 +65,8 @@ export async function runProbe({ fetchJson, espn, dates, filters = null, teamQue
 // Every new sport in one report (the college sports, and the NRL): the dates built in show how ESPN labels the championship and tournament games.
 // Run it as: espn = college (everything) or college:softball (one sport). dates are built in.
 export const COLLEGE_SPORTS = [
-  { key: 'football', espn: 'football/college-football', teamQ: [['FBS (groups=80)', 'groups=80'], ['no filter', '']], filters: [['FBS (groups=80)', 'groups=80'], ['no filter', '']],
-    dates: ['20260119', '20260101', '20251220', '20150112', '20100107', '20060104', '20030103'] },
+  { key: 'football', espn: 'football/college-football', teamQ: [['no filter', '']], filters: [['FBS (groups=80)', 'groups=80']],
+    dates: ['20260119'] },
   { key: 'womens-basketball', espn: 'basketball/womens-college-basketball', filters: [['all Division I (groups=50)', 'groups=50'], ['no filter', '']],
     dates: ['20260403-20260405', '20260319-20260322', '20050403-20050405', '20010318-20010320'] },
   { key: 'baseball', espn: 'baseball/college-baseball', filters: [['all Division I (groups=50)', 'groups=50'], ['no filter', '']],

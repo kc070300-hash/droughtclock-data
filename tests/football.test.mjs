@@ -113,21 +113,29 @@ test('Seeding: Indiana 2025 (crowned January 2026), USC falls back to 2003, Rutg
 });
 
 // ---------------- sync ----------------
-test('Sync: FBS teams only (groups=80), conferences from the filtered standings, the league remembers to show season years', async () => {
-  assert.match(teamsUrl('ncaaf'), /college-football\/teams\?limit=500&groups=80$/);
-  assert.match(standingsUrl('ncaaf', 'group=80'), /college-football\/standings\?group=80$/);
+test('Sync: FBS programs come from the conference standings (ESPN\'s team list ignores the FBS filter), and programs left over from an unfiltered sync are removed', async () => {
+  const team = (id, abbr, name, loc) => ({ team: { id, abbreviation: abbr, displayName: name, location: loc, logos: [{ href: 'x' + id }] } });
+  const standings = { children: [{ name: 'Big Ten Conference', standings: { entries: [team('84', 'IU', 'Indiana Hoosiers', 'Indiana'), team('194', 'OSU', 'Ohio State Buckeyes', 'Ohio State')] } }, { name: 'Big 12 Conference', standings: { entries: [team('2628', 'TCU', 'TCU Horned Frogs', 'TCU')] } }] };
   const urls = [];
-  const teamsJson = { sports: [{ leagues: [{ teams: [{ team: { id: '84', abbreviation: 'IU', displayName: 'Indiana Hoosiers', location: 'Indiana', logos: [{ href: 'x' }] } }, { team: { id: '194', abbreviation: 'OSU', displayName: 'Ohio State Buckeyes', location: 'Ohio State', logos: [{ href: 'y' }] } }] }] }] };
-  const standings = { children: [{ name: 'Big Ten Conference', standings: { entries: [{ team: { id: '84' } }, { team: { id: '194' } }] } }] };
-  const fetchJson = async u => { urls.push(u); if (u.includes('/teams')) return teamsJson; if (u.endsWith('standings?group=80')) return standings; return {}; };
+  const fetchJson = async u => { urls.push(u); if (u.includes('/standings')) return standings; throw new Error('the team list must not be used: ' + u); };
+  const db = { leagues: { ncaaf: { name: 'x', short: 'NCAAF', group: 'college', layout: 'table', status: 'soon', droughts: LEAGUES.ncaaf.meta.droughts.map(d => ({ ...d })), teams: [
+    { id: 'ncaaf-abi', abbr: 'abi', espnId: '2', name: 'Abilene Christian Wildcats', school: 'Abilene Christian', logo: 'z', division: 'NCAAF', lastChampionship: null, lastAppearance: null },
+    { id: 'ncaaf-yal', abbr: 'yal', espnId: '43', name: 'Yale Bulldogs', school: 'Yale', logo: 'z', division: 'NCAAF', lastChampionship: '1927-12-01T00:00:00Z', lastAppearance: null }] } } };
+  const keep = LEAGUES.ncaaf.minTeams; LEAGUES.ncaaf.minTeams = 1;                    // the real setting (100) stops a half-loaded list from deleting programs
+  const { lines } = await runSync({ db, fetchJson, leagues: ['ncaaf'] }); LEAGUES.ncaaf.minTeams = keep;
+  const L = db.leagues.ncaaf;
+  assert.deepEqual(L.teams.map(t => t.abbr).sort(), ['iu', 'osu', 'tcu', 'yal']);       // Abilene removed (not FBS); Yale kept because it already carries a date
+  assert.equal(L.teams.find(t => t.abbr === 'iu').division, 'Big Ten Conference');
+  assert.equal(L.teams.find(t => t.abbr === 'tcu').school, 'TCU');
+  assert.equal(L.seasonYear, undefined);                                               // set when the league is created, not on an existing one
+  assert.match(lines[0], /3 teams from ESPN \(3 added, 0 updated, 1 removed/);
+  assert.equal(urls.some(u => u.includes('/teams')), false);
+});
+test('Sync: a brand-new football league remembers to show season years', async () => {
+  const standings = { children: [{ name: 'SEC', standings: { entries: [{ team: { id: '333', abbreviation: 'ALA', displayName: 'Alabama Crimson Tide', location: 'Alabama' } }] } }] };
   const db = { leagues: {} };
-  const { lines } = await runSync({ db, fetchJson, leagues: ['ncaaf'] });
-  assert.equal(db.leagues.ncaaf.teams.length, 2);
-  assert.equal(db.leagues.ncaaf.teams[0].division, 'Big Ten Conference');
-  assert.equal(db.leagues.ncaaf.teams[0].school, 'Indiana');
-  assert.equal(db.leagues.ncaaf.seasonYear, true);
-  assert.equal(db.leagues.ncaaf.status, 'soon');
-  assert.match(lines[0], /2 teams from ESPN/);
+  await runSync({ db, fetchJson: async () => standings, leagues: ['ncaaf'] });
+  assert.equal(db.leagues.ncaaf.seasonYear, true); assert.equal(db.leagues.ncaaf.status, 'soon');
 });
 test('Conferences: if the filtered standings address is empty, the plain one is tried', async () => {
   const standings = { children: [{ name: 'SEC', standings: { entries: [{ team: { id: '333' } }] } }] };
@@ -183,4 +191,23 @@ test('Box score record: setting a date by hand removes the old game record', () 
   const db = mkDb(); T(db, 'iu').games = { lastChampionship: ['9', '2027-01-25', 'MIA', 21, 'IU', 27] };
   applyManualDate(db, { league: 'ncaaf', team: 'iu', field: 'lastChampionship', date: '2026-01-19 23:40' }, () => 5, Date.parse('2027-02-01T00:00:00Z'));
   assert.equal(T(db, 'iu').games, undefined);
+});
+
+test('Sync: a short or empty standings answer never deletes programs', async () => {
+  const db = { leagues: { ncaaf: { name: 'x', short: 'NCAAF', group: 'college', layout: 'table', status: 'soon', droughts: LEAGUES.ncaaf.meta.droughts.map(d => ({ ...d })), teams: [
+    { id: 'ncaaf-abi', abbr: 'abi', espnId: '2', name: 'Abilene', school: 'Abilene', logo: 'z', division: 'NCAAF', lastChampionship: null, lastAppearance: null }] } } };
+  const standings = { children: [{ name: 'SEC', standings: { entries: [{ team: { id: '333', abbreviation: 'ALA', displayName: 'Alabama Crimson Tide', location: 'Alabama' } }] } }] };
+  await runSync({ db, fetchJson: async () => standings, leagues: ['ncaaf'] });
+  assert.equal(db.leagues.ncaaf.teams.length, 2);
+});
+test('Labels: every ESPN name seen in the audit for the playoff years counts, and bowls and the unlabelled 2002-2006 title games do not', () => {
+  const ok = ['CFP Semifinal at the Rose Bowl Game Pres. by Prudential', 'Rose Bowl Game Presented by Northwestern Mutual - CFB Semifinal', 'Allstate Sugar Bowl - CFP Semifinal', 'Semifinal Bowl',
+    'College Football Playoff First Round Presented by Allstate', 'CFP NATIONAL CHAMPIONSHIP GAME PRES. BY AT&T', 'VIZIO BCS NATIONAL CHAMPIONSHIP', 'CITI BCS NATIONAL CHAMPIONSHIP GAME',
+    'College Football Playoff Quarterfinal at the Allstate Sugar Bowl - Rescheduled from Jan 1'];
+  ok.forEach(l => assert.equal(countsAsPlayoffGame(norm(l)), true, l));
+  ['Goodyear Cotton Bowl Classic', 'Union Home Mortgage Gasparilla Bowl', 'The Rose Bowl Game presented by Citi', 'AT TEMPE AZ', 'Tony the Tiger Sun Bowl'].forEach(l => assert.equal(countsAsPlayoffGame(norm(l)), false, l));
+  assert.equal(norm('CFP NATIONAL CHAMPIONSHIP PRES. BY AT&T').isAppearance, true);
+  assert.equal(norm('CITI BCS NATIONAL CHAMPIONSHIP GAME').isAppearance, false);
+  assert.equal(norm('Allstate Sugar Bowl - CFP Semifinal').isAppearance, true);
+  assert.equal(norm('Rose Bowl Game Presented by Northwestern Mutual - CFB Semifinal').isAppearance, true);    // ESPN wrote CFB, not CFP, for some years
 });
