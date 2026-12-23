@@ -285,6 +285,7 @@ export const LEAGUES = {
     // the regionals start on a Thursday-Saturday in the last week of March: a window that starts the day before would pick up conference finals
     windowsByYear: { 2015: [['03-27', '04-16']], 2016: [['03-25', '04-16']], 2017: [['03-24', '04-16']], 2018: [['03-23', '04-16']], 2019: [['03-29', '04-16']], 2020: [], 2021: [['03-26', '04-16']], 2022: [['03-24', '04-16']] },
     finalIsLastGameBefore: 2100, minPlayoffGames: 10,
+    extraTeams: [{ id: '2022', abbr: 'aic', name: 'American International Yellow Jackets', location: 'American International', conference: 'Atlantic Hockey America', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2022.png' }],
     expectedGames: y => (y === 2020 ? 0 : y >= 2013 ? 15 : null), expectedTolerance: 1,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college hockey before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
@@ -301,7 +302,7 @@ export const LEAGUES = {
     typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
     windows: [['03-07', '03-31']], windowsByYear: { 2020: [] },
     finalIsLastGameBefore: 2100, minPlayoffGames: 6,
-    expectedGames: y => (y === 2020 ? 0 : y >= 2025 ? 10 : y >= 2015 ? 7 : null), expectedTolerance: 1,
+    expectedGames: y => (y === 2020 ? 0 : y >= 2022 ? 10 : y >= 2015 ? 7 : null), expectedTolerance: 1,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of women\'s hockey before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
     seed: [{ file: 'ncaawh-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaawh-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
@@ -379,7 +380,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 23;
+export const VERSION = 24;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';
