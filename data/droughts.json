@@ -49910,12 +49910,30 @@
           "name": "Panthers",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289199.png",
           "division": "Round-Robin",
-          "lastChampionship": "2024-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastChampionship": "2024-10-06T10:15:52Z",
+          "lastAppearance": "2026-09-27T07:45:30Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604844",
+              "2026-09-27",
+              "PEN",
+              14,
+              "NEW",
+              22
+            ],
+            "lastChampionship": [
+              "600290",
+              "2024-10-06",
+              "MEL",
+              6,
+              "PEN",
+              14
+            ]
+          }
         },
         {
           "id": "nrl-new",
@@ -49925,10 +49943,20 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289201.png",
           "division": "Round-Robin",
           "lastChampionship": null,
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastAppearance": "2026-09-20T07:50:48Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604757",
+              "2026-09-20",
+              "NEW",
+              10,
+              "NEW",
+              12
+            ]
+          }
         },
         {
           "id": "nrl-dol",
@@ -49938,10 +49966,20 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289346.png",
           "division": "Round-Robin",
           "lastChampionship": null,
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastAppearance": "2026-09-25T11:35:18Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604843",
+              "2026-09-25",
+              "DOL",
+              20,
+              "SYD",
+              36
+            ]
+          }
         },
         {
           "id": "nrl-syd",
@@ -49950,12 +49988,30 @@
           "name": "Roosters",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289204.png",
           "division": "Round-Robin",
-          "lastChampionship": "2026-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastChampionship": "2026-10-04T10:15:46Z",
+          "lastAppearance": "2026-10-04T10:15:46Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604845",
+              "2026-10-04",
+              "SYD",
+              19,
+              "NEW",
+              18
+            ],
+            "lastChampionship": [
+              "604845",
+              "2026-10-04",
+              "SYD",
+              19,
+              "NEW",
+              18
+            ]
+          }
         },
         {
           "id": "nrl-cro",
@@ -49964,12 +50020,30 @@
           "name": "Sharks",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289203.png",
           "division": "Round-Robin",
-          "lastChampionship": "2016-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastChampionship": "2016-10-02T10:00:46Z",
+          "lastAppearance": "2026-09-19T11:35:24Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604756",
+              "2026-09-19",
+              "SYD",
+              46,
+              "CRO",
+              10
+            ],
+            "lastChampionship": [
+              "289518",
+              "2016-10-02",
+              "MEL",
+              12,
+              "CRO",
+              14
+            ]
+          }
         },
         {
           "id": "nrl-sou",
@@ -49979,11 +50053,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289205.png",
           "division": "Round-Robin",
           "lastChampionship": "2014-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastAppearance": "2026-09-11T11:35:19Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604733",
+              "2026-09-11",
+              "SOU",
+              10,
+              "NEW",
+              20
+            ]
+          }
         },
         {
           "id": "nrl-new-289207",
@@ -49993,11 +50077,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289207.png",
           "division": "Round-Robin",
           "lastChampionship": "2001-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastAppearance": "2026-10-04T10:15:46Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604845",
+              "2026-10-04",
+              "SYD",
+              19,
+              "NEW",
+              18
+            ]
+          }
         },
         {
           "id": "nrl-nor",
@@ -50006,12 +50100,30 @@
           "name": "Cowboys",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289202.png",
           "division": "Round-Robin",
-          "lastChampionship": "2015-09-20T00:00:00Z",
-          "lastAppearance": "2026-08-31T00:00:00Z",
+          "lastChampionship": "2015-10-04T10:00:31Z",
+          "lastAppearance": "2026-09-12T11:35:19Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "604735",
+              "2026-09-12",
+              "CRO",
+              26,
+              "NOR",
+              16
+            ],
+            "lastChampionship": [
+              "289719",
+              "2015-10-04",
+              "BRI",
+              16,
+              "NOR",
+              17
+            ]
+          }
         },
         {
           "id": "nrl-man",
@@ -50021,11 +50133,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289196.png",
           "division": "Round-Robin",
           "lastChampionship": "2011-09-20T00:00:00Z",
-          "lastAppearance": "2024-08-31T00:00:00Z",
+          "lastAppearance": "2024-09-21T11:35:28Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "600287",
+              "2024-09-21",
+              "SYD",
+              40,
+              "MAN",
+              16
+            ]
+          }
         },
         {
           "id": "nrl-mel",
@@ -50034,12 +50156,30 @@
           "name": "Storm",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289208.png",
           "division": "Round-Robin",
-          "lastChampionship": "2020-09-20T00:00:00Z",
-          "lastAppearance": "2025-08-31T00:00:00Z",
+          "lastChampionship": "2020-10-25T10:15:35Z",
+          "lastAppearance": "2025-10-05T10:15:14Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "603235",
+              "2025-10-05",
+              "MEL",
+              22,
+              "BRI",
+              26
+            ],
+            "lastChampionship": [
+              "592858",
+              "2020-10-25",
+              "PEN",
+              20,
+              "MEL",
+              26
+            ]
+          }
         },
         {
           "id": "nrl-can",
@@ -50049,11 +50189,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289198.png",
           "division": "Round-Robin",
           "lastChampionship": "1994-09-20T00:00:00Z",
-          "lastAppearance": "2025-08-31T00:00:00Z",
+          "lastAppearance": "2025-09-20T11:35:43Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "603229",
+              "2025-09-20",
+              "CAN",
+              12,
+              "CRO",
+              32
+            ]
+          }
         },
         {
           "id": "nrl-can-289197",
@@ -50063,11 +50213,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289197.png",
           "division": "Round-Robin",
           "lastChampionship": "2004-09-20T00:00:00Z",
-          "lastAppearance": "2025-08-31T00:00:00Z",
+          "lastAppearance": "2025-09-21T07:50:48Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "603230",
+              "2025-09-21",
+              "CAN",
+              26,
+              "PEN",
+              46
+            ]
+          }
         },
         {
           "id": "nrl-par",
@@ -50077,11 +50237,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289194.png",
           "division": "Round-Robin",
           "lastChampionship": "1986-09-20T00:00:00Z",
-          "lastAppearance": "2022-08-31T00:00:00Z",
+          "lastAppearance": "2022-10-02T10:15:43Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "595654",
+              "2022-10-02",
+              "PEN",
+              28,
+              "PAR",
+              12
+            ]
+          }
         },
         {
           "id": "nrl-bri",
@@ -50090,12 +50260,30 @@
           "name": "Broncos",
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289195.png",
           "division": "Round-Robin",
-          "lastChampionship": "2025-09-20T00:00:00Z",
-          "lastAppearance": "2025-08-31T00:00:00Z",
+          "lastChampionship": "2025-10-05T10:15:14Z",
+          "lastAppearance": "2025-10-05T10:15:14Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "603235",
+              "2025-10-05",
+              "MEL",
+              22,
+              "BRI",
+              26
+            ],
+            "lastChampionship": [
+              "603235",
+              "2025-10-05",
+              "MEL",
+              22,
+              "BRI",
+              26
+            ]
+          }
         },
         {
           "id": "nrl-wes",
@@ -50122,7 +50310,17 @@
           "lastAppearance": "2016-08-31T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "593586",
+              "2021-09-11",
+              "SYD",
+              25,
+              "GOL",
+              24
+            ]
+          }
         },
         {
           "id": "nrl-st.",
@@ -50132,11 +50330,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289209.png",
           "division": "Round-Robin",
           "lastChampionship": "2010-09-20T00:00:00Z",
-          "lastAppearance": "2018-08-31T00:00:00Z",
+          "lastAppearance": "2018-09-15T11:25:35Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "292567",
+              "2018-09-15",
+              "SOU",
+              13,
+              "ST.",
+              12
+            ]
+          }
         }
       ]
     }
