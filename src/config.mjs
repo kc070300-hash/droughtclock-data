@@ -143,9 +143,9 @@ export const LEAGUES = {
   ipl: {
     name: 'IPL', espn: null, manual: true, liveUpdate: false, format: 'single', finalRound: /(?!)/, exclude: null, typicalMinutes: 240,
     manualTeams: [
-      { abbr: 'CSK', name: 'Chennai Super Kings' }, { abbr: 'DC', name: 'Delhi Capitals' }, { abbr: 'GT', name: 'Gujarat Titans' }, { abbr: 'KKR', name: 'Kolkata Knight Riders' },
-      { abbr: 'LSG', name: 'Lucknow Super Giants' }, { abbr: 'MI', name: 'Mumbai Indians' }, { abbr: 'PBKS', name: 'Punjab Kings' }, { abbr: 'RR', name: 'Rajasthan Royals' },
-      { abbr: 'RCB', name: 'Royal Challengers Bengaluru' }, { abbr: 'SRH', name: 'Sunrisers Hyderabad' },
+      { abbr: 'CSK', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335974.png', name: 'Chennai Super Kings' }, { abbr: 'DC', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335975.png', name: 'Delhi Capitals' }, { abbr: 'GT', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/1298769.png', name: 'Gujarat Titans' }, { abbr: 'KKR', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335971.png', name: 'Kolkata Knight Riders' },
+      { abbr: 'LSG', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/1298768.png', name: 'Lucknow Super Giants' }, { abbr: 'MI', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335978.png', name: 'Mumbai Indians' }, { abbr: 'PBKS', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335973.png', name: 'Punjab Kings' }, { abbr: 'RR', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335977.png', name: 'Rajasthan Royals' },
+      { abbr: 'RCB', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/335970.png', name: 'Royal Challengers Bengaluru' }, { abbr: 'SRH', logo: 'https://a.espncdn.com/i/teamlogos/cricket/500/628333.png', name: 'Sunrisers Hyderabad' },
     ],
     seed: [{ file: 'ipl-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ipl-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
     meta: {
@@ -162,7 +162,8 @@ export const LEAGUES = {
   // format 'table': no playoffs. The title is won when it is mathematically clinched. tz = where the league plays (for kickoff times in the results files).
   // footballData = the results file code on football-data.co.uk (1993-94 onward). overrides = seasons that did not end normally.
   epl: {
-    name: 'Premier League', espn: 'soccer/eng.1', secondTier: 'soccer/eng.2', format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
+    name: 'Premier League', espn: 'soccer/eng.1', secondTier: 'soccer/eng.2', lowerTiers: ['soccer/eng.3', 'soccer/eng.4', 'soccer/eng.5'],
+    everMembers: ['Arsenal', 'Aston Villa', 'Barnsley', 'Birmingham City', 'Blackburn Rovers', 'Blackpool', 'Bolton Wanderers', 'Bournemouth', 'Bradford City', 'Brentford', 'Brighton & Hove Albion', 'Burnley', 'Cardiff City', 'Charlton Athletic', 'Chelsea', 'Coventry City', 'Crystal Palace', 'Derby County', 'Everton', 'Fulham', 'Huddersfield Town', 'Hull City', 'Ipswich Town', 'Leeds United', 'Leicester City', 'Liverpool', 'Luton Town', 'Manchester City', 'Manchester United', 'Middlesbrough', 'Newcastle United', 'Norwich City', 'Nottingham Forest', 'Oldham Athletic', 'Portsmouth', 'Queens Park Rangers', 'Reading', 'Sheffield United', 'Sheffield Wednesday', 'Southampton', 'Stoke City', 'Sunderland', 'Swansea City', 'Swindon Town', 'Tottenham Hotspur', 'Watford', 'West Bromwich Albion', 'West Ham United', 'Wigan Athletic', 'Wimbledon', 'Wolverhampton Wanderers'], format: 'table', finalRound: /(?!)/, exclude: null, typicalMinutes: 105,
     tz: 'Europe/London', footballData: 'E0', pointsForWin: () => 3, seasonEnd: [5, 1],
     meta: { name: 'Premier League', short: 'EPL', group: 'table', layout: 'table', droughts: [TITLE_CLOCK] },
   },
@@ -425,7 +426,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 27;
+export const VERSION = 28;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

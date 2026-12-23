@@ -353,3 +353,24 @@ test('Probe: reports team counts, conferences, and per-day game counts, round la
   const rng = (await runProbe({ fetchJson: async u => { if (!u.includes('dates=2024040')) throw new Error('HTTP 404'); return { events: [] }; }, espn: 'x/y', dates: ['20240407-20240409'], filters: [['f', '']] })).join('\n');
   assert.match(rng, /20240407, f: 0 games/); assert.match(rng, /20240409, f: 0 games/); assert.doesNotMatch(rng, /20240407-20240409/);       // a range is asked one day at a time
 });
+
+test('Sync: every club that has ever played in the Premier League is searchable (found in a lower division with its logo, or added by name), none duplicated', async () => {
+  const db = dbWith();
+  const feed = async url => {
+    if (url === teamsUrl('epl')) return topTier(NAMES16);
+    if (url.includes('eng.2/teams')) return teamsOf([mkT(601, 'DER', 'Derby County')]);
+    if (url.includes('eng.3/teams')) return teamsOf([mkT(700, 'BAR', 'Barnsley'), mkT(701, 'BLA', 'Blackpool')]);
+    if (url === standingsUrl('epl')) return { children: [] };
+    throw new Error('404 ' + url);                                               // eng.4 and eng.5 cannot be listed
+  };
+  const { lines } = await runSync({ db, fetchJson: feed, leagues: ['epl'] });
+  const teams = db.leagues.epl.teams, T = n => teams.find(t => t.name === n);
+  assert.equal(LEAGUES.epl.everMembers.length, 51);
+  for (const n of LEAGUES.epl.everMembers) assert.equal(teams.filter(t => clubKey(t.name) === clubKey(n)).length, 1, n);
+  assert.ok(T('Leicester City').former && T('Wimbledon').former);
+  assert.equal(T('Barnsley').logo, 'https://logo/BAR.png'); assert.equal(T('Barnsley').espnId, '700');
+  assert.equal(T('Wimbledon').logo, '');
+  assert.equal(new Set(teams.map(t => t.id)).size, teams.length);
+  assert.match(lines.join(' '), /former Premier League club/);
+  validateDb(db);
+});

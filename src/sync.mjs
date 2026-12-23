@@ -143,8 +143,24 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
             }
           } catch (err) { belowError = err.message; }
         }
+        // every club that has ever played in the league (the Premier League's 51) must be searchable, whatever division it is in today: look them up in the lower divisions for ESPN's id and logo
+        let everAdded = 0;
+        if (cfg.everMembers) {
+          const pool = [];
+          for (const tier of cfg.lowerTiers || []) { try { pool.push(...await fetchTeamListFor(fetchJson, tier)); } catch { /* a division ESPN cannot list: those clubs get a lettered badge */ } }
+          for (const nm of cfg.everMembers) {
+            const k = clubKey(nm);
+            if (L.teams.some(t => clubKey(t.name) === k)) continue;
+            const e = pool.find(x => clubKey(x.name) === k);
+            const abbr = e ? e.abbr : nm.split(/\s+/).map(w => w[0]).join('').slice(0, 4).toLowerCase();
+            let id = `${lk}-${abbr}`; if (L.teams.some(t => t.id === id)) id = `${id}-${e ? e.id : k.slice(0, 6)}`;
+            const t = { id, abbr, ...(e ? { espnId: e.id } : {}), name: nm, logo: e ? e.logo : '', division: cfg.meta.short, former: true };
+            for (const f of fields) t[f] = null;
+            L.teams.push(t); everAdded++;
+          }
+        }
         membership = `; ${left.length ? `left the league: ${left.join(', ')}` : 'no club left the league'}${back.length ? `; back in the league: ${back.join(', ')}` : ''}` +
-          `${cfg.secondTier ? (belowError ? `; could not read the division below (${belowError})` : `; ${below} club(s) from the division below added as "not in the league this season"`) : ''}`;
+          `${cfg.secondTier ? (belowError ? `; could not read the division below (${belowError})` : `; ${below} club(s) from the division below added as "not in the league this season"`) : ''}${everAdded ? `; ${everAdded} former Premier League club(s) added from the lower divisions or by name` : ''}`;
       }
     }
     const hide = (cfg.hiddenTeams || []).map(norm);
