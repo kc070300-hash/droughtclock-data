@@ -1,0 +1,116 @@
+{
+ "source": "NCAA Division I men's soccer tournament: most recent appearance and most recent title for each school (Wikipedia list pages, retrieved December 2026). Only the latest year per school is stored. The ESPN audit replaces these estimates with real game times wherever ESPN has the games.",
+ "estimate": {
+  "monthDay": "12-10"
+ },
+ "champions": [
+  [
+   1964,
+   "Navy"
+  ],
+  [
+   1968,
+   "Michigan State"
+  ],
+  [
+   1973,
+   "Saint Louis"
+  ],
+  [
+   1974,
+   "Howard"
+  ],
+  [
+   1979,
+   "SIU Edwardsville"
+  ],
+  [
+   1980,
+   "San Francisco"
+  ],
+  [
+   1986,
+   "Duke"
+  ],
+  [
+   1989,
+   "Santa Clara"
+  ],
+  [
+   1995,
+   "Wisconsin"
+  ],
+  [
+   1996,
+   "St. John's"
+  ],
+  [
+   2000,
+   "UConn"
+  ],
+  [
+   2002,
+   "UCLA"
+  ],
+  [
+   2006,
+   "UC Santa Barbara"
+  ],
+  [
+   2007,
+   "Wake Forest"
+  ],
+  [
+   2010,
+   "Akron"
+  ],
+  [
+   2011,
+   "North Carolina"
+  ],
+  [
+   2012,
+   "Indiana"
+  ],
+  [
+   2013,
+   "Notre Dame"
+  ],
+  [
+   2014,
+   "Virginia"
+  ],
+  [
+   2017,
+   "Stanford"
+  ],
+  [
+   2018,
+   "Maryland"
+  ],
+  [
+   2019,
+   "Georgetown"
+  ],
+  [
+   2020,
+   "Marshall"
+  ],
+  [
+   2022,
+   "Syracuse"
+  ],
+  [
+   2023,
+   "Clemson"
+  ],
+  [
+   2024,
+   "Vermont"
+  ],
+  [
+   2025,
+   "Washington"
+  ]
+ ]
+}

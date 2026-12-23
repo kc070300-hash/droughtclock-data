@@ -1,0 +1,67 @@
+{
+ "source": "Most recent IPL playoff appearance of each of the ten current franchises (season playoff line-ups; 2026: RCB, GT, SRH and RR qualified). The ESPN audit replaces these estimates with real game days wherever ESPN has the games.",
+ "through": 2026,
+ "monthDay": "05-15",
+ "schools": [
+  [
+   "Chennai Super Kings",
+   0,
+   2023,
+   1
+  ],
+  [
+   "Delhi Capitals",
+   0,
+   2021,
+   1
+  ],
+  [
+   "Gujarat Titans",
+   0,
+   2026,
+   1
+  ],
+  [
+   "Kolkata Knight Riders",
+   0,
+   2024,
+   1
+  ],
+  [
+   "Lucknow Super Giants",
+   0,
+   2023,
+   1
+  ],
+  [
+   "Mumbai Indians",
+   0,
+   2025,
+   1
+  ],
+  [
+   "Punjab Kings",
+   0,
+   2025,
+   1
+  ],
+  [
+   "Rajasthan Royals",
+   0,
+   2026,
+   1
+  ],
+  [
+   "Royal Challengers Bengaluru",
+   0,
+   2026,
+   1
+  ],
+  [
+   "Sunrisers Hyderabad",
+   0,
+   2026,
+   1
+  ]
+ ]
+}
