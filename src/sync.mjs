@@ -14,7 +14,9 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     if (!cfg || (!cfg.meta && !logosOnly)) { lines.push(`${lk}: no sync settings in config.mjs (skipped)`); continue; }
     let list, standings = null;
     try {
-      if (cfg.teamsFromStandings) {                  // college football: the conference standings are the list of FBS programs
+      if (cfg.manual) {                                // no ESPN feed (IPL): the ten franchises come from the config, dates from the saved lists and "Set a date by hand"
+        list = cfg.manualTeams.map(x => ({ abbr: x.abbr.toLowerCase(), name: x.name, location: x.name, id: `manual-${x.abbr.toLowerCase()}`, logo: x.logo || '' }));
+      } else if (cfg.teamsFromStandings) {                  // college football: the conference standings are the list of FBS programs
         standings = await fetchStandings(fetchJson, lk); list = standings.teams;
       } else list = await fetchTeamList(fetchJson, lk);
     } catch (e) { lines.push(`${lk}: could not fetch ESPN's team list (${e.message})`); continue; }
@@ -44,7 +46,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
       lines.push(`${lk}: refreshed ${fixed} logo(s) from ESPN's team list (teams and drought dates untouched)`);
       continue;
     }
-    const groups = standings ? standings.groups : (schoolDivision ? schoolDivision : (await fetchStandings(fetchJson, lk)).groups);
+    const groups = cfg.manual ? new Map() : standings ? standings.groups : (schoolDivision ? schoolDivision : (await fetchStandings(fetchJson, lk)).groups);
 
     const created = !db.leagues[lk];
     const L = (db.leagues[lk] ||= { name: cfg.meta.name, short: cfg.meta.short, group: cfg.meta.group, layout: cfg.meta.layout, status: 'soon', droughts: [], teams: [], ...(cfg.meta.intro ? { intro: cfg.meta.intro } : {}), ...(cfg.meta.seasonYear ? { seasonYear: true } : {}) });

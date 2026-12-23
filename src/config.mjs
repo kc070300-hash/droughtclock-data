@@ -139,6 +139,24 @@ export const LEAGUES = {
     },
   },
 
+  // ---------------- IPL (cricket): ESPN's standard feed does not carry it (the probe got a 404 and no games), so there is no live updater and no audit: ten franchises from the config, dates from the saved lists, the new season by hand ("Set a date by hand") ----------------
+  ipl: {
+    name: 'IPL', espn: null, manual: true, liveUpdate: false, format: 'single', finalRound: /(?!)/, exclude: null, typicalMinutes: 240,
+    manualTeams: [
+      { abbr: 'CSK', name: 'Chennai Super Kings' }, { abbr: 'DC', name: 'Delhi Capitals' }, { abbr: 'GT', name: 'Gujarat Titans' }, { abbr: 'KKR', name: 'Kolkata Knight Riders' },
+      { abbr: 'LSG', name: 'Lucknow Super Giants' }, { abbr: 'MI', name: 'Mumbai Indians' }, { abbr: 'PBKS', name: 'Punjab Kings' }, { abbr: 'RR', name: 'Rajasthan Royals' },
+      { abbr: 'RCB', name: 'Royal Challengers Bengaluru' }, { abbr: 'SRH', name: 'Sunrisers Hyderabad' },
+    ],
+    seed: [{ file: 'ipl-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ipl-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: {
+      name: 'Indian Premier League', short: 'IPL', group: 'us-pro', layout: 'cards',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last IPL Title',          clockLabel: 'Since Last IPL Title',          thresholds: [730, 1825, 3650], featuredYears: 5 },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Playoff Appearance', clockLabel: 'Since Last Playoff Appearance', thresholds: [365, 1095, null], featuredYears: 3, short: 'Playoffs' },
+      ],
+    },
+  },
+
   // ---------------- World Soccer: league tables (one clock each: time since the last league title) ----------------
   // secondTier = ESPN's list for the division below: those clubs are kept as "not in the league this season" (searchable, and ready for promotion).
   // format 'table': no playoffs. The title is won when it is mathematically clinched. tz = where the league plays (for kickoff times in the results files).
@@ -407,7 +425,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 26;
+export const VERSION = 27;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

@@ -30,7 +30,7 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
   const gameByTeamField = {};
   const windowStart = {};
   const windowEnd = {};
-  const wanted = (leagues && leagues.length ? leagues : Object.keys(LEAGUES)).filter(l => LEAGUES[l] && LEAGUES[l].format !== 'table' && db.leagues[l] && (db.leagues[l].teams || []).length);
+  const wanted = (leagues && leagues.length ? leagues : Object.keys(LEAGUES)).filter(l => LEAGUES[l] && LEAGUES[l].format !== 'table' && !LEAGUES[l].manual && db.leagues[l] && (db.leagues[l].teams || []).length);
 
   // 1) Replay every playoff game, oldest first, into a blank copy of the data
   for (const league of wanted) {

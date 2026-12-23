@@ -1,5 +1,5 @@
 // "Probe": look at what ESPN actually returns for a league before building anything on it. Writes a short plain report.
-import { ESPN_BASE, ESPN_V2 } from './config.mjs';
+import { ESPN_BASE, ESPN_V2, VERSION } from './config.mjs';
 
 const uniq = a => [...new Set(a.filter(x => x !== undefined && x !== null && x !== ''))];
 export function expandDays(spec) {
@@ -101,5 +101,7 @@ export async function runProbeCollege({ fetchJson, only = null }) {
       return [`# ===== ${sp.key} =====`, ...lines];
     } catch (e) { return [`# ===== ${sp.key} =====`, `FAILED: ${e.message}`, '']; }
   }));
-  return ['# College sports probe', '', ...parts.flat()];
+  const head = ['# College sports probe', '', `Code version ${VERSION}.`, ''];
+  if (!sports.length) head.push(`Nothing matched "${only}". The probe knows: ${COLLEGE_SPORTS.map(x => x.key).join(', ')}. (If "ipl" is missing from that list, the code in your repo is older than version 26.)`, '');
+  return [...head, ...parts.flat()];
 }

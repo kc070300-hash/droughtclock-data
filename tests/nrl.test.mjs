@@ -98,3 +98,33 @@ test('IPL: the probe is set up for ESPN cricket series 8048, and the saved lists
   assert.equal(c.length, 19); assert.equal(c.at(-1)[1], 'Royal Challengers Bengaluru');
   assert.equal(hist('ipl-appearances.json').schools.length, 10);
 });
+
+test('Probe report always says the code version, and says so when nothing matched', async () => {
+  const { runProbeCollege } = await import('../src/probe.mjs');
+  const none = (await runProbeCollege({ fetchJson: async () => ({}), only: 'nosuchsport' })).join('\n');
+  assert.match(none, /Code version \d+/); assert.match(none, /Nothing matched "nosuchsport"/); assert.match(none, /ipl/);
+  const ok = (await runProbeCollege({ fetchJson: async () => ({ events: [] }), only: 'ipl' })).join('\n');
+  assert.match(ok, /ESPN probe: cricket\/8048/);
+});
+
+test('IPL has no ESPN feed: sync builds its ten franchises from the config, audit and live update skip it, the saved lists seed both clocks', async () => {
+  const { runSync } = await import('../src/sync.mjs');
+  const { runAudit } = await import('../src/audit.mjs');
+  const db = { leagues: {} };
+  const lines = await runSync({ db, fetchJson: async () => { throw new Error('ESPN must not be called'); }, leagues: ['ipl'], status: 'unchanged' }).then(r => r.lines || r);
+  const L = db.leagues.ipl;
+  assert.equal(L.teams.length, 10, JSON.stringify(lines));
+  assert.deepEqual(L.droughts.map(d => d.field), ['lastChampionship', 'lastAppearance']);
+  const al = LEAGUES.ipl.schoolAliases;
+  const r = applySeed(db, 'ipl', championSeed(hist('ipl-champions.json')), 'lastChampionship', al);
+  const t = n => L.teams.find(x => x.name === n);
+  assert.ok(String(t('Royal Challengers Bengaluru').lastChampionship).startsWith('2026-05-31'));
+  assert.ok(String(t('Chennai Super Kings').lastChampionship).startsWith('2023-05-29'));
+  assert.equal(t('Delhi Capitals').lastChampionship, null);
+  assert.equal(r.unmatched.length, 0, r.unmatched.join(', '));
+  const a = applyLastYear(db, 'ipl', lastYearSeed(hist('ipl-appearances.json')), 'lastAppearance', al, 2026, '05-15');
+  assert.equal(a.unmatched.length, 0);
+  assert.equal(new Date(t('Delhi Capitals').lastAppearance).getUTCFullYear(), 2021);
+  const out = await runAudit({ db, fetchJson: async () => { throw new Error('no ESPN'); }, years: [2026], nowMs: Date.parse('2026-12-23T00:00:00Z'), leagues: ['ipl'] });
+  assert.equal(out.report.games, 0);
+});

@@ -261,6 +261,8 @@ The NRL (ESPN `rugby-league/3`) has two clocks: **Last NRL Premiership** and **L
 - To start: run **Sync teams** for `nrl` (status unchanged), then **Audit/backfill** for `nrl` from 2015 with apply and allow estimates. The league stays "soon" (visible with `?showsoon=1`) until you flip it to live.
 - Seeding by name now also works for clubs (no school): the full name, or a nickname such as "Roosters", as long as it matches one club.
 
-## IPL (version 26, first step)
+## IPL (version 27)
 
-The IPL (ESPN's cricket series 8048) is not in the updater yet: cricket results look different from the other sports (innings scores, no draws in playoffs), and ESPN's labels for the playoff matches are unknown. This version adds the **probe** and the saved lists only: `data/history/ipl-champions.json` (2008-2026) and `data/history/ipl-appearances.json` (each franchise's last playoff year). Run **Probe ESPN** with `espn` = `college:ipl`; the settings follow from its report.
+ESPN's standard feed does not carry the IPL (the probe got a 404 for the team list and no games on any playoff day), so the IPL is a **manual league**: no live updater, no audit. `config.mjs` lists the ten franchises (`manual: true`, `manualTeams`); **Sync teams** for `ipl` creates them with no ESPN call and fills both clocks (Last IPL Title, Last Playoff Appearance) from `data/history/ipl-champions.json` and `ipl-appearances.json`. The dates are the final's day at midnight UTC (champions) or 15 May (appearances), marked approximate.
+
+Each year, after the season (the final is late May): run **Set a date by hand** for the champion's `championship` and for each of the four playoff teams' `appearance`, then run the seeds' lists again only if you want the saved files to match. Run **Sync teams** for `ipl` with status `unchanged`, then preview with `?showsoon=1` and flip it to live.
