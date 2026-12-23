@@ -12306,7 +12306,7 @@
       "short": "WBB",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -19270,6 +19270,48 @@
           "approx": [
             "lastAppearance"
           ]
+        },
+        {
+          "id": "ncaaw-sav",
+          "abbr": "sav",
+          "espnId": "2542",
+          "name": "Savannah State Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2542.png",
+          "division": "SWAC",
+          "school": "Savannah State",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sfbk",
+          "abbr": "sfbk",
+          "espnId": "2597",
+          "name": "St. Francis Brooklyn Terriers",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2597.png",
+          "division": "NEC",
+          "school": "St. Francis Brooklyn",
+          "lastChampionship": null,
+          "lastAppearance": "2015-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ncaaw-sfpa",
+          "abbr": "sfpa",
+          "espnId": "2598",
+          "name": "Saint Francis Red Wolves",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2598.png",
+          "division": "NEC",
+          "school": "Saint Francis",
+          "lastChampionship": null,
+          "lastAppearance": "2018-03-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         }
       ],
       "intro": "Every Division I program, ranked by how long it has been."
@@ -19279,7 +19321,7 @@
       "short": "WVB",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -26202,7 +26244,7 @@
       "short": "MHK",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -27599,6 +27641,20 @@
               1
             ]
           }
+        },
+        {
+          "id": "ncaamh-aic",
+          "abbr": "aic",
+          "espnId": "2022",
+          "name": "American International Yellow Jackets",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2022.png",
+          "division": "Atlantic Hockey America",
+          "school": "American International",
+          "lastChampionship": null,
+          "lastAppearance": "2022-03-20T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         }
       ],
       "intro": "Every Division I program, ranked by how long it has been."
@@ -27608,7 +27664,7 @@
       "short": "WHK",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -38765,7 +38821,7 @@
       "short": "MSOC",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
@@ -42803,7 +42859,7 @@
       "short": "WSOC",
       "group": "college",
       "layout": "table",
-      "status": "soon",
+      "status": "live",
       "droughts": [
         {
           "key": "championship",
