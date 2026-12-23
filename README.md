@@ -249,3 +249,6 @@ Football also has a third clock, "Last Conference Title Game Win" (conference ch
 - Men's and women's hockey: ESPN labels the NCAA games only since 2023, so the date window decides (conference finals are excluded by their label); the last game of the window is the title game.
 - College soccer: ESPN marks no tournament, so the audit rebuilds the bracket backwards from the last game between two Division I schools. Live updating is off for soccer (only the audit credits it). The first Sync after this update clears the wrong soccer dates once; the saved lists put them back.
 - Women's basketball: three tournament teams missing from ESPN's team list are added; "Penn" now matches "Pennsylvania".
+
+### Version 23
+- Hockey (both): games ESPN files as "regular season" inside the NCAA tournament window now count (2015-2022 men's, 2016-2024 women's); labelled conference finals are still excluded.

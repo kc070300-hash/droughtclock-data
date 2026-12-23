@@ -175,3 +175,9 @@ test('Sync: the one-time soccer clean-up clears 2015-and-later dates once, never
   await runSync({ db, fetchJson: fj, leagues: ['ncaaws'] });
   assert.equal(t.lastAppearance, '2026-11-20T01:00:00Z');
 });
+
+test('Hockey before 2023: ESPN files the NCAA games as regular season with no label, and the window still counts them (but not a labelled conference final)', () => {
+  assert.equal(countsAsPlayoffGame(ev('ncaamh', { type: 2, slug: 'regular-season', headline: '' })), true);
+  assert.equal(countsAsPlayoffGame(ev('ncaawh', { type: 2, slug: 'regular-season', headline: '' })), true);
+  assert.equal(countsAsPlayoffGame(ev('ncaamh', { type: 2, slug: 'regular-season', headline: 'NCHC - Final' })), false);
+});

@@ -112,7 +112,7 @@ export function normalizeEvent(league, ev) {
     rawInfo: JSON.stringify({ season: ev.season, type: comp.type, notes: comp.notes, name: ev.name, seriesTitle: comp.series?.title, seriesSummary: comp.series?.summary }).slice(0, 600),
     tournamentId,
     postseason: onlyTournament(cfg, tournamentId, labels,
-      seasonType === 3 || /post|playoff/i.test(slug) ||
+      seasonType === 3 || /post|playoff/i.test(slug) || !!cfg.windowIsPostseason ||
       (!!cfg.postseasonSlug && cfg.postseasonSlug.test(slug) && !/^(regular|pre-?season|off-?season)/i.test(slug)) ||
       (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text)))),
     playIn: (seasonType === 5 && !cfg.labelOnly) || /play-?in/i.test(text),   // ESPN's season type 5 is the NBA play-in; in sports that go by labels (college baseball's World Series) it is a normal phase

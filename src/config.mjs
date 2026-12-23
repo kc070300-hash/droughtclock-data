@@ -279,7 +279,7 @@ export const LEAGUES = {
     name: "NCAA Men's Hockey", espn: 'hockey/mens-college-hockey', teamsFromStandings: true, minTeams: 50,
     format: 'single', defaultBestOf: null,
     // ESPN labels the NCAA games only since 2023 (before that they carry just "Playoff Series" or nothing), so the date window decides; conference finals are labelled and excluded
-    postseasonSlug: /./, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa men's hockey (championship|national championship)/i, finalRound: /national championship/i,
+    postseasonSlug: /./, windowIsPostseason: true, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa men's hockey (championship|national championship)/i, finalRound: /national championship/i,
     typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
     windows: [['03-23', '04-16']],
     // the regionals start on a Thursday-Saturday in the last week of March: a window that starts the day before would pick up conference finals
@@ -297,7 +297,7 @@ export const LEAGUES = {
   ncaawh: {
     name: "NCAA Women's Hockey", espn: 'hockey/womens-college-hockey', teamsFromStandings: true, minTeams: 35,
     format: 'single', defaultBestOf: null,
-    postseasonSlug: /./, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa women's ice hockey championship/i, finalRound: /^ncaa women's ice hockey championship$/i,
+    postseasonSlug: /./, windowIsPostseason: true, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa women's ice hockey championship/i, finalRound: /^ncaa women's ice hockey championship$/i,
     typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
     windows: [['03-07', '03-31']], windowsByYear: { 2020: [] },
     finalIsLastGameBefore: 2100, minPlayoffGames: 6,
@@ -379,7 +379,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 22;
+export const VERSION = 23;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';
