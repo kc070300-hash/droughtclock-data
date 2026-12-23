@@ -50347,6 +50347,181 @@
           }
         }
       ]
+    },
+    "ipl": {
+      "name": "Indian Premier League",
+      "short": "IPL",
+      "group": "us-pro",
+      "layout": "cards",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last IPL Title",
+          "clockLabel": "Since Last IPL Title",
+          "thresholds": [
+            730,
+            1825,
+            3650
+          ],
+          "featuredYears": 5
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "📅",
+          "label": "Last Playoff Appearance",
+          "clockLabel": "Since Last Playoff Appearance",
+          "thresholds": [
+            365,
+            1095,
+            null
+          ],
+          "featuredYears": 3,
+          "short": "Playoffs"
+        }
+      ],
+      "teams": [
+        {
+          "id": "ipl-csk",
+          "abbr": "csk",
+          "espnId": "manual-csk",
+          "name": "Chennai Super Kings",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2023-05-29T00:00:00Z",
+          "lastAppearance": "2023-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-dc",
+          "abbr": "dc",
+          "espnId": "manual-dc",
+          "name": "Delhi Capitals",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": null,
+          "lastAppearance": "2021-05-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-gt",
+          "abbr": "gt",
+          "espnId": "manual-gt",
+          "name": "Gujarat Titans",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2022-05-29T00:00:00Z",
+          "lastAppearance": "2026-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-kkr",
+          "abbr": "kkr",
+          "espnId": "manual-kkr",
+          "name": "Kolkata Knight Riders",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2024-05-26T00:00:00Z",
+          "lastAppearance": "2024-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-lsg",
+          "abbr": "lsg",
+          "espnId": "manual-lsg",
+          "name": "Lucknow Super Giants",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": null,
+          "lastAppearance": "2023-05-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-mi",
+          "abbr": "mi",
+          "espnId": "manual-mi",
+          "name": "Mumbai Indians",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2020-11-10T00:00:00Z",
+          "lastAppearance": "2025-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-pbks",
+          "abbr": "pbks",
+          "espnId": "manual-pbks",
+          "name": "Punjab Kings",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": null,
+          "lastAppearance": "2025-05-15T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-rr",
+          "abbr": "rr",
+          "espnId": "manual-rr",
+          "name": "Rajasthan Royals",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2008-06-01T00:00:00Z",
+          "lastAppearance": "2026-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-rcb",
+          "abbr": "rcb",
+          "espnId": "manual-rcb",
+          "name": "Royal Challengers Bengaluru",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2026-05-31T00:00:00Z",
+          "lastAppearance": "2026-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "ipl-srh",
+          "abbr": "srh",
+          "espnId": "manual-srh",
+          "name": "Sunrisers Hyderabad",
+          "logo": "",
+          "division": "IPL",
+          "lastChampionship": "2016-05-29T00:00:00Z",
+          "lastAppearance": "2026-05-15T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        }
+      ]
     }
   }
 }

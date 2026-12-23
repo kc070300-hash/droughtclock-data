@@ -1,5 +1,5 @@
-# Sync teams (code version 25)
+# Sync teams (code version 27)
 
-- nrl: 17 teams from ESPN (0 added, 0 updated), conferences found for 17; status is now "live"
-- nrl: 0 program(s) updated from nrl-champions.json
-- nrl: 0 program(s) updated from nrl-appearances.json
+- ipl: created league, 10 teams from ESPN (10 added, 0 updated), no conference info
+- ipl: 7 program(s) updated from ipl-champions.json
+- ipl: 10 program(s) updated from ipl-appearances.json
