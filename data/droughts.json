@@ -21614,7 +21614,7 @@
           "division": "Big Ten Conference",
           "school": "Wisconsin",
           "sport": "Women's Volleyball",
-          "lastChampionship": "2021-12-10T00:00:00Z",
+          "lastChampionship": "2021-12-19T02:40:25Z",
           "lastAppearance": "2026-12-18T04:10:02Z",
           "approx": [
             "lastChampionship",
@@ -21628,6 +21628,14 @@
               3,
               "WIS",
               1
+            ],
+            "lastChampionship": [
+              "401393550",
+              "2021-12-18",
+              "WIS",
+              3,
+              "NEB",
+              2
             ]
           }
         },
@@ -21699,7 +21707,7 @@
           "division": "Big Ten Conference",
           "school": "Nebraska",
           "sport": "Women's Volleyball",
-          "lastChampionship": "2017-12-10T00:00:00Z",
+          "lastChampionship": "2017-12-17T04:10:55Z",
           "lastAppearance": "2026-12-13T22:40:21Z",
           "approx": [
             "lastChampionship",
@@ -21715,10 +21723,10 @@
               3
             ],
             "lastChampionship": [
-              "400857368",
-              "2015-12-19",
-              "TEX",
-              0,
+              "401004628",
+              "2017-12-16",
+              "FLA",
+              1,
               "NEB",
               3
             ]
@@ -25531,7 +25539,10 @@
           "school": "Pennsylvania",
           "sport": "Women's Volleyball",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2010-11-28T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
         },
         {
           "id": "ncaawv-brwn",
@@ -26458,10 +26469,20 @@
           "school": "Notre Dame",
           "sport": "Men's Hockey",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-27T01:00:38Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "501424789",
+              "2022-03-26",
+              "MNST",
+              1,
+              "ND",
+              0
+            ]
+          }
         },
         {
           "id": "ncaamh-minn",
@@ -26936,10 +26957,20 @@
           "school": "Northeastern",
           "sport": "Men's Hockey",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-25T18:30:29Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "501424055",
+              "2022-03-25",
+              "WMU",
+              2,
+              "NE",
+              1
+            ]
+          }
         },
         {
           "id": "ncaamh-prov",
@@ -27001,10 +27032,20 @@
           "school": "UMass Lowell ",
           "sport": "Men's Hockey",
           "lastChampionship": null,
-          "lastAppearance": "2022-03-20T00:00:00Z",
+          "lastAppearance": "2022-03-25T03:30:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "501424053",
+              "2022-03-24",
+              "DEN",
+              3,
+              "UML",
+              2
+            ]
+          }
         },
         {
           "id": "ncaamh-conn",
@@ -27511,7 +27552,17 @@
           "lastAppearance": "2022-03-08T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401065606",
+              "2015-03-22",
+              "MINN",
+              4,
+              "HARV",
+              1
+            ]
+          }
         },
         {
           "id": "ncaawh-brwn",
@@ -27709,7 +27760,17 @@
           "lastAppearance": "2021-03-08T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401065604",
+              "2015-03-20",
+              "BC",
+              1,
+              "HARV",
+              2
+            ]
+          }
         },
         {
           "id": "ncaawh-umd",
@@ -27731,7 +27792,7 @@
               "401863749",
               "2026-03-12",
               "YALE",
-              1,
+              0,
               "UMD",
               0
             ]
@@ -28051,6 +28112,14 @@
               2,
               "NE",
               4
+            ],
+            "lastChampionship": [
+              "401065606",
+              "2015-03-22",
+              "MINN",
+              4,
+              "HARV",
+              1
             ]
           }
         },
@@ -28202,10 +28271,20 @@
           "school": "RIT",
           "sport": "Women's Hockey",
           "lastChampionship": null,
-          "lastAppearance": "2015-03-08T00:00:00Z",
+          "lastAppearance": "2015-03-14T23:30:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401065602",
+              "2015-03-14",
+              "MINN",
+              6,
+              "RIT",
+              2
+            ]
+          }
         },
         {
           "id": "ncaawh-rpi",
@@ -38515,6 +38594,16 @@
           "sport": "Men's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2020-11-17T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "528518",
+              "2018-11-25",
+              "IU",
+              2,
+              "AFA",
+              0
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -38533,7 +38622,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762209",
+              "2025-12-06",
+              "AKR",
+              2,
+              "SLU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaams-amer",
@@ -38617,7 +38716,17 @@
           "lastAppearance": "2019-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "438349",
+              "2015-12-05",
+              "SYR",
+              1,
+              "BC",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-bu",
@@ -38702,7 +38811,19 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761964",
+              "2025-11-30",
+              "BRY",
+              2,
+              "SLU",
+              2,
+              3,
+              4
+            ]
+          }
         },
         {
           "id": "ncaams-buck",
@@ -38732,7 +38853,17 @@
           "lastAppearance": "2019-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498785",
+              "2017-11-26",
+              "WAKE",
+              2,
+              "BTLR",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-cp",
@@ -38917,12 +39048,30 @@
           "division": "Atlantic Coast Conference",
           "school": "Clemson",
           "sport": "Men's Soccer",
-          "lastChampionship": "2023-12-10T00:00:00Z",
+          "lastChampionship": "2023-12-12T01:05:58Z",
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723760",
+              "2024-12-01",
+              "WAKE",
+              2,
+              "CLEM",
+              1
+            ],
+            "lastChampionship": [
+              "690836",
+              "2023-12-11",
+              "ND",
+              1,
+              "CLEM",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-cle",
@@ -38952,7 +39101,17 @@
           "lastAppearance": "2020-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498784",
+              "2017-11-26",
+              "STAN",
+              2,
+              "CCU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-colg",
@@ -38967,7 +39126,17 @@
           "lastAppearance": "2018-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498786",
+              "2017-11-26",
+              "LOU",
+              2,
+              "COLG",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-chls",
@@ -39009,10 +39178,20 @@
           "school": "Cornell",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-12T01:05:24Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932623",
+              "2026-12-11",
+              "MRSH",
+              1,
+              "COR",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-crei",
@@ -39027,7 +39206,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "658382",
+              "2022-12-09",
+              "SYR",
+              3,
+              "CREI",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-dart",
@@ -39069,10 +39258,20 @@
           "school": "Dayton",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-17T00:00:00Z",
+          "lastAppearance": "2024-12-01T02:05:02Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723762",
+              "2024-11-30",
+              "DAY",
+              1,
+              "SMU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaams-dep",
@@ -39117,7 +39316,19 @@
           "lastAppearance": "2025-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "724471",
+              "2024-12-13",
+              "DEN",
+              1,
+              "UVM",
+              1,
+              3,
+              4
+            ]
+          }
         },
         {
           "id": "ncaams-detm",
@@ -39186,11 +39397,21 @@
           "school": "Duke",
           "sport": "Men's Soccer",
           "lastChampionship": "1986-12-10T00:00:00Z",
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-11-30T23:05:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761963",
+              "2025-11-30",
+              "AKR",
+              2,
+              "DUKE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-duq",
@@ -39337,7 +39558,17 @@
           "lastAppearance": "2023-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "657775",
+              "2022-11-27",
+              "DUKE",
+              1,
+              "FIU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-for",
@@ -39352,7 +39583,17 @@
           "lastAppearance": "2024-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "499134",
+              "2017-12-02",
+              "UNC",
+              2,
+              "FOR",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-fur",
@@ -39364,10 +39605,20 @@
           "school": "Furman",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-12-13T01:05:19Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762454",
+              "2025-12-12",
+              "FUR",
+              1,
+              "WASH",
+              3
+            ]
+          }
         },
         {
           "id": "ncaams-gweb",
@@ -39423,12 +39674,34 @@
           "division": "Big East Conference",
           "school": "Georgetown",
           "sport": "Men's Soccer",
-          "lastChampionship": "2019-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastChampionship": "2019-12-16T01:05:02Z",
+          "lastAppearance": "2026-11-29T00:05:58Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932611",
+              "2026-11-28",
+              "GTWN",
+              2,
+              "UCLA",
+              2,
+              2,
+              3
+            ],
+            "lastChampionship": [
+              "560941",
+              "2019-12-15",
+              "UVA",
+              3,
+              "GTWN",
+              3,
+              6,
+              7
+            ]
+          }
         },
         {
           "id": "ncaams-gaso",
@@ -39482,10 +39755,20 @@
           "school": "Grand Canyon",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-11-30T00:05:21Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932616",
+              "2026-11-29",
+              "COR",
+              5,
+              "GCU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-gb",
@@ -39527,10 +39810,20 @@
           "school": "High Point",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-11-30T00:05:02Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761968",
+              "2025-11-29",
+              "GTWN",
+              2,
+              "HPU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-hof",
@@ -39542,10 +39835,22 @@
           "school": "Hofstra",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-11-30T20:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761960",
+              "2025-11-30",
+              "FUR",
+              3,
+              "HOF",
+              3,
+              5,
+              4
+            ]
+          }
         },
         {
           "id": "ncaams-hc",
@@ -39640,11 +39945,21 @@
           "school": "Indiana",
           "sport": "Men's Soccer",
           "lastChampionship": "2012-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-05T02:05:03Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932619",
+              "2026-12-04",
+              "IU",
+              0,
+              "ORST",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-iona",
@@ -39686,10 +40001,20 @@
           "school": "James Madison",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-17T00:00:00Z",
+          "lastAppearance": "2023-11-26T05:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690300",
+              "2023-11-25",
+              "LMU",
+              1,
+              "JMU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-kc",
@@ -39701,10 +40026,22 @@
           "school": "Kansas City",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-06T01:05:06Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932622",
+              "2026-12-05",
+              "KC",
+              2,
+              "MRSH",
+              2,
+              1,
+              3
+            ]
+          }
         },
         {
           "id": "ncaams-uk",
@@ -39719,7 +40056,17 @@
           "lastAppearance": "2025-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "657772",
+              "2022-11-27",
+              "UK",
+              1,
+              "PITT",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-las",
@@ -39821,7 +40168,17 @@
           "lastAppearance": "2023-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528521",
+              "2018-11-24",
+              "UK",
+              2,
+              "LIP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-liu",
@@ -39866,7 +40223,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "560042",
+              "2019-12-01",
+              "GTWN",
+              5,
+              "LOU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-luc",
@@ -39908,10 +40275,20 @@
           "school": "Loyola Marymount",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-17T00:00:00Z",
+          "lastAppearance": "2023-12-02T21:05:02Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690344",
+              "2023-12-02",
+              "WVU",
+              3,
+              "LMU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-man",
@@ -39951,6 +40328,16 @@
           "sport": "Men's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2020-11-17T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "602071",
+              "2021-05-06",
+              "IU",
+              2,
+              "MARQ",
+              1
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -39964,12 +40351,30 @@
           "division": "Sun Belt Conference",
           "school": "Marshall",
           "sport": "Men's Soccer",
-          "lastChampionship": "2020-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastChampionship": "2021-05-18T02:05:11Z",
+          "lastAppearance": "2026-12-15T02:05:38Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932625",
+              "2026-12-14",
+              "MRSH",
+              0,
+              "ORST",
+              1
+            ],
+            "lastChampionship": [
+              "602746",
+              "2021-05-17",
+              "IU",
+              0,
+              "MRSH",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-md",
@@ -39980,12 +40385,30 @@
           "division": "Big Ten Conference",
           "school": "Maryland",
           "sport": "Men's Soccer",
-          "lastChampionship": "2018-12-10T00:00:00Z",
+          "lastChampionship": "2018-12-10T03:05:38Z",
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762208",
+              "2025-12-06",
+              "MD",
+              1,
+              "WASH",
+              3
+            ],
+            "lastChampionship": [
+              "529485",
+              "2018-12-09",
+              "MD",
+              1,
+              "AKR",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-mass",
@@ -39997,10 +40420,20 @@
           "school": "Massachusetts",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-17T00:00:00Z",
+          "lastAppearance": "2024-12-07T22:05:22Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723936",
+              "2024-12-07",
+              "DEN",
+              3,
+              "MASS",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-mem",
@@ -40070,7 +40503,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528823",
+              "2018-12-07",
+              "AKR",
+              5,
+              "MSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-mich",
@@ -40083,6 +40526,16 @@
           "sport": "Men's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2025-11-17T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "560044",
+              "2019-12-01",
+              "WAKE",
+              3,
+              "MICH",
+              1
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -40115,7 +40568,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "602075",
+              "2021-05-06",
+              "WASH",
+              2,
+              "MOST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-monm",
@@ -40154,10 +40617,22 @@
           "school": "NC State",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-11-30T04:05:31Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932618",
+              "2026-11-29",
+              "ORST",
+              1,
+              "NCSU",
+              1,
+              6,
+              5
+            ]
+          }
         },
         {
           "id": "ncaams-njit",
@@ -40200,10 +40675,20 @@
           "school": "New Hampshire",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-17T00:00:00Z",
+          "lastAppearance": "2023-11-27T00:05:07Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690298",
+              "2023-11-26",
+              "UNH",
+              0,
+              "CLEM",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-nhvn",
@@ -40242,11 +40727,21 @@
           "school": "North Carolina",
           "sport": "Men's Soccer",
           "lastChampionship": "2011-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-11-30T00:05:21Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932612",
+              "2026-11-29",
+              "UNC",
+              0,
+              "SC",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-unf",
@@ -40344,7 +40839,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690836",
+              "2023-12-11",
+              "ND",
+              1,
+              "CLEM",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-oak",
@@ -40371,10 +40876,20 @@
           "school": "Ohio State",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-17T00:00:00Z",
+          "lastAppearance": "2024-12-14T03:35:36Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "724666",
+              "2024-12-13",
+              "OSU",
+              0,
+              "MRSH",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-odu",
@@ -40427,11 +40942,30 @@
           "division": "Pac-12 Conference",
           "school": "Oregon State",
           "sport": "Men's Soccer",
-          "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastChampionship": "2026-12-15T02:05:38Z",
+          "lastAppearance": "2026-12-15T02:05:38Z",
           "approx": [
-            "lastAppearance"
-          ]
+            "lastAppearance",
+            "lastChampionship"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932625",
+              "2026-12-14",
+              "MRSH",
+              0,
+              "ORST",
+              1
+            ],
+            "lastChampionship": [
+              "401932625",
+              "2026-12-14",
+              "MRSH",
+              0,
+              "ORST",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-pac",
@@ -40458,10 +40992,20 @@
           "school": "Penn State",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-17T00:00:00Z",
+          "lastAppearance": "2021-05-06T18:05:48Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "602076",
+              "2021-05-06",
+              "GTWN",
+              3,
+              "PSU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-penn",
@@ -40491,7 +41035,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723949",
+              "2024-12-07",
+              "PITT",
+              0,
+              "UVM",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-port",
@@ -40506,7 +41060,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762190",
+              "2025-12-05",
+              "PORT",
+              0,
+              "FUR",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-pres",
@@ -40551,7 +41115,17 @@
           "lastAppearance": "2024-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621995",
+              "2021-11-28",
+              "GTWN",
+              4,
+              "PROV",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-pfw",
@@ -40681,7 +41255,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468608",
+              "2016-11-27",
+              "WAKE",
+              2,
+              "SIUE",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-smu",
@@ -40693,10 +41277,22 @@
           "school": "SMU",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-12T04:20:19Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932624",
+              "2026-12-11",
+              "SMU",
+              1,
+              "ORST",
+              1,
+              3,
+              5
+            ]
+          }
         },
         {
           "id": "ncaams-sac",
@@ -40757,7 +41353,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762455",
+              "2025-12-12",
+              "NCSU",
+              2,
+              "SLU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-smc",
@@ -40772,7 +41378,19 @@
           "lastAppearance": "2019-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528520",
+              "2018-11-25",
+              "SMC",
+              0,
+              "STAN",
+              0,
+              2,
+              4
+            ]
+          }
         },
         {
           "id": "ncaams-spu",
@@ -40817,7 +41435,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723765",
+              "2024-12-01",
+              "USD",
+              0,
+              "UVM",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-sf",
@@ -40879,7 +41507,17 @@
           "lastAppearance": "2024-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "438098",
+              "2015-11-29",
+              "SYR",
+              3,
+              "SEA",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-hall",
@@ -40892,6 +41530,16 @@
           "sport": "Men's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2025-11-17T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "602346",
+              "2021-05-10",
+              "IU",
+              2,
+              "HALL",
+              0
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -40921,10 +41569,20 @@
           "school": "South Carolina",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-05T02:05:46Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932621",
+              "2026-12-04",
+              "SMU",
+              3,
+              "SC",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-upst",
@@ -40991,7 +41649,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "560047",
+              "2019-11-30",
+              "UVA",
+              3,
+              "SJU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-stmn",
@@ -41014,12 +41682,30 @@
           "division": "Atlantic Coast Conference",
           "school": "Stanford",
           "sport": "Men's Soccer",
-          "lastChampionship": "2017-12-10T00:00:00Z",
+          "lastChampionship": "2017-12-10T20:05:33Z",
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761969",
+              "2025-11-30",
+              "STAN",
+              0,
+              "WASH",
+              1
+            ],
+            "lastChampionship": [
+              "499524",
+              "2017-12-10",
+              "IU",
+              0,
+              "STAN",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-stet",
@@ -41072,12 +41758,34 @@
           "division": "Atlantic Coast Conference",
           "school": "Syracuse",
           "sport": "Men's Soccer",
-          "lastChampionship": "2022-12-10T00:00:00Z",
+          "lastChampionship": "2022-12-13T01:05:27Z",
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "658836",
+              "2022-12-12",
+              "SYR",
+              2,
+              "IU",
+              2,
+              7,
+              6
+            ],
+            "lastChampionship": [
+              "658836",
+              "2022-12-12",
+              "SYR",
+              2,
+              "IU",
+              2,
+              7,
+              6
+            ]
+          }
         },
         {
           "id": "ncaams-tem",
@@ -41117,7 +41825,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "657773",
+              "2022-11-26",
+              "TLSA",
+              1,
+              "CREI",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-uab",
@@ -41157,7 +41875,17 @@
           "lastAppearance": "2017-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468606",
+              "2016-11-27",
+              "CLEM",
+              3,
+              "UALB",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-ucd",
@@ -41230,7 +41958,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "560350",
+              "2019-12-07",
+              "WAKE",
+              1,
+              "UCSB",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-ucf",
@@ -41243,6 +41981,16 @@
           "sport": "Men's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2025-11-17T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "602074",
+              "2021-05-06",
+              "PITT",
+              4,
+              "UCF",
+              0
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -41257,11 +42005,21 @@
           "school": "UCLA",
           "sport": "Men's Soccer",
           "lastChampionship": "2002-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-12-06T03:05:01Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932620",
+              "2026-12-05",
+              "UCLA",
+              0,
+              "COR",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-conn",
@@ -41273,11 +42031,21 @@
           "school": "UConn",
           "sport": "Men's Soccer",
           "lastChampionship": "2000-12-10T00:00:00Z",
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-11-29T20:05:08Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761961",
+              "2025-11-29",
+              "MD",
+              3,
+              "CONN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-uic",
@@ -41343,10 +42111,20 @@
           "school": "UNC Greensboro",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2025-11-17T00:00:00Z",
+          "lastAppearance": "2025-12-01T01:05:43Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761965",
+              "2025-11-30",
+              "NCSU",
+              2,
+              "UNCG",
+              0
+            ]
+          }
         },
         {
           "id": "ncaams-uncw",
@@ -41453,12 +42231,30 @@
           "division": "America East Conference",
           "school": "Vermont",
           "sport": "Men's Soccer",
-          "lastChampionship": "2024-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastChampionship": "2024-12-17T03:05:52Z",
+          "lastAppearance": "2026-11-30T01:05:27Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932613",
+              "2026-11-29",
+              "KC",
+              1,
+              "UVM",
+              0
+            ],
+            "lastChampionship": [
+              "724830",
+              "2024-12-16",
+              "MRSH",
+              1,
+              "UVM",
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-vill",
@@ -41489,7 +42285,17 @@
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723759",
+              "2024-11-30",
+              "UVA",
+              0,
+              "MASS",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-vt",
@@ -41501,10 +42307,19 @@
           "school": "Virginia Tech",
           "sport": "Men's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-17T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-05-07T03:46:23Z",
+          "games": {
+            "lastAppearance": [
+              "602070",
+              "2021-05-06",
+              "HALL",
+              2,
+              "VT",
+              2,
+              7,
+              6
+            ]
+          }
         },
         {
           "id": "ncaams-wake",
@@ -41516,11 +42331,23 @@
           "school": "Wake Forest",
           "sport": "Men's Soccer",
           "lastChampionship": "2007-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-11-29T02:20:11Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932609",
+              "2026-11-28",
+              "MRSH",
+              0,
+              "WAKE",
+              0,
+              8,
+              7
+            ]
+          }
         },
         {
           "id": "ncaams-wash",
@@ -41531,12 +42358,30 @@
           "division": "Big Ten Conference",
           "school": "Washington",
           "sport": "Men's Soccer",
-          "lastChampionship": "2025-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastChampionship": "2025-12-16T02:05:00Z",
+          "lastAppearance": "2026-12-01T02:05:35Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932617",
+              "2026-11-30",
+              "IU",
+              3,
+              "WASH",
+              2
+            ],
+            "lastChampionship": [
+              "762643",
+              "2025-12-15",
+              "NCSU",
+              2,
+              "WASH",
+              3
+            ]
+          }
         },
         {
           "id": "ncaams-wes",
@@ -41563,7 +42408,17 @@
           "lastAppearance": "2026-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690610",
+              "2023-12-08",
+              "WVU",
+              0,
+              "CLEM",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-wiu",
@@ -41593,7 +42448,19 @@
           "lastAppearance": "2025-11-17T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690304",
+              "2023-11-26",
+              "ND",
+              0,
+              "WMU",
+              0,
+              4,
+              2
+            ]
+          }
         },
         {
           "id": "ncaams-w&m",
@@ -41635,11 +42502,21 @@
           "school": "Wisconsin",
           "sport": "Men's Soccer",
           "lastChampionship": "1995-12-10T00:00:00Z",
-          "lastAppearance": "2026-11-17T00:00:00Z",
+          "lastAppearance": "2026-11-29T02:05:02Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932610",
+              "2026-11-28",
+              "SMU",
+              2,
+              "WIS",
+              1
+            ]
+          }
         },
         {
           "id": "ncaams-wof",
@@ -41754,10 +42631,20 @@
           "school": "Abilene Christian",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2018-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T02:05:05Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932642",
+              "2026-11-20",
+              "TTU",
+              2,
+              "ACU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-af",
@@ -41808,10 +42695,20 @@
           "school": "Alabama",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-27T21:35:09Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932665",
+              "2026-11-27",
+              "ALA",
+              0,
+              "STAN",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-alst",
@@ -41826,7 +42723,17 @@
           "lastAppearance": "2020-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "601347",
+              "2021-04-28",
+              "PSU",
+              5,
+              "ALST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-alcn",
@@ -41838,7 +42745,20 @@
           "school": "Alcorn State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-15T16:05:05Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401931337",
+              "2026-11-15",
+              "JKST",
+              1,
+              "ALSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-amer",
@@ -41877,10 +42797,20 @@
           "school": "Arizona State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T23:05:16Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689984",
+              "2023-11-11",
+              "SCU",
+              3,
+              "ASU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ariz",
@@ -41892,10 +42822,20 @@
           "school": "Arizona",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2019-11-23T02:05:11Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "559825",
+              "2019-11-22",
+              "PSU",
+              4,
+              "ARIZ",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-ark",
@@ -41907,10 +42847,20 @@
           "school": "Arkansas",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-22T02:05:34Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932640",
+              "2026-11-21",
+              "ARK",
+              0,
+              "SLU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-arst",
@@ -41949,10 +42899,20 @@
           "school": "Army",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2011-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-16T00:05:22Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760986",
+              "2025-11-15",
+              "PSU",
+              3,
+              "ARMY",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-aub",
@@ -41964,10 +42924,22 @@
           "school": "Auburn",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T02:35:42Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932632",
+              "2026-11-20",
+              "AUB",
+              0,
+              "WASH",
+              0,
+              3,
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-apsu",
@@ -41991,10 +42963,20 @@
           "school": "BYU",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-24T23:05:31Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761951",
+              "2025-11-24",
+              "STAN",
+              6,
+              "BYU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ball",
@@ -42018,10 +43000,20 @@
           "school": "Baylor",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2018-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-23T21:05:32Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761404",
+              "2025-11-23",
+              "BAY",
+              1,
+              "OSU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-bell",
@@ -42045,10 +43037,17 @@
           "school": "Belmont",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2019-11-17T00:59:01Z",
+          "games": {
+            "lastAppearance": [
+              "559688",
+              "2019-11-16",
+              "UNC",
+              5,
+              "BEL",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-bing",
@@ -42060,10 +43059,22 @@
           "school": "Binghamton",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2004-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-14T20:05:42Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929869",
+              "2026-11-14",
+              "BING",
+              1,
+              "BRY",
+              1,
+              6,
+              7
+            ]
+          }
         },
         {
           "id": "ncaaws-bois",
@@ -42075,10 +43086,20 @@
           "school": "Boise State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2019-11-16T03:05:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "559730",
+              "2019-11-15",
+              "BYU",
+              5,
+              "BSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-bc",
@@ -42093,7 +43114,17 @@
           "lastAppearance": "2018-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528237",
+              "2018-11-09",
+              "BC",
+              1,
+              "HOF",
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-bu",
@@ -42105,10 +43136,20 @@
           "school": "Boston University",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-22T01:05:37Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932639",
+              "2026-11-21",
+              "WAKE",
+              4,
+              "BU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-bgsu",
@@ -42120,10 +43161,20 @@
           "school": "Bowling Green",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-13T01:05:03Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621678",
+              "2021-11-12",
+              "MICH",
+              3,
+              "BGSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-brwn",
@@ -42135,10 +43186,20 @@
           "school": "Brown",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-18T01:35:45Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690118",
+              "2023-11-17",
+              "BRWN",
+              1,
+              "MSST",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-bry",
@@ -42150,7 +43211,20 @@
           "school": "Bryant",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-20T22:05:47Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932638",
+              "2026-11-20",
+              "UVA",
+              4,
+              "BRY",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-buck",
@@ -42162,10 +43236,20 @@
           "school": "Bucknell",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T02:05:49Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689969",
+              "2023-11-10",
+              "IOWA",
+              2,
+              "BUCK",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-buf",
@@ -42177,10 +43261,20 @@
           "school": "Buffalo",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-13T02:05:11Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656962",
+              "2022-11-12",
+              "PITT",
+              1,
+              "BUF",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-btlr",
@@ -42192,10 +43286,20 @@
           "school": "Butler",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-13T02:05:55Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621680",
+              "2021-11-12",
+              "WIS",
+              2,
+              "BTLR",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-cp",
@@ -42207,10 +43311,20 @@
           "school": "Cal Poly",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2004-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T04:05:32Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760972",
+              "2025-11-14",
+              "STAN",
+              3,
+              "CP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-csub",
@@ -42234,10 +43348,20 @@
           "school": "Cal State Fullerton",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2019-11-16T23:05:42Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "559723",
+              "2019-11-16",
+              "USC",
+              5,
+              "CSUF",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-csun",
@@ -42264,10 +43388,20 @@
           "school": "California Baptist",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:43Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760983",
+              "2025-11-14",
+              "KU",
+              3,
+              "CBUW",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-cal",
@@ -42279,10 +43413,20 @@
           "school": "California",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-23T02:35:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723581",
+              "2024-11-22",
+              "ARK",
+              1,
+              "CAL",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-cam",
@@ -42297,7 +43441,17 @@
           "lastAppearance": "2020-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "601844",
+              "2021-04-27",
+              "CAM",
+              0,
+              "IOWA",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-can",
@@ -42333,10 +43487,20 @@
           "school": "Central Connecticut",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T01:05:44Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689965",
+              "2023-11-10",
+              "PSU",
+              7,
+              "CCSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-cmu",
@@ -42375,10 +43539,20 @@
           "school": "Charlotte",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-12T20:05:10Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468219",
+              "2016-11-12",
+              "DUKE",
+              3,
+              "CLT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-utc",
@@ -42414,10 +43588,20 @@
           "school": "Cincinnati",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2015-11-15T00:05:57Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "437632",
+              "2015-11-14",
+              "VT",
+              4,
+              "CIN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-clem",
@@ -42429,10 +43613,20 @@
           "school": "Clemson",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-22T02:05:19Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761306",
+              "2025-11-21",
+              "VAN",
+              3,
+              "CLEM",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-cle",
@@ -42495,10 +43689,20 @@
           "school": "Colorado",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-23T20:05:55Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761398",
+              "2025-11-23",
+              "MSU",
+              2,
+              "COLO",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-csu",
@@ -42522,10 +43726,20 @@
           "school": "Columbia",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-18T00:35:50Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690124",
+              "2023-11-17",
+              "CLEM",
+              2,
+              "CLMB",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-cor",
@@ -42564,10 +43778,20 @@
           "school": "Dartmouth",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760985",
+              "2025-11-14",
+              "ARK",
+              1,
+              "DART",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-dav",
@@ -42604,10 +43828,20 @@
           "school": "Dayton",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T20:05:25Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929883",
+              "2026-11-15",
+              "SLU",
+              2,
+              "DAY",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-dep",
@@ -42661,7 +43895,17 @@
           "lastAppearance": "2020-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "601850",
+              "2021-04-30",
+              "UNC",
+              2,
+              "DEN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-detm",
@@ -42688,10 +43932,20 @@
           "school": "Drake",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2006-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T21:05:41Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929970",
+              "2026-11-15",
+              "DRKE",
+              0,
+              "SIU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-drex",
@@ -42714,11 +43968,30 @@
           "division": "Atlantic Coast Conference",
           "school": "Duke",
           "sport": "Women's Soccer",
-          "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2026-12-11T03:55:04Z",
+          "lastAppearance": "2026-12-11T03:55:04Z",
           "approx": [
-            "lastAppearance"
-          ]
+            "lastAppearance",
+            "lastChampionship"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932692",
+              "2026-12-10",
+              "WAKE",
+              1,
+              "DUKE",
+              5
+            ],
+            "lastChampionship": [
+              "401932692",
+              "2026-12-10",
+              "WAKE",
+              1,
+              "DUKE",
+              5
+            ]
+          }
         },
         {
           "id": "ncaaws-duq",
@@ -42730,10 +44003,20 @@
           "school": "Duquesne",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2015-11-14T01:05:53Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "437654",
+              "2015-11-13",
+              "WVU",
+              4,
+              "DUQ",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ecu",
@@ -42745,10 +44028,17 @@
           "school": "East Carolina",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-16T01:09:50Z",
+          "games": {
+            "lastAppearance": [
+              "723456",
+              "2024-11-15",
+              "SC",
+              6,
+              "ECU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-etsu",
@@ -42799,7 +44089,20 @@
           "school": "Eastern Kentucky",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-15T02:10:19Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401931354",
+              "2026-11-14",
+              "EKU",
+              1,
+              "ACU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-emu",
@@ -42826,10 +44129,20 @@
           "school": "Eastern Washington",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2017-11-10T00:00:00Z",
+          "lastAppearance": "2017-11-11T22:05:54Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498381",
+              "2017-11-11",
+              "USC",
+              2,
+              "EWU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-elon",
@@ -42841,10 +44154,20 @@
           "school": "Elon",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2020-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T01:05:49Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760980",
+              "2025-11-14",
+              "DUKE",
+              3,
+              "ELON",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-evan",
@@ -42856,10 +44179,20 @@
           "school": "Evansville",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2015-11-14T02:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "437647",
+              "2015-11-13",
+              "FSU",
+              3,
+              "EVAN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-fair",
@@ -42871,10 +44204,20 @@
           "school": "Fairfield",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T19:05:05Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723476",
+              "2024-11-16",
+              "GTWN",
+              3,
+              "FAIR",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-fdu",
@@ -42886,10 +44229,20 @@
           "school": "Fairleigh Dickinson",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-13T01:05:44Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656936",
+              "2022-11-12",
+              "UVA",
+              4,
+              "FDU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-fau",
@@ -42916,11 +44269,20 @@
           "school": "Florida",
           "sport": "Women's Soccer",
           "lastChampionship": "1998-12-01T00:00:00Z",
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2019-11-16T02:03:31Z",
           "approx": [
-            "lastChampionship",
-            "lastAppearance"
-          ]
+            "lastChampionship"
+          ],
+          "games": {
+            "lastAppearance": [
+              "559701",
+              "2019-11-15",
+              "FLA",
+              2,
+              "USF",
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-fgcu",
@@ -42932,10 +44294,20 @@
           "school": "Florida Gulf Coast",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-13T23:05:22Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929864",
+              "2026-11-13",
+              "FGCU",
+              0,
+              "LIP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-fiu",
@@ -42947,10 +44319,17 @@
           "school": "Florida International",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-16T02:48:07Z",
+          "games": {
+            "lastAppearance": [
+              "723463",
+              "2024-11-15",
+              "AUB",
+              4,
+              "FIU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-fsu",
@@ -42961,12 +44340,30 @@
           "division": "Atlantic Coast Conference",
           "school": "Florida State",
           "sport": "Women's Soccer",
-          "lastChampionship": "2025-12-01T00:00:00Z",
-          "lastAppearance": "2025-11-10T00:00:00Z",
+          "lastChampionship": "2025-12-09T02:05:16Z",
+          "lastAppearance": "2025-12-09T02:05:16Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762443",
+              "2025-12-08",
+              "STAN",
+              0,
+              "FSU",
+              1
+            ],
+            "lastChampionship": [
+              "762443",
+              "2025-12-08",
+              "STAN",
+              0,
+              "FSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-for",
@@ -43006,6 +44403,16 @@
           "sport": "Women's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2020-11-10T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "601351",
+              "2021-04-28",
+              "RICE",
+              3,
+              "FUR",
+              1
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -43063,10 +44470,20 @@
           "school": "Georgetown",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-23T19:05:07Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761397",
+              "2025-11-23",
+              "GTWN",
+              1,
+              "FSU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-uga",
@@ -43078,10 +44495,20 @@
           "school": "Georgia",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-14T22:05:17Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760957",
+              "2025-11-14",
+              "UGA",
+              0,
+              "OSU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-gaso",
@@ -43120,10 +44547,20 @@
           "school": "Gonzaga",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-17T23:35:27Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690119",
+              "2023-11-17",
+              "GONZ",
+              1,
+              "UCI",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-gram",
@@ -43135,10 +44572,20 @@
           "school": "Grambling",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T03:05:24Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760964",
+              "2025-11-14",
+              "TCU",
+              7,
+              "GRAM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-gcu",
@@ -43150,10 +44597,20 @@
           "school": "Grand Canyon",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T00:05:36Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689959",
+              "2023-11-10",
+              "USC",
+              1,
+              "GCU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-gb",
@@ -43189,10 +44646,20 @@
           "school": "Harvard",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-17T01:05:10Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690108",
+              "2023-11-16",
+              "HARV",
+              0,
+              "MSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-haw",
@@ -43219,10 +44686,20 @@
           "school": "High Point",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:47Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760987",
+              "2025-11-14",
+              "UVA",
+              5,
+              "HPU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-hof",
@@ -43234,10 +44711,20 @@
           "school": "Hofstra",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-12T20:05:02Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656951",
+              "2022-11-12",
+              "GTWN",
+              1,
+              "HOF",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-hc",
@@ -43264,10 +44751,20 @@
           "school": "Houston Christian",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T03:05:55Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760968",
+              "2025-11-14",
+              "LSU",
+              4,
+              "HCU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-hou",
@@ -43279,7 +44776,20 @@
           "school": "Houston",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-27T22:05:50Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932663",
+              "2026-11-27",
+              "PUR",
+              3,
+              "HOU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-how",
@@ -43291,10 +44801,17 @@
           "school": "Howard",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-16T01:05:07Z",
+          "games": {
+            "lastAppearance": [
+              "723454",
+              "2024-11-15",
+              "DUKE",
+              8,
+              "HOW",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-iuin",
@@ -43306,10 +44823,20 @@
           "school": "IU Indianapolis",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2017-11-10T00:00:00Z",
+          "lastAppearance": "2017-11-12T02:05:19Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498374",
+              "2017-11-11",
+              "ND",
+              5,
+              "IUIN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-idst",
@@ -43336,10 +44863,20 @@
           "school": "Idaho",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-12T03:05:03Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689987",
+              "2023-11-11",
+              "GONZ",
+              1,
+              "IDHO",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ill",
@@ -43351,10 +44888,20 @@
           "school": "Illinois",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2013-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-16T03:05:39Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760965",
+              "2025-11-15",
+              "MEM",
+              2,
+              "ILL",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-ilst",
@@ -43366,10 +44913,20 @@
           "school": "Illinois State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-19T01:05:04Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468324",
+              "2016-11-18",
+              "DUKE",
+              3,
+              "ILST",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-uiw",
@@ -43393,10 +44950,20 @@
           "school": "Indiana",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T03:05:55Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689973",
+              "2023-11-10",
+              "SLU",
+              2,
+              "IU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-inst",
@@ -43432,10 +44999,20 @@
           "school": "Iowa",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-21T23:05:59Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761118",
+              "2025-11-21",
+              "LSU",
+              2,
+              "IOWA",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-isu",
@@ -43472,10 +45049,20 @@
           "school": "Jackson State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T03:05:50Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932634",
+              "2026-11-20",
+              "ALA",
+              12,
+              "JKST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-jax",
@@ -43514,10 +45101,20 @@
           "school": "James Madison",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T01:05:12Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723457",
+              "2024-11-15",
+              "OSU",
+              4,
+              "JMU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-kc",
@@ -43541,10 +45138,20 @@
           "school": "Kansas",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-23T21:05:41Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761405",
+              "2025-11-23",
+              "DUKE",
+              2,
+              "KU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ksu",
@@ -43583,10 +45190,20 @@
           "school": "Kent State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-12T23:05:43Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468233",
+              "2016-11-12",
+              "NU",
+              3,
+              "KENT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-uk",
@@ -43598,10 +45215,22 @@
           "school": "Kentucky",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T21:05:04Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760982",
+              "2025-11-15",
+              "LOU",
+              1,
+              "UK",
+              1,
+              5,
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-lsu",
@@ -43613,10 +45242,20 @@
           "school": "LSU",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-24T22:05:49Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761949",
+              "2025-11-24",
+              "VAN",
+              1,
+              "LSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-las",
@@ -43628,10 +45267,20 @@
           "school": "La Salle",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2017-11-10T00:00:00Z",
+          "lastAppearance": "2017-11-12T00:05:35Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498402",
+              "2017-11-11",
+              "RU",
+              3,
+              "LAS",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-laf",
@@ -43655,10 +45304,20 @@
           "school": "Lamar",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T02:05:48Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689970",
+              "2023-11-10",
+              "TEX",
+              2,
+              "LAM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-lem",
@@ -43697,10 +45356,20 @@
           "school": "Liberty",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T01:05:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932645",
+              "2026-11-20",
+              "TENN",
+              3,
+              "LIB",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-lin",
@@ -43724,10 +45393,20 @@
           "school": "Lipscomb",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T01:05:21Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932646",
+              "2026-11-20",
+              "OSU",
+              4,
+              "LIP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-lr",
@@ -43754,10 +45433,17 @@
           "school": "Long Beach State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2018-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2018-11-09T23:31:54Z",
+          "games": {
+            "lastAppearance": [
+              "528248",
+              "2018-11-09",
+              "USC",
+              6,
+              "LBSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-liu",
@@ -43820,10 +45506,20 @@
           "school": "Louisville",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-20T23:05:49Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761307",
+              "2025-11-20",
+              "KU",
+              3,
+              "LOU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-luc",
@@ -43835,10 +45531,20 @@
           "school": "Loyola Chicago",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-14T02:05:03Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621703",
+              "2021-11-13",
+              "PUR",
+              1,
+              "LUC",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-l-md",
@@ -43865,10 +45571,20 @@
           "school": "Loyola Marymount",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2015-11-22T20:05:41Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "438077",
+              "2015-11-22",
+              "WVU",
+              5,
+              "LMU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-me",
@@ -43880,10 +45596,20 @@
           "school": "Maine",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:18Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760981",
+              "2025-11-14",
+              "UCF",
+              2,
+              "ME",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-man",
@@ -43922,10 +45648,20 @@
           "school": "Marquette",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-12T02:05:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468227",
+              "2016-11-11",
+              "WIS",
+              1,
+              "MARQ",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-mrsh",
@@ -43974,10 +45710,20 @@
           "school": "Massachusetts",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "1997-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-14T02:35:41Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929961",
+              "2026-11-13",
+              "WMU",
+              2,
+              "MASS",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-mcn",
@@ -44004,10 +45750,20 @@
           "school": "Memphis",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-22T03:59:33Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761305",
+              "2025-11-21",
+              "TCU",
+              4,
+              "MEM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-mer",
@@ -44098,10 +45854,20 @@
           "school": "Michigan State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-14T01:05:36Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929915",
+              "2026-11-13",
+              "PUR",
+              4,
+              "MSU",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-mich",
@@ -44113,10 +45879,20 @@
           "school": "Michigan",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-27T21:05:39Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932676",
+              "2026-11-27",
+              "DUKE",
+              1,
+              "MICH",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-mtsu",
@@ -44143,10 +45919,20 @@
           "school": "Milwaukee",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T01:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760979",
+              "2025-11-14",
+              "MSU",
+              4,
+              "MILW",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-minn",
@@ -44158,10 +45944,20 @@
           "school": "Minnesota",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-25T00:05:24Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723741",
+              "2024-11-24",
+              "UNC",
+              3,
+              "MINN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-msst",
@@ -44173,10 +45969,20 @@
           "school": "Mississippi State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-16T01:05:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760961",
+              "2025-11-15",
+              "MSST",
+              0,
+              "LIP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-most",
@@ -44188,10 +45994,20 @@
           "school": "Missouri State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T02:05:06Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723460",
+              "2024-11-15",
+              "IOWA",
+              2,
+              "MOST",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-miz",
@@ -44203,10 +46019,20 @@
           "school": "Missouri",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-13T21:05:34Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468203",
+              "2016-11-13",
+              "KU",
+              1,
+              "MIZ",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-monm",
@@ -44218,10 +46044,20 @@
           "school": "Monmouth",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-13T01:05:21Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621687",
+              "2021-11-12",
+              "PSU",
+              3,
+              "MONM",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-mont",
@@ -44233,10 +46069,20 @@
           "school": "Montana",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T05:05:29Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760984",
+              "2025-11-14",
+              "WASH",
+              2,
+              "MONT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-more",
@@ -44248,10 +46094,20 @@
           "school": "Morehead State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T01:05:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723458",
+              "2024-11-15",
+              "WAKE",
+              4,
+              "MORE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-msm",
@@ -44275,10 +46131,20 @@
           "school": "Murray State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2018-11-10T00:00:00Z",
+          "lastAppearance": "2018-11-11T03:05:52Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528221",
+              "2018-11-10",
+              "VAN",
+              4,
+              "MUR",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ncsu",
@@ -44290,10 +46156,19 @@
           "school": "NC State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2022-11-13T19:42:19Z",
+          "games": {
+            "lastAppearance": [
+              "656964",
+              "2022-11-13",
+              "NCSU",
+              1,
+              "UCF",
+              1,
+              2,
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-njit",
@@ -44317,10 +46192,20 @@
           "school": "Navy",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2020-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T20:05:40Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401930128",
+              "2026-11-15",
+              "NAVY",
+              1,
+              "BU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-neb",
@@ -44332,10 +46217,20 @@
           "school": "Nebraska",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-25T00:05:51Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690292",
+              "2023-11-24",
+              "STAN",
+              2,
+              "NEB",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-nev",
@@ -44362,10 +46257,20 @@
           "school": "New Hampshire",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-13T00:05:17Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656957",
+              "2022-11-12",
+              "HARV",
+              2,
+              "UNH",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-nhvn",
@@ -44389,10 +46294,20 @@
           "school": "New Mexico",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-14T02:05:10Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621699",
+              "2021-11-13",
+              "BYU",
+              6,
+              "UNM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-nmsu",
@@ -44404,10 +46319,20 @@
           "school": "New Mexico State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-11T23:05:29Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656935",
+              "2022-11-11",
+              "MSST",
+              2,
+              "NMSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-nia",
@@ -44457,12 +46382,30 @@
           "division": "Atlantic Coast Conference",
           "school": "North Carolina",
           "sport": "Women's Soccer",
-          "lastChampionship": "2024-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2024-12-10T02:05:44Z",
+          "lastAppearance": "2026-12-01T01:05:46Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932679",
+              "2026-11-30",
+              "UNC",
+              1,
+              "STAN",
+              3
+            ],
+            "lastChampionship": [
+              "724422",
+              "2024-12-09",
+              "UNC",
+              1,
+              "WAKE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-und",
@@ -44513,10 +46456,17 @@
           "school": "North Texas",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2019-11-16T03:36:48Z",
+          "games": {
+            "lastAppearance": [
+              "559692",
+              "2019-11-15",
+              "ARK",
+              3,
+              "UNT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ne",
@@ -44528,10 +46478,20 @@
           "school": "Northeastern",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-13T20:05:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468204",
+              "2016-11-13",
+              "CLEM",
+              1,
+              "NE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-nau",
@@ -44543,10 +46503,20 @@
           "school": "Northern Arizona",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-12T04:05:22Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656938",
+              "2022-11-11",
+              "UCLA",
+              4,
+              "NAU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-unco",
@@ -44558,10 +46528,20 @@
           "school": "Northern Colorado",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2019-11-16T21:05:02Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "559725",
+              "2019-11-16",
+              "COLO",
+              6,
+              "UNCO",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-niu",
@@ -44597,10 +46577,20 @@
           "school": "Northern Kentucky",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-12T22:05:17Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468215",
+              "2016-11-12",
+              "WVU",
+              3,
+              "NKU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-nwst",
@@ -44612,10 +46602,17 @@
           "school": "Northwestern State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-11-13T03:43:56Z",
+          "games": {
+            "lastAppearance": [
+              "621685",
+              "2021-11-12",
+              "ARK",
+              5,
+              "NWST",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-nu",
@@ -44627,10 +46624,22 @@
           "school": "Northwestern",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:46Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760973",
+              "2025-11-14",
+              "ALA",
+              2,
+              "NU",
+              2,
+              3,
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-nd",
@@ -44642,11 +46651,21 @@
           "school": "Notre Dame",
           "sport": "Women's Soccer",
           "lastChampionship": "2010-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-21T01:05:47Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761301",
+              "2025-11-20",
+              "ND",
+              0,
+              "OSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-oak",
@@ -44673,10 +46692,20 @@
           "school": "Ohio",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T01:05:01Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689964",
+              "2023-11-10",
+              "MSU",
+              3,
+              "OHIO",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-osu",
@@ -44688,10 +46717,20 @@
           "school": "Ohio State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-12-01T01:05:09Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932684",
+              "2026-11-30",
+              "OSU",
+              3,
+              "PUR",
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-ou",
@@ -44703,10 +46742,20 @@
           "school": "Oklahoma",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-17T23:05:33Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468336",
+              "2016-11-17",
+              "BYU",
+              2,
+              "OU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-okst",
@@ -44718,10 +46767,20 @@
           "school": "Oklahoma State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T02:35:38Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723466",
+              "2024-11-15",
+              "ARK",
+              4,
+              "OKST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-odu",
@@ -44733,10 +46792,20 @@
           "school": "Old Dominion",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T02:05:06Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932637",
+              "2026-11-20",
+              "WVU",
+              1,
+              "ODU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-miss",
@@ -44748,10 +46817,17 @@
           "school": "Ole Miss",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-11-13T02:58:19Z",
+          "games": {
+            "lastAppearance": [
+              "621690",
+              "2021-11-12",
+              "MISS",
+              1,
+              "SLU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-oma",
@@ -44763,10 +46839,20 @@
           "school": "Omaha",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-12T21:05:17Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656952",
+              "2022-11-12",
+              "ND",
+              5,
+              "OMA",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-oru",
@@ -44834,12 +46920,30 @@
           "division": "Big Ten Conference",
           "school": "Penn State",
           "sport": "Women's Soccer",
-          "lastChampionship": "2015-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2015-12-06T19:05:29Z",
+          "lastAppearance": "2026-11-21T01:05:06Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932641",
+              "2026-11-20",
+              "PSU",
+              0,
+              "VILL",
+              1
+            ],
+            "lastChampionship": [
+              "438615",
+              "2015-12-06",
+              "PSU",
+              1,
+              "DUKE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-penn",
@@ -44866,10 +46970,20 @@
           "school": "Pepperdine",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-16T04:05:58Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760975",
+              "2025-11-15",
+              "UCLA",
+              3,
+              "PEPP",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-pitt",
@@ -44881,10 +46995,17 @@
           "school": "Pittsburgh",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-11-24T23:18:49Z",
+          "games": {
+            "lastAppearance": [
+              "690293",
+              "2023-11-24",
+              "FSU",
+              3,
+              "PITT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-port",
@@ -44896,11 +47017,21 @@
           "school": "Portland",
           "sport": "Women's Soccer",
           "lastChampionship": "2005-12-01T00:00:00Z",
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-19T02:05:35Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "657116",
+              "2022-11-18",
+              "ALA",
+              2,
+              "PORT",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-prst",
@@ -44924,10 +47055,20 @@
           "school": "Prairie View A&M",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-13T03:05:27Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621688",
+              "2021-11-12",
+              "TCU",
+              8,
+              "PV",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-pres",
@@ -44951,10 +47092,17 @@
           "school": "Princeton",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-16T01:16:20Z",
+          "games": {
+            "lastAppearance": [
+              "723462",
+              "2024-11-15",
+              "UVA",
+              2,
+              "PRIN",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-prov",
@@ -44966,10 +47114,20 @@
           "school": "Providence",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T21:05:31Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689981",
+              "2023-11-11",
+              "MSST",
+              1,
+              "PROV",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-pur",
@@ -44981,10 +47139,20 @@
           "school": "Purdue",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2026-12-06T01:35:29Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932688",
+              "2026-12-05",
+              "WAKE",
+              4,
+              "PUR",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-pfw",
@@ -45020,10 +47188,20 @@
           "school": "Quinnipiac",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T23:05:23Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689983",
+              "2023-11-11",
+              "BRWN",
+              3,
+              "QUIN",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-rad",
@@ -45035,10 +47213,20 @@
           "school": "Radford",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T20:05:46Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929908",
+              "2026-11-15",
+              "UNCA",
+              2,
+              "RAD",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-uri",
@@ -45066,6 +47254,16 @@
           "sport": "Women's Soccer",
           "lastChampionship": null,
           "lastAppearance": "2020-11-10T00:00:00Z",
+          "games": {
+            "lastAppearance": [
+              "602064",
+              "2021-05-05",
+              "RICE",
+              0,
+              "UVA",
+              3
+            ]
+          },
           "approx": [
             "lastAppearance"
           ]
@@ -45122,10 +47320,20 @@
           "school": "Rutgers",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-17T00:05:20Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723478",
+              "2024-11-16",
+              "RU",
+              1,
+              "CONN",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-sela",
@@ -45140,7 +47348,17 @@
           "lastAppearance": "2020-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "601355",
+              "2021-04-27",
+              "RU",
+              1,
+              "SELA",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-siue",
@@ -45152,10 +47370,20 @@
           "school": "SIU Edwardsville",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-12T21:05:52Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656953",
+              "2022-11-12",
+              "NU",
+              3,
+              "SIUE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-smu",
@@ -45167,10 +47395,17 @@
           "school": "SMU",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-11-19T23:59:15Z",
+          "games": {
+            "lastAppearance": [
+              "621792",
+              "2021-11-19",
+              "FSU",
+              5,
+              "SMU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-sac",
@@ -45182,10 +47417,20 @@
           "school": "Sacramento State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-18T00:05:34Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723482",
+              "2024-11-17",
+              "USC",
+              5,
+              "SAC",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-shu",
@@ -45197,10 +47442,20 @@
           "school": "Sacred Heart",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2001-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T01:35:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760963",
+              "2025-11-14",
+              "GTWN",
+              3,
+              "SHU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-joes",
@@ -45224,10 +47479,20 @@
           "school": "Saint Louis",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-28T01:05:01Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932669",
+              "2026-11-27",
+              "WAKE",
+              3,
+              "SLU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-smc",
@@ -45278,10 +47543,20 @@
           "school": "Samford",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T00:05:01Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760960",
+              "2025-11-14",
+              "FSU",
+              4,
+              "SAM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-sdsu",
@@ -45293,10 +47568,20 @@
           "school": "San Diego State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2017-11-10T00:00:00Z",
+          "lastAppearance": "2017-11-11T05:05:56Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498387",
+              "2017-11-10",
+              "UCLA",
+              3,
+              "SDSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-usd",
@@ -45335,10 +47620,20 @@
           "school": "San José State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2022-11-12T05:05:15Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "656950",
+              "2022-11-11",
+              "STAN",
+              6,
+              "SJSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-scu",
@@ -45349,12 +47644,31 @@
           "division": "West Coast Conference",
           "school": "Santa Clara",
           "sport": "Women's Soccer",
-          "lastChampionship": "2020-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2021-05-18T00:22:19Z",
+          "lastAppearance": "2026-11-21T04:05:57Z",
           "approx": [
-            "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932633",
+              "2026-11-20",
+              "STAN",
+              2,
+              "SCU",
+              1
+            ],
+            "lastChampionship": [
+              "602723",
+              "2021-05-17",
+              "FSU",
+              1,
+              "SCU",
+              1,
+              1,
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-sea",
@@ -45366,10 +47680,20 @@
           "school": "Seattle U",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T01:05:20Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401931357",
+              "2026-11-14",
+              "SEA",
+              1,
+              "SCU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-hall",
@@ -45396,7 +47720,17 @@
           "lastAppearance": "2020-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "601353",
+              "2021-04-28",
+              "ASU",
+              4,
+              "SIE",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-usa",
@@ -45408,10 +47742,20 @@
           "school": "South Alabama",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T03:05:13Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401931349",
+              "2026-11-14",
+              "ODU",
+              2,
+              "USA",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-sc",
@@ -45423,10 +47767,20 @@
           "school": "South Carolina",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T01:05:09Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760978",
+              "2025-11-14",
+              "WAKE",
+              2,
+              "SC",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-scst",
@@ -45450,7 +47804,20 @@
           "school": "South Carolina Upstate",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2024-11-16T01:05:53Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "723455",
+              "2024-11-15",
+              "UNC",
+              8,
+              "SCUP",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-sdak",
@@ -45474,10 +47841,20 @@
           "school": "South Dakota State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T01:05:20Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760969",
+              "2025-11-14",
+              "IOWA",
+              1,
+              "SDST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-usf",
@@ -45489,10 +47866,20 @@
           "school": "South Florida",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-14T20:05:51Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621708",
+              "2021-11-14",
+              "USF",
+              0,
+              "NCSU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-semo",
@@ -45519,7 +47906,20 @@
           "school": "Southern Illinois",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-20T21:05:30Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932643",
+              "2026-11-20",
+              "PUR",
+              4,
+              "SIU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-usi",
@@ -45543,10 +47943,17 @@
           "school": "Southern",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-17T01:00:06Z",
+          "games": {
+            "lastAppearance": [
+              "723480",
+              "2024-11-16",
+              "MSST",
+              7,
+              "SOU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-usm",
@@ -45594,10 +48001,17 @@
           "school": "St. John's",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2021-11-22T01:02:23Z",
+          "games": {
+            "lastAppearance": [
+              "621964",
+              "2021-11-21",
+              "DUKE",
+              7,
+              "SJU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-stmn",
@@ -45620,12 +48034,32 @@
           "division": "Atlantic Coast Conference",
           "school": "Stanford",
           "sport": "Women's Soccer",
-          "lastChampionship": "2019-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2019-12-09T03:35:54Z",
+          "lastAppearance": "2026-12-05T21:05:59Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932687",
+              "2026-12-05",
+              "DUKE",
+              4,
+              "STAN",
+              1
+            ],
+            "lastChampionship": [
+              "560762",
+              "2019-12-08",
+              "STAN",
+              0,
+              "UNC",
+              0,
+              5,
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-sfa",
@@ -45637,10 +48071,20 @@
           "school": "Stephen F. Austin",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T03:05:54Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723469",
+              "2024-11-15",
+              "TCU",
+              1,
+              "SFA",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-stet",
@@ -45676,10 +48120,20 @@
           "school": "Stony Brook",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-17T01:05:48Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723479",
+              "2024-11-16",
+              "PSU",
+              8,
+              "STBK",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-syr",
@@ -45706,10 +48160,20 @@
           "school": "TCU",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-12-06T01:05:54Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "762183",
+              "2025-12-05",
+              "TCU",
+              0,
+              "FSU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-tar",
@@ -45745,7 +48209,20 @@
           "school": "Tennessee Tech",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-11-15T03:05:25Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "760971",
+              "2025-11-14",
+              "VAN",
+              2,
+              "TNTC",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-tenn",
@@ -45757,10 +48234,22 @@
           "school": "Tennessee",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-28T01:05:47Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932674",
+              "2026-11-27",
+              "OSU",
+              2,
+              "TENN",
+              2,
+              4,
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-ta&m",
@@ -45772,10 +48261,17 @@
           "school": "Texas A&M",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2023-11-18T00:38:49Z",
+          "games": {
+            "lastAppearance": [
+              "690112",
+              "2023-11-17",
+              "FSU",
+              1,
+              "TA&M",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-amcc",
@@ -45799,10 +48295,20 @@
           "school": "Texas",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T02:05:37Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932644",
+              "2026-11-20",
+              "TEX",
+              3,
+              "HOU",
+              4
+            ]
+          }
         },
         {
           "id": "ncaaws-txso",
@@ -45826,10 +48332,20 @@
           "school": "Texas State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2011-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T03:05:13Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760958",
+              "2025-11-14",
+              "BAY",
+              3,
+              "TXST",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ttu",
@@ -45841,10 +48357,20 @@
           "school": "Texas Tech",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-12-01T01:05:32Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932683",
+              "2026-11-30",
+              "WAKE",
+              2,
+              "TTU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-cit",
@@ -45868,10 +48394,20 @@
           "school": "Toledo",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2017-11-10T00:00:00Z",
+          "lastAppearance": "2017-11-11T03:05:51Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "498391",
+              "2017-11-10",
+              "WIS",
+              5,
+              "TOL",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-tow",
@@ -45883,10 +48419,20 @@
           "school": "Towson",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-14T20:05:50Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929925",
+              "2026-11-14",
+              "UNCW",
+              3,
+              "TOW",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-troy",
@@ -45937,10 +48483,20 @@
           "school": "UAlbany",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2018-11-10T00:00:00Z",
+          "lastAppearance": "2018-11-11T02:05:36Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528220",
+              "2018-11-10",
+              "USF",
+              5,
+              "UALB",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-ucd",
@@ -45964,10 +48520,20 @@
           "school": "UC Irvine",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-19T21:05:52Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "690286",
+              "2023-11-19",
+              "NEB",
+              4,
+              "UCI",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ucr",
@@ -46006,10 +48572,20 @@
           "school": "UC Santa Barbara",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2024-11-16T04:05:01Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723474",
+              "2024-11-15",
+              "STAN",
+              5,
+              "UCSB",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ucf",
@@ -46021,10 +48597,20 @@
           "school": "UCF",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-21T01:35:50Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761120",
+              "2025-11-20",
+              "DUKE",
+              1,
+              "UCF",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ucla",
@@ -46035,12 +48621,32 @@
           "division": "Big Ten Conference",
           "school": "UCLA",
           "sport": "Women's Soccer",
-          "lastChampionship": "2022-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2022-12-06T01:05:56Z",
+          "lastAppearance": "2025-11-22T02:05:49Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761304",
+              "2025-11-21",
+              "UCLA",
+              1,
+              "BYU",
+              1,
+              2,
+              4
+            ],
+            "lastChampionship": [
+              "658377",
+              "2022-12-05",
+              "UCLA",
+              3,
+              "UNC",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-conn",
@@ -46052,10 +48658,17 @@
           "school": "UConn",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-11-22T22:58:09Z",
+          "games": {
+            "lastAppearance": [
+              "723582",
+              "2024-11-22",
+              "STAN",
+              2,
+              "CONN",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-uic",
@@ -46067,7 +48680,20 @@
           "school": "UIC",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-11-16T01:05:53Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "760956",
+              "2025-11-15",
+              "ND",
+              4,
+              "UIC",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-ulm",
@@ -46118,10 +48744,20 @@
           "school": "UNC Asheville",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2006-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-22T01:05:10Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932631",
+              "2026-11-21",
+              "UNC",
+              5,
+              "UNCA",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-uncg",
@@ -46136,7 +48772,17 @@
           "lastAppearance": "2018-11-10T00:00:00Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "528245",
+              "2018-11-09",
+              "SC",
+              3,
+              "UNCG",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-uncw",
@@ -46148,10 +48794,20 @@
           "school": "UNC Wilmington",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2015-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T21:05:34Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932635",
+              "2026-11-21",
+              "DUKE",
+              3,
+              "UNCW",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-unlv",
@@ -46163,10 +48819,20 @@
           "school": "UNLV",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2016-11-10T00:00:00Z",
+          "lastAppearance": "2016-11-12T04:05:35Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "468225",
+              "2016-11-11",
+              "BYU",
+              2,
+              "UNLV",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-usc",
@@ -46177,12 +48843,32 @@
           "division": "Big Ten Conference",
           "school": "USC",
           "sport": "Women's Soccer",
-          "lastChampionship": "2016-12-01T00:00:00Z",
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastChampionship": "2016-12-05T01:05:29Z",
+          "lastAppearance": "2024-11-30T00:05:02Z",
           "approx": [
             "lastChampionship",
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "723766",
+              "2024-11-29",
+              "USC",
+              2,
+              "WAKE",
+              2,
+              3,
+              4
+            ],
+            "lastChampionship": [
+              "468791",
+              "2016-12-04",
+              "WVU",
+              1,
+              "USC",
+              3
+            ]
+          }
         },
         {
           "id": "ncaaws-utm",
@@ -46236,10 +48922,20 @@
           "school": "UTSA",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T02:05:49Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760966",
+              "2025-11-14",
+              "TTU",
+              2,
+              "UTSA",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-usu",
@@ -46251,10 +48947,22 @@
           "school": "Utah State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T03:05:09Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760974",
+              "2025-11-14",
+              "BYU",
+              1,
+              "USU",
+              1,
+              7,
+              6
+            ]
+          }
         },
         {
           "id": "ncaaws-utu",
@@ -46278,10 +48986,17 @@
           "school": "Utah",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2019-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2019-11-16T01:03:13Z",
+          "games": {
+            "lastAppearance": [
+              "559695",
+              "2019-11-15",
+              "DUKE",
+              4,
+              "UTAH",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-uvu",
@@ -46293,10 +49008,20 @@
           "school": "Utah Valley",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2022-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-15T04:05:26Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "760976",
+              "2025-11-14",
+              "COLO",
+              2,
+              "UVU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-vcu",
@@ -46335,10 +49060,20 @@
           "school": "Valparaiso",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-12T01:05:08Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689986",
+              "2023-11-11",
+              "ND",
+              2,
+              "VAL",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-van",
@@ -46350,10 +49085,20 @@
           "school": "Vanderbilt",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-30T02:35:41Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761986",
+              "2025-11-29",
+              "VAN",
+              1,
+              "TCU",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-uvm",
@@ -46365,10 +49110,20 @@
           "school": "Vermont",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-13T01:05:59Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621689",
+              "2021-11-12",
+              "PRIN",
+              2,
+              "UVM",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-vill",
@@ -46380,10 +49135,20 @@
           "school": "Villanova",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2009-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-27T21:05:03Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932664",
+              "2026-11-27",
+              "TTU",
+              2,
+              "VILL",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-uva",
@@ -46395,10 +49160,20 @@
           "school": "Virginia",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-30T23:05:45Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932680",
+              "2026-11-30",
+              "UVA",
+              0,
+              "DUKE",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-vt",
@@ -46410,10 +49185,17 @@
           "school": "Virginia Tech",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
-          "approx": [
-            "lastAppearance"
-          ]
+          "lastAppearance": "2024-12-01T01:00:16Z",
+          "games": {
+            "lastAppearance": [
+              "723769",
+              "2024-11-30",
+              "DUKE",
+              1,
+              "VT",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-wag",
@@ -46425,7 +49207,20 @@
           "school": "Wagner",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2025-11-15T02:05:04Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "760962",
+              "2025-11-14",
+              "WVU",
+              5,
+              "WU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-wake",
@@ -46437,10 +49232,20 @@
           "school": "Wake Forest",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-12-11T03:55:04Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932692",
+              "2026-12-10",
+              "WAKE",
+              1,
+              "DUKE",
+              5
+            ]
+          }
         },
         {
           "id": "ncaaws-wash",
@@ -46452,10 +49257,20 @@
           "school": "Washington",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-28T01:05:01Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932677",
+              "2026-11-27",
+              "UNC",
+              3,
+              "WASH",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-wsu",
@@ -46467,10 +49282,20 @@
           "school": "Washington State",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2021-11-10T00:00:00Z",
+          "lastAppearance": "2021-11-19T21:05:05Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "621799",
+              "2021-11-19",
+              "TENN",
+              2,
+              "WSU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-web",
@@ -46521,10 +49346,20 @@
           "school": "West Virginia",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-28T01:05:16Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932675",
+              "2026-11-27",
+              "UVA",
+              1,
+              "WVU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-wcu",
@@ -46536,10 +49371,20 @@
           "school": "Western Carolina",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2023-11-11T01:05:07Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "689962",
+              "2023-11-10",
+              "ALA",
+              2,
+              "WCU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-wiu",
@@ -46563,7 +49408,20 @@
           "school": "Western Kentucky",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": null
+          "lastAppearance": "2026-11-13T19:05:06Z",
+          "approx": [
+            "lastAppearance"
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929932",
+              "2026-11-13",
+              "LIB",
+              3,
+              "WKU",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-wmu",
@@ -46575,10 +49433,20 @@
           "school": "Western Michigan",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-21T01:05:51Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401932636",
+              "2026-11-20",
+              "MICH",
+              2,
+              "WMU",
+              0
+            ]
+          }
         },
         {
           "id": "ncaaws-w&m",
@@ -46617,10 +49485,20 @@
           "school": "Wisconsin",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2024-11-10T00:00:00Z",
+          "lastAppearance": "2025-11-20T22:05:11Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "761115",
+              "2025-11-20",
+              "WIS",
+              0,
+              "BAY",
+              1
+            ]
+          }
         },
         {
           "id": "ncaaws-wof",
@@ -46671,10 +49549,20 @@
           "school": "Xavier",
           "sport": "Women's Soccer",
           "lastChampionship": null,
-          "lastAppearance": "2023-11-10T00:00:00Z",
+          "lastAppearance": "2026-11-15T02:05:17Z",
           "approx": [
             "lastAppearance"
-          ]
+          ],
+          "games": {
+            "lastAppearance": [
+              "401929898",
+              "2026-11-14",
+              "XAV",
+              1,
+              "VILL",
+              2
+            ]
+          }
         },
         {
           "id": "ncaaws-yale",
