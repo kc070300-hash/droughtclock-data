@@ -243,3 +243,9 @@ Order of the steps:
 3. Audit each league with `--from 2015` (apply + allow estimates). Leagues are created with status `soon` and stay hidden until flipped to `live`.
 
 Football also has a third clock, "Last Conference Title Game Win" (conference championship games, replayed from 2002; no saved list, "None since 2002" for programs that have not won one).
+
+### Version 22 changes (after the first other-college audit)
+- Volleyball: the title game's older labels are recognised, and 2021 (spring 2020 season + fall 2021 season) gets one champion per tournament. 2020 has no tournament.
+- Men's and women's hockey: ESPN labels the NCAA games only since 2023, so the date window decides (conference finals are excluded by their label); the last game of the window is the title game.
+- College soccer: ESPN marks no tournament, so the audit rebuilds the bracket backwards from the last game between two Division I schools. Live updating is off for soccer (only the audit credits it). The first Sync after this update clears the wrong soccer dates once; the saved lists put them back.
+- Women's basketball: three tournament teams missing from ESPN's team list are added; "Penn" now matches "Pennsylvania".

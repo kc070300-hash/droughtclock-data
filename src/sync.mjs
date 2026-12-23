@@ -102,6 +102,16 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
         if (t.games) { delete t.games[r.field]; if (!Object.keys(t.games).length) delete t.games; }
       }
     }
+    let reset = 0;
+    if (cfg.resetOnce && !(L.resetsDone || []).includes(cfg.resetOnce.id)) {      // one-time clean-up of dates an earlier version wrote by mistake (college soccer: every game in the window counted)
+      for (const t of L.teams) for (const f of cfg.resetOnce.fields) {
+        if (!t[f] || t[f] < cfg.resetOnce.since) continue;
+        t[f] = null; reset++;
+        if (t.approx) { t.approx = t.approx.filter(x => x !== f); if (!t.approx.length) delete t.approx; }
+        if (t.games) { delete t.games[f]; if (!Object.keys(t.games).length) delete t.games; }
+      }
+      L.resetsDone = [...(L.resetsDone || []), cfg.resetOnce.id];
+    }
     let pruned = 0;
     if (cfg.teamsFromStandings && list.length >= (cfg.minTeams || 1)) {             // an earlier sync used a longer, unfiltered list: drop what is not in the FBS, but never a program that already has a date
       const keep = L.teams.filter(t => seen.has(t) || (fields.some(f => t[f]) && (!cfg.titleOnlyKeep || t[cfg.titleOnlyKeep])));
@@ -139,7 +149,7 @@ export async function runSync({ db, fetchJson, leagues, status = null }) {
     const hidden = L.teams.filter(t => hide.includes(norm(t.name)));
     hidden.forEach(t => { t.hidden = true; });
     if (status) L.status = status;
-    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN${filteredOut ? ` (${filteredOut} smaller-division programs left out)` : ''}${newClocks ? ` (${newClocks} new clock(s) added to every team)` : ''} (${added} added, ${updated} updated${retracted ? `, ${retracted} wrong playoff date(s) cleared` : ''}${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
+    lines.push(`${lk}: ${created ? 'created league, ' : ''}${list.length} teams from ESPN${filteredOut ? ` (${filteredOut} smaller-division programs left out)` : ''}${newClocks ? ` (${newClocks} new clock(s) added to every team)` : ''} (${added} added, ${updated} updated${retracted ? `, ${retracted} wrong playoff date(s) cleared` : ''}${reset ? `, ${reset} wrong date(s) from an earlier version cleared (the saved lists put them back)` : ''}${pruned ? `, ${pruned} removed because they are not on ESPN's list` : ''})` +
       `${groups.size ? `, conferences found for ${groups.size}` : ', no conference info'}` +
       `${missing.length && cfg.format !== 'table' ? `; in your data but not on ESPN's list (left alone): ${missing.join(', ')}` : ''}${membership}` +
       `${hidden.length ? `; kept off the site: ${hidden.map(t => t.name).join(', ')}` : ''}` +

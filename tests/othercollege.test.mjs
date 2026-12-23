@@ -127,3 +127,51 @@ test('Saved lists: the estimate date uses the sport\'s own month and day, never 
   assert.equal(db.leagues.ncaaws.teams[0].lastChampionship, '2019-12-01T00:00:00Z');
   assert.ok(r.changes.length === 1 && t.changes.length >= 1);
 });
+
+import { runAudit } from '../src/audit.mjs';
+import { scoreboardUrl } from '../src/espn.mjs';
+test("Soccer audit: the bracket is rebuilt backwards from the last game; other games in the window do not count; nothing is credited without a Division I opponent", async () => {
+  const mk = (id, date, a, b, sa, sb) => ({ id, date, name: `${a} v ${b}`, season: { type: 14226, slug: '2026-ncaa-division-i-women' }, status: { type: { completed: true } },
+    competitions: [{ status: { type: { completed: true } }, competitors: [
+      { id: a, homeAway: 'home', team: { id: a, abbreviation: `T${a}`, displayName: `Team ${a}` }, score: String(sa) }, { id: b, homeAway: 'away', team: { id: b, abbreviation: `T${b}`, displayName: `Team ${b}` }, score: String(sb) }] }] });
+  const games = [
+    mk('s1', '2026-12-04T23:00Z', '1', '2', 2, 0), mk('s2', '2026-12-04T23:00Z', '3', '4', 1, 0), mk('f', '2026-12-07T23:00Z', '1', '3', 1, 0),     // the bracket: 1 beats 2, 3 beats 4, 1 beats 3
+    mk('j1', '2026-11-09T20:00Z', '1', '5', 3, 0), mk('j2', '2026-12-02T20:00Z', '5', '6', 2, 1),                                                   // 1 v 5 is 28 days before the final; 5 v 6 is not on the path
+    mk('j3', '2026-12-05T20:00Z', '7', '99', 1, 0),                                                                                                  // 99 is not a Division I school
+  ];
+  const db = { leagues: { ncaaws: { name: 'x', droughts: LEAGUES.ncaaws.meta.droughts, teams: ['1', '2', '3', '4', '5', '6', '7'].map(n => ({ id: `ncaaws-${n}`, abbr: `t${n}`, espnId: n, name: `Team ${n}`, lastChampionship: null, lastAppearance: null })) } } };
+  const byDay = {}; for (const g of games) (byDay[g.date.slice(0, 10).replaceAll('-', '')] ||= []).push(g);
+  const fetchJson = async url => { for (const [d, evs] of Object.entries(byDay)) if (url === scoreboardUrl('ncaaws', d)) return { events: evs }; return { events: [] }; };
+  const out = await runAudit({ db, fetchJson, years: [2026], leagues: ['ncaaws'], nowMs: Date.parse('2026-12-21T00:00:00Z'), apply: true, allowEstimates: true });
+  const T = n => db.leagues.ncaaws.teams.find(t => t.espnId === n);
+  assert.ok(T('1').lastChampionship && !T('3').lastChampionship);
+  for (const n of ['1', '2', '3', '4']) assert.ok(T(n).lastAppearance, `team ${n} played in the tournament`);
+  for (const n of ['5', '6', '7']) assert.equal(T(n).lastAppearance, null, `team ${n} did not`);
+  assert.equal(out.report.coverage.ncaaws[2026].games, 3);
+});
+
+test('Hockey: conference finals are never NCAA games; an unlabelled NCAA game in the window counts; the last game is the title game', () => {
+  const conf = ev('ncaamh', { type: 2, slug: 'regular-season', headline: 'Hockey East - Final' });
+  assert.equal(countsAsPlayoffGame(conf), false);
+  const bare = ev('ncaamh', { type: 3, headline: '' });
+  assert.equal(countsAsPlayoffGame(bare), true);
+  assert.equal(countsAsPlayoffGame(ev('ncaawh', { type: 2, slug: 'regular-season', headline: 'ECAC - Final' })), false);
+});
+
+test('Volleyball: the older title-game labels are recognised', () => {
+  for (const h of ["NCAA WOMEN'S VOLLEYBALL CHAMPIONSHIP PRES. BY NORTHWESTERN MUTUAL", "NCAA Women's Volleyball Championship - Championship", "NCAA Women's Volleyball Championship"])
+    assert.equal(ev('ncaawv', { type: 2, headline: h }).isFinalRound, true, h);
+  assert.equal(ev('ncaawv', { type: 2, headline: "NCAA Women's Volleyball Championship - Semifinal" }).isFinalRound, false);
+});
+
+test('Sync: the one-time soccer clean-up clears 2015-and-later dates once, never again', async () => {
+  const db = { leagues: { ncaab: { teams: [{ id: 'b', school: 'Stanford', division: 'Pac-12' }] }, ncaaw: { teams: [] }, ncaaws: { name: 'x', short: 'WSOC', group: 'college', layout: 'table', status: 'soon', droughts: LEAGUES.ncaaws.meta.droughts.map(d => ({ ...d })),
+    teams: [{ id: 'ncaaws-stan', abbr: 'stan', espnId: '24', name: 'Stanford Cardinal', school: 'Stanford', logo: 'x', division: 'Pac-12', lastAppearance: '2026-11-08T01:00:00Z', lastChampionship: '2012-12-01T00:00:00Z' }] } } };
+  const fj = async u => { if (u === teamsUrl('ncaaws')) return espnTeams([['24', 'stan', 'Stanford Cardinal', 'Stanford']]); throw new Error('404'); };
+  const r1 = await runSync({ db, fetchJson: fj, leagues: ['ncaaws'] });
+  const t = db.leagues.ncaaws.teams[0];
+  assert.equal(t.lastAppearance, null); assert.equal(t.lastChampionship, '2012-12-01T00:00:00Z'); assert.match(r1.lines[0], /1 wrong date/);
+  t.lastAppearance = '2026-11-20T01:00:00Z';
+  await runSync({ db, fetchJson: fj, leagues: ['ncaaws'] });
+  assert.equal(t.lastAppearance, '2026-11-20T01:00:00Z');
+});

@@ -116,7 +116,7 @@ export function normalizeEvent(league, ev) {
       (!!cfg.postseasonSlug && cfg.postseasonSlug.test(slug) && !/^(regular|pre-?season|off-?season)/i.test(slug)) ||
       (seasonType !== 2 && !!(cfg.postseasonHint && cfg.postseasonHint.test(text)))),
     playIn: (seasonType === 5 && !cfg.labelOnly) || /play-?in/i.test(text),   // ESPN's season type 5 is the NBA play-in; in sports that go by labels (college baseball's World Series) it is a normal phase
-    excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || ''))),
+    excluded: !!(cfg.exclude && (cfg.exclude.test(text) || cfg.exclude.test(ev.name || '') || (cfg.excludeAnyLabel && cfg.exclude.test(labels.join(' | '))))),
     headline: headline || comp.series?.title || ev.name || '',
     isConference: !!cfg.conferenceLabel && cfg.conferenceLabel.test(labels.join(' | ')) && !(cfg.tournamentLabel && cfg.tournamentLabel.test(labels.join(' | '))),   // a conference championship game (football)
     isAppearance: !cfg.appearanceLabel || cfg.appearanceLabel.test(labels.join(' | ')),    // college football: a BCS title game wins the title but is not a playoff appearance

@@ -26,7 +26,10 @@ const TITLE_CLOCK = { key: 'championship', field: 'lastChampionship', icon: '�
 const colChamp = { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last National Championship', clockLabel: 'Since Last National Championship', thresholds: [1825, 7300, 14600], featuredYears: 10, short: 'Championship' };
 const colApp = (icon, label, clockLabel, short = 'Tournament') => ({ key: 'appearance', field: 'lastAppearance', icon, label, clockLabel, thresholds: [365, 1825, 5475], featuredYears: 5, short });
 // School names in the saved lists that ESPN spells differently ("location" in ESPN's team data)
+// ESPN's conference-tournament labels ("Hockey East - Final", "NCHC - Semifinal" ...): never NCAA tournament games
+const HOCKEY_CONFERENCE = /\b(hockey east|big ten|nchc|ecac(?: hockey)?|atlantic hockey(?: america)?|ccha|wcha|newha|aha)\s*-\s*(final|semifinal|quarterfinal|championship|first round|1st round|playoff)/i;
 const SCHOOL_ALIASES = {
+  'Penn': ['Pennsylvania'], 'Pennsylvania': ['Penn'],
   'Miami (FL)': ['Miami'], 'UMass': ['Massachusetts'], 'Cal Baptist': ['California Baptist'], 'California Baptist': ['Cal Baptist'], 'IU Indy': ['IU Indianapolis'], 'LIU': ['Long Island University', 'LIU Brooklyn'],
   'Louisiana-Monroe': ['UL Monroe'], 'Loyola (MD)': ['Loyola Maryland'], 'Albany': ['UAlbany'], 'American': ['American University'], 'Appalachian State': ['App State'], 'Southeastern Louisiana': ['SE Louisiana'],
   'Seattle': ['Seattle U'], 'San Jose State': ['San José State'], 'FIU': ['Florida International'], 'Grambling State': ['Grambling'], 'Grambling': ['Grambling State'], 'New Orleans': ['UNO', 'LSU New Orleans'],
@@ -242,6 +245,12 @@ export const LEAGUES = {
     partialCoverageThrough: 2001, partialNote: 'ESPN is incomplete in the early years; older appearances come from the saved list',
     liveOnlyInWindows: true,
     schoolAliases: SCHOOL_ALIASES,
+    // Programs that play in the tournament but are missing from ESPN's team list
+    extraTeams: [
+      { id: '2542', abbr: 'sav', name: 'Savannah State Tigers', location: 'Savannah State', conference: 'SWAC', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2542.png' },
+      { id: '2597', abbr: 'sfbk', name: 'St. Francis Brooklyn Terriers', location: 'St. Francis Brooklyn', conference: 'NEC', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2597.png' },
+      { id: '2598', abbr: 'sfpa', name: 'Saint Francis Red Wolves', location: 'Saint Francis', conference: 'NEC', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2598.png' },
+    ],
     seed: [{ file: 'ncaaw-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaaw-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
     meta: { name: "Women's College Basketball", short: 'WBB', sport: "Women's Basketball", group: 'college', layout: 'table', intro: 'Every Division I program, ranked by how long it has been.',
       droughts: [colChamp, colApp('🏀', 'Last NCAA Tournament Appearance', 'Since Last NCAA Tournament Appearance')] },
@@ -251,11 +260,13 @@ export const LEAGUES = {
   ncaawv: {
     name: "NCAA Women's Volleyball", espn: 'volleyball/womens-college-volleyball', teamsFromStandings: true, standingsQuery: 'level=3', minTeams: 300,
     format: 'single', defaultBestOf: null, labelOnly: true, labelAlone: true,
-    tournamentLabel: /ncaa women's volleyball championship/i, finalRound: /^ncaa women's volleyball championship$/i, exclude: null,
-    typicalMinutes: 130, minMinutes: 60, maxMinutes: 240, firstSeason: 2010, noPlayoffYears: [],
-    windows: [['11-25', '12-28']], windowsByYear: { 2021: [['04-01', '04-30'], ['11-25', '12-28']] },   // spring 2021: the 2020 season was moved to the spring
-    // 64 teams: 63 matches
-    expectedGames: y => (y >= 2010 ? 63 : null), expectedTolerance: 2,
+    tournamentLabel: /ncaa women's volleyball championship/i,
+    finalRound: /^ncaa women's volleyball championship( pres\. by northwestern mutual| - championship)?$/i, exclude: null,     // the title game's label changed over the years
+    typicalMinutes: 130, minMinutes: 60, maxMinutes: 240, firstSeason: 2010, noPlayoffYears: [2020], splitSeasonAt: 8,
+    windows: [['11-25', '12-28']], windowsByYear: { 2020: [], 2021: [['04-01', '04-30'], ['11-25', '12-28']] },   // spring 2021: the 2020 season was moved to the spring
+    knownGaps: { 2021: 'two tournaments: the 2020 season (spring 2021) and the 2021 season (December)' },
+    // 64 teams: 63 matches (47 in spring 2021, so 110 that year)
+    expectedGames: y => (y === 2020 ? 0 : y === 2021 ? 110 : y >= 2010 ? 63 : null), expectedTolerance: 2,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of volleyball before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
     seed: [{ file: 'ncaawv-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaawv-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
@@ -266,10 +277,14 @@ export const LEAGUES = {
   // ---------------- Men's hockey ----------------
   ncaamh: {
     name: "NCAA Men's Hockey", espn: 'hockey/mens-college-hockey', teamsFromStandings: true, minTeams: 50,
-    format: 'single', defaultBestOf: null, labelOnly: true,
-    tournamentLabel: /ncaa men's hockey (championship|national championship)/i, finalRound: /national championship/i, exclude: null,
+    format: 'single', defaultBestOf: null,
+    // ESPN labels the NCAA games only since 2023 (before that they carry just "Playoff Series" or nothing), so the date window decides; conference finals are labelled and excluded
+    postseasonSlug: /./, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa men's hockey (championship|national championship)/i, finalRound: /national championship/i,
     typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
-    windows: [['03-20', '04-16']],
+    windows: [['03-23', '04-16']],
+    // the regionals start on a Thursday-Saturday in the last week of March: a window that starts the day before would pick up conference finals
+    windowsByYear: { 2015: [['03-27', '04-16']], 2016: [['03-25', '04-16']], 2017: [['03-24', '04-16']], 2018: [['03-23', '04-16']], 2019: [['03-29', '04-16']], 2020: [], 2021: [['03-26', '04-16']], 2022: [['03-24', '04-16']] },
+    finalIsLastGameBefore: 2100, minPlayoffGames: 10,
     expectedGames: y => (y === 2020 ? 0 : y >= 2013 ? 15 : null), expectedTolerance: 1,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college hockey before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
@@ -281,11 +296,12 @@ export const LEAGUES = {
   // ---------------- Women's hockey ----------------
   ncaawh: {
     name: "NCAA Women's Hockey", espn: 'hockey/womens-college-hockey', teamsFromStandings: true, minTeams: 35,
-    format: 'single', defaultBestOf: null, labelOnly: true,
-    tournamentLabel: /ncaa women's ice hockey championship/i, finalRound: /^ncaa women's ice hockey championship$/i, exclude: null,
+    format: 'single', defaultBestOf: null,
+    postseasonSlug: /./, exclude: HOCKEY_CONFERENCE, excludeAnyLabel: true, tournamentLabel: /ncaa women's ice hockey championship/i, finalRound: /^ncaa women's ice hockey championship$/i,
     typicalMinutes: 150, minMinutes: 80, maxMinutes: 300, firstSeason: 2010, noPlayoffYears: [2020],
-    windows: [['03-05', '03-31']],
-    expectedGames: y => (y === 2020 ? 0 : y >= 2016 ? 7 : null), expectedTolerance: 1,
+    windows: [['03-07', '03-31']], windowsByYear: { 2020: [] },
+    finalIsLastGameBefore: 2100, minPlayoffGames: 6,
+    expectedGames: y => (y === 2020 ? 0 : y >= 2025 ? 10 : y >= 2015 ? 7 : null), expectedTolerance: 1,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of women\'s hockey before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
     seed: [{ file: 'ncaawh-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'ncaawh-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
@@ -329,9 +345,12 @@ export const LEAGUES = {
   ncaams: {
     name: "NCAA Men's Soccer", espn: 'soccer/usa.ncaa.m.1', sameSchoolAs: ['ncaab', 'ncaaw'],
     format: 'soccer', defaultBestOf: null, postseasonSlug: /./, finalRound: /(?!)/, exclude: null,
-    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020],
-    windows: [['11-18', '12-20']], windowsByYear: { 2021: [['04-01', '05-20'], ['11-18', '12-20']] },
-    finalIsLastGameBefore: 2100, minPlayoffGames: 30,
+    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020], splitSeasonAt: 8,
+    windows: [['11-18', '12-20']], windowsByYear: { 2020: [], 2021: [['04-01', '05-20'], ['11-18', '12-20']] },
+    // ESPN marks no round and no tournament: the audit rebuilds the bracket backwards from the last game between two Division I schools (4 rounds), and only the audit credits soccer
+    bracketBack: { rounds: 4, maxGapDays: 8 }, liveUpdate: false,
+    knownGaps: { 2021: 'two tournaments: the 2020 season (spring 2021) and the 2021 season (fall)' },
+    resetOnce: { id: 'soccer-bracket-v21', since: '2015-01-01', fields: ['lastAppearance', 'lastChampionship'] },   // the first audit counted every game in the window: start clean
     expectedGames: () => null,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college soccer before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
@@ -344,9 +363,12 @@ export const LEAGUES = {
   ncaaws: {
     name: "NCAA Women's Soccer", espn: 'soccer/usa.ncaa.w.1', sameSchoolAs: ['ncaab', 'ncaaw'],
     format: 'soccer', defaultBestOf: null, postseasonSlug: /./, finalRound: /(?!)/, exclude: null,
-    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020],
-    windows: [['11-06', '12-12']], windowsByYear: { 2021: [['04-01', '05-20'], ['11-06', '12-12']] },
-    finalIsLastGameBefore: 2100, minPlayoffGames: 30,
+    typicalMinutes: 125, minMinutes: 80, maxMinutes: 220, firstSeason: 2010, noPlayoffYears: [2020], splitSeasonAt: 8,
+    windows: [['11-06', '12-12']], windowsByYear: { 2020: [], 2021: [['04-01', '05-20'], ['11-06', '12-12']] },
+    // ESPN marks no round and no tournament: the audit rebuilds the bracket backwards from the last game between two Division I schools (6 rounds), and only the audit credits soccer
+    bracketBack: { rounds: 6, maxGapDays: 8 }, liveUpdate: false,
+    knownGaps: { 2021: 'two tournaments: the 2020 season (spring 2021) and the 2021 season (fall)' },
+    resetOnce: { id: 'soccer-bracket-v21', since: '2015-01-01', fields: ['lastAppearance', 'lastChampionship'] },   // the first audit counted every game in the window: start clean
     expectedGames: () => null,
     partialCoverageThrough: 2014, partialNote: 'ESPN coverage of college soccer before about 2015 is unknown; older appearances come from the saved list',
     liveOnlyInWindows: true, schoolAliases: SCHOOL_ALIASES,
@@ -357,7 +379,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 21;
+export const VERSION = 22;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

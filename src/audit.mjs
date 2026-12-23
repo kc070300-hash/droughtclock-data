@@ -66,20 +66,40 @@ export async function runAudit({ db, fetchJson, years, nowMs, apply = false, min
       c.finals++; c.types[String(g.seasonType)] = (c.types[String(g.seasonType)] || 0) + 1;
       if (!countsAsPlayoffGame(g)) c.skipped.push(g);
     }
-    const games = everything.filter(countsAsPlayoffGame).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    let games = everything.filter(countsAsPlayoffGame).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    // Volleyball and soccer sometimes play two tournaments in one calendar year (2021: the spring 2020 season and the fall 2021 season): each has its own title game
+    const seasonKey = g => { const d = new Date(g.startsAt); return d.getUTCFullYear() + (cfg.splitSeasonAt && d.getUTCMonth() + 1 < cfg.splitSeasonAt ? 's' : ''); };
+    // College soccer: ESPN marks nothing as "NCAA tournament", so the window also holds regular-season and conference games. The bracket is rebuilt backwards instead:
+    // the last game between two Division I schools is the title game, and each team's previous win (within a few days) is the round before.
+    if (cfg.bracketBack) {
+      const { rounds, maxGapDays } = cfg.bracketBack, keep = new Set(), bySeason = {};
+      for (const g of games) if (g.teams.every(t => resolveTeam(idx, league, t))) (bySeason[seasonKey(g)] ||= []).push(g);
+      for (const list of Object.values(bySeason)) {
+        const walk = (g, depth) => {
+          if (keep.has(g.id)) return; keep.add(g.id);
+          if (depth + 1 >= rounds) return;
+          for (const t of g.teams) {
+            const prev = list.filter(x => x !== g && Date.parse(x.startsAt) < Date.parse(g.startsAt) && Date.parse(g.startsAt) - Date.parse(x.startsAt) <= maxGapDays * DAY_MS && x.teams.some(y => y.id === t.id && y.winner)).pop();
+            if (prev) walk(prev, depth + 1);
+          }
+        };
+        const final = list[list.length - 1]; final.isFinalRound = true; walk(final, 0);
+      }
+      games = games.filter(g => keep.has(g.id));
+    }
     // Old seasons with unlabelled rounds: the title game is the last game of the season (only trusted when the season looks complete)
     if (cfg.finalIsLastGameBefore) {
       const lastId = {}, count = {};
-      for (const g of games) { const y = new Date(g.startsAt).getUTCFullYear(); lastId[y] = g.id; count[y] = (count[y] || 0) + 1; }
+      for (const g of games) { const y = seasonKey(g); lastId[y] = g.id; count[y] = (count[y] || 0) + 1; }
       for (const g of games) {
-        const y = new Date(g.startsAt).getUTCFullYear();
-        if (y < cfg.finalIsLastGameBefore) g.isFinalRound = g.id === lastId[y] && count[y] >= (cfg.minPlayoffGames || 1);
+        const y = seasonKey(g);
+        if (new Date(g.startsAt).getUTCFullYear() < cfg.finalIsLastGameBefore) g.isFinalRound = g.id === lastId[y] && count[y] >= (cfg.minPlayoffGames || 1);
       }
     }
     // One title game per season: if several games were flagged, only the last one is the final; if none was flagged, maybe the last game is
     {
       const byYear = {};
-      for (const g of games) (byYear[new Date(g.startsAt).getUTCFullYear()] ||= []).push(g);
+      for (const g of games) (byYear[seasonKey(g)] ||= []).push(g);
       for (const list of Object.values(byYear)) {
         const flagged = list.filter(g => g.isFinalRound);
         if (flagged.length > 1) flagged.slice(0, -1).forEach(g => { g.isFinalRound = false; });

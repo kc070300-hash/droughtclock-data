@@ -50,6 +50,7 @@ export async function runUpdate({ db, state, fetchJson, nowMs, rng, log = () => 
   for (const league of Object.keys(LEAGUES)) {
     if (LEAGUES[league].format === 'table') continue;          // league tables have no playoffs: handled by checkTables below
     if (!db.leagues[league] || !(db.leagues[league].teams || []).length) continue;
+    if (LEAGUES[league].liveUpdate === false) continue;          // college soccer: no round labels on ESPN, so only the audit (which rebuilds the bracket) credits it
     if (LEAGUES[league].liveOnlyInWindows) {                    // big leagues with a short postseason (college basketball): skip the other 10 months
       const y = new Date(nowMs).getUTCFullYear();
       if (!windowsFor(LEAGUES[league], y).some(([a, b]) => nowMs >= Date.parse(`${y}-${a}`) - 864e5 && nowMs <= Date.parse(`${y}-${b}`) + 2 * 864e5)) continue;
