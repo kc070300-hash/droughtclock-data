@@ -1,0 +1,136 @@
+{
+ "source": "Men's College World Series (Omaha): most recent appearance and most recent title for each school (Wikipedia list pages, retrieved December 2026). Only the latest year per school is stored. The ESPN audit replaces these estimates with real game times wherever ESPN has the games.",
+ "estimate": {
+  "monthDay": "06-20"
+ },
+ "champions": [
+  [
+   1952,
+   "Holy Cross"
+  ],
+  [
+   1954,
+   "Missouri"
+  ],
+  [
+   1955,
+   "Wake Forest"
+  ],
+  [
+   1957,
+   "California"
+  ],
+  [
+   1959,
+   "Oklahoma State"
+  ],
+  [
+   1962,
+   "Michigan"
+  ],
+  [
+   1964,
+   "Minnesota"
+  ],
+  [
+   1966,
+   "Ohio State"
+  ],
+  [
+   1981,
+   "Arizona State"
+  ],
+  [
+   1988,
+   "Stanford"
+  ],
+  [
+   1989,
+   "Wichita State"
+  ],
+  [
+   1990,
+   "Georgia"
+  ],
+  [
+   1992,
+   "Pepperdine"
+  ],
+  [
+   1998,
+   "USC"
+  ],
+  [
+   2001,
+   "Miami (FL)"
+  ],
+  [
+   2003,
+   "Rice"
+  ],
+  [
+   2004,
+   "Cal State Fullerton"
+  ],
+  [
+   2005,
+   "Texas"
+  ],
+  [
+   2008,
+   "Fresno State"
+  ],
+  [
+   2011,
+   "South Carolina"
+  ],
+  [
+   2012,
+   "Arizona"
+  ],
+  [
+   2013,
+   "UCLA"
+  ],
+  [
+   2015,
+   "Virginia"
+  ],
+  [
+   2016,
+   "Coastal Carolina"
+  ],
+  [
+   2017,
+   "Florida"
+  ],
+  [
+   2018,
+   "Oregon State"
+  ],
+  [
+   2019,
+   "Vanderbilt"
+  ],
+  [
+   2021,
+   "Mississippi State"
+  ],
+  [
+   2022,
+   "Ole Miss"
+  ],
+  [
+   2024,
+   "Tennessee"
+  ],
+  [
+   2025,
+   "LSU"
+  ],
+  [
+   2026,
+   "Oklahoma"
+  ]
+ ]
+}
