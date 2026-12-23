@@ -89,3 +89,12 @@ test('NRL audit end to end: nine finals games, the last is the grand final, regu
   assert.equal(t('BRI').lastAppearance, null);                       // a regular-season game is not a finals appearance
   assert.ok(out.report.games >= 9);
 });
+
+test('IPL: the probe is set up for ESPN cricket series 8048, and the saved lists cover every franchise', async () => {
+  const { COLLEGE_SPORTS } = await import('../src/probe.mjs');
+  const p = COLLEGE_SPORTS.find(s => s.key === 'ipl');
+  assert.equal(p.espn, 'cricket/8048'); assert.ok(p.dates.length >= 5);
+  const c = hist('ipl-champions.json').champions;
+  assert.equal(c.length, 19); assert.equal(c.at(-1)[1], 'Royal Challengers Bengaluru');
+  assert.equal(hist('ipl-appearances.json').schools.length, 10);
+});

@@ -260,3 +260,7 @@ The NRL (ESPN `rugby-league/3`) has two clocks: **Last NRL Premiership** and **L
 - Saved lists: `data/history/nrl-champions.json` (every premier since 1908; old clubs are shown under today's club; Melbourne's stripped 2007 and 2009 titles are marked vacated) and `data/history/nrl-appearances.json` (each club's most recent finals year). The ESPN audit replaces their estimated dates with real game times from 2015 on.
 - To start: run **Sync teams** for `nrl` (status unchanged), then **Audit/backfill** for `nrl` from 2015 with apply and allow estimates. The league stays "soon" (visible with `?showsoon=1`) until you flip it to live.
 - Seeding by name now also works for clubs (no school): the full name, or a nickname such as "Roosters", as long as it matches one club.
+
+## IPL (version 26, first step)
+
+The IPL (ESPN's cricket series 8048) is not in the updater yet: cricket results look different from the other sports (innings scores, no draws in playoffs), and ESPN's labels for the playoff matches are unknown. This version adds the **probe** and the saved lists only: `data/history/ipl-champions.json` (2008-2026) and `data/history/ipl-appearances.json` (each franchise's last playoff year). Run **Probe ESPN** with `espn` = `college:ipl`; the settings follow from its report.

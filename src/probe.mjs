@@ -83,6 +83,9 @@ export const COLLEGE_SPORTS = [
     dates: ['20251205-20251208', '20251113-20251116', '20051202-20051204', '20011207-20011209'] },
   { key: 'womens-volleyball', espn: 'volleyball/womens-college-volleyball', filters: [['all Division I (groups=50)', 'groups=50'], ['no filter', '']],
     dates: ['20251218-20251221', '20251205-20251207', '20051215-20051217', '20011213-20011215'] },
+  // cricket: the IPL (ESPN's cricket series 8048). One day at a time: playoffs and finals of several seasons, to see how ESPN labels them and what its scores look like
+  { key: 'ipl', espn: 'cricket/8048', teamQ: [['no filter', '']], filters: [['no filter', '']],
+    dates: ['20260526-20260531', '20250529-20250603', '20240521-20240526', '20220524-20220529', '20150519-20150524', '20090522-20090524'] },
   // not college: the NRL (Australian rugby league), which replaces the NLL on the site
   { key: 'nrl', espn: 'rugby-league/3', filters: [['no filter', '']],
     dates: ['20251003-20251006', '20250919-20250921', '20241004-20241007', '20150930-20151004', '20050930-20051003'] },
