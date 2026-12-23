@@ -112,6 +112,33 @@ export const LEAGUES = {
     },
   },
 
+  // ---------------- NRL (Australian rugby league): ESPN files the finals as ordinary-season games, the finals season slug carries the word "final"; the grand final is the last game of the year ----------------
+  nrl: {
+    name: 'NRL', espn: 'rugby-league/3', teamsFromStandings: true, minTeams: 15,
+    format: 'single', defaultBestOf: null,
+    postseasonSlug: /final/i, finalRound: /grand final/i, finalIsLastGameBefore: 2100, minPlayoffGames: 7,
+    exclude: /all[- ]stars?|state of origin|world club|pre-?season|charity shield|anzac|city vs country|trial/i,
+    typicalMinutes: 105, minMinutes: 75, maxMinutes: 190, firstSeason: 2010,
+    windows: [['08-28', '10-12']], windowsByYear: { 2020: [['10-01', '11-02']], 2021: [['09-08', '10-06']] },
+    expectedGames: y => (y >= 2012 ? 9 : null), expectedTolerance: 0,
+    partialCoverageThrough: 2014, partialNote: 'ESPN coverage of the NRL before about 2015 is unknown; older dates come from the saved lists',
+    liveOnlyInWindows: true,
+    schoolAliases: {
+      'Sydney Roosters': ['Roosters'], 'South Sydney Rabbitohs': ['Rabbitohs'], 'Canterbury-Bankstown Bulldogs': ['Bulldogs', 'Canterbury Bulldogs'], 'New Zealand Warriors': ['Warriors'],
+      'Manly-Warringah Sea Eagles': ['Sea Eagles', 'Manly Sea Eagles'], 'Cronulla-Sutherland Sharks': ['Sharks', 'Cronulla Sharks'], 'St. George Illawarra Dragons': ['Dragons', 'St George Illawarra Dragons'],
+      'Wests Tigers': ['Tigers'], 'North Queensland Cowboys': ['Cowboys'], 'Gold Coast Titans': ['Titans'], 'Parramatta Eels': ['Eels'], 'Penrith Panthers': ['Panthers'],
+      'Newcastle Knights': ['Knights'], 'Canberra Raiders': ['Raiders'], 'Brisbane Broncos': ['Broncos'], 'Melbourne Storm': ['Storm'], 'Dolphins': ['Redcliffe Dolphins'],
+    },
+    seed: [{ file: 'nrl-champions.json', field: 'lastChampionship', kind: 'champions' }, { file: 'nrl-appearances.json', field: 'lastAppearance', kind: 'lastYear' }],
+    meta: {
+      name: 'National Rugby League', short: 'NRL', group: 'us-pro', layout: 'cards',
+      droughts: [
+        { key: 'championship', field: 'lastChampionship', icon: '🏆', label: 'Last NRL Premiership',     clockLabel: 'Since Last NRL Premiership',     thresholds: [1095, 3652, 7305], featuredYears: 12 },
+        { key: 'appearance',   field: 'lastAppearance',   icon: '📅', label: 'Last Finals Appearance',   clockLabel: 'Since Last Finals Appearance',   thresholds: [365, 1460, null], featuredYears: 5, short: 'Finals' },
+      ],
+    },
+  },
+
   // ---------------- World Soccer: league tables (one clock each: time since the last league title) ----------------
   // secondTier = ESPN's list for the division below: those clubs are kept as "not in the league this season" (searchable, and ready for promotion).
   // format 'table': no playoffs. The title is won when it is mathematically clinched. tz = where the league plays (for kickoff times in the results files).
@@ -380,7 +407,7 @@ export const LEAGUES = {
 };
 
 // Printed at the top of the sync and audit reports, so you can see at a glance which version of the code actually ran
-export const VERSION = 24;
+export const VERSION = 25;
 
 export const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 export const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports';

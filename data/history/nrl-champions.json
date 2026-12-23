@@ -1,0 +1,495 @@
+{
+ "source": "Premiers of the NSWRL, ARL and NRL (Wikipedia 'List of National Rugby League Premiers' and NRL.com's premiership winners page; the 2026 grand final from match reports, Roosters 19-18 Knights on 4 Oct 2026). Old clubs are shown under today's club (Eastern Suburbs = Sydney Roosters, Balmain and Western Suburbs = Wests Tigers, St George = St. George Illawarra); Newtown and North Sydney no longer exist. Melbourne's 2007 and 2009 premierships were stripped, so they are marked vacated. 1997 has two premiers (ARL and Super League). The estimate is never later than the real game; the ESPN audit replaces it wherever ESPN has the grand final.",
+ "estimate": {
+  "monthDay": "09-20"
+ },
+ "champions": [
+  [
+   1908,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1909,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1910,
+   "Newtown Jets",
+   "not-d1"
+  ],
+  [
+   1911,
+   "Sydney Roosters"
+  ],
+  [
+   1912,
+   "Sydney Roosters"
+  ],
+  [
+   1913,
+   "Sydney Roosters"
+  ],
+  [
+   1914,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1915,
+   "Wests Tigers"
+  ],
+  [
+   1916,
+   "Wests Tigers"
+  ],
+  [
+   1917,
+   "Wests Tigers"
+  ],
+  [
+   1918,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1919,
+   "Wests Tigers"
+  ],
+  [
+   1920,
+   "Wests Tigers"
+  ],
+  [
+   1921,
+   "North Sydney Bears",
+   "not-d1"
+  ],
+  [
+   1922,
+   "North Sydney Bears",
+   "not-d1"
+  ],
+  [
+   1923,
+   "Sydney Roosters"
+  ],
+  [
+   1924,
+   "Wests Tigers"
+  ],
+  [
+   1925,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1926,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1927,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1928,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1929,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1930,
+   "Wests Tigers"
+  ],
+  [
+   1931,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1932,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1933,
+   "Newtown Jets",
+   "not-d1"
+  ],
+  [
+   1934,
+   "Wests Tigers"
+  ],
+  [
+   1935,
+   "Sydney Roosters"
+  ],
+  [
+   1936,
+   "Sydney Roosters"
+  ],
+  [
+   1937,
+   "Sydney Roosters"
+  ],
+  [
+   1938,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1939,
+   "Wests Tigers"
+  ],
+  [
+   1940,
+   "Sydney Roosters"
+  ],
+  [
+   1941,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1942,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1943,
+   "Newtown Jets",
+   "not-d1"
+  ],
+  [
+   1944,
+   "Wests Tigers"
+  ],
+  [
+   1945,
+   "Sydney Roosters"
+  ],
+  [
+   1946,
+   "Wests Tigers"
+  ],
+  [
+   1947,
+   "Wests Tigers"
+  ],
+  [
+   1948,
+   "Wests Tigers"
+  ],
+  [
+   1949,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1950,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1951,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1952,
+   "Wests Tigers"
+  ],
+  [
+   1953,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1954,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1955,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1956,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1957,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1958,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1959,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1960,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1961,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1962,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1963,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1964,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1965,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1966,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1967,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1968,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1969,
+   "Wests Tigers"
+  ],
+  [
+   1970,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1971,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   1972,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1973,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1974,
+   "Sydney Roosters"
+  ],
+  [
+   1975,
+   "Sydney Roosters"
+  ],
+  [
+   1976,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1977,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1978,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1979,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   1980,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1981,
+   "Parramatta Eels"
+  ],
+  [
+   1982,
+   "Parramatta Eels"
+  ],
+  [
+   1983,
+   "Parramatta Eels"
+  ],
+  [
+   1984,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1985,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1986,
+   "Parramatta Eels"
+  ],
+  [
+   1987,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1988,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1989,
+   "Canberra Raiders"
+  ],
+  [
+   1990,
+   "Canberra Raiders"
+  ],
+  [
+   1991,
+   "Penrith Panthers"
+  ],
+  [
+   1992,
+   "Brisbane Broncos"
+  ],
+  [
+   1993,
+   "Brisbane Broncos"
+  ],
+  [
+   1994,
+   "Canberra Raiders"
+  ],
+  [
+   1995,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   1996,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   1997,
+   "Newcastle Knights"
+  ],
+  [
+   1997,
+   "Brisbane Broncos"
+  ],
+  [
+   1998,
+   "Brisbane Broncos"
+  ],
+  [
+   1999,
+   "Melbourne Storm"
+  ],
+  [
+   2000,
+   "Brisbane Broncos"
+  ],
+  [
+   2001,
+   "Newcastle Knights"
+  ],
+  [
+   2002,
+   "Sydney Roosters"
+  ],
+  [
+   2003,
+   "Penrith Panthers"
+  ],
+  [
+   2004,
+   "Canterbury-Bankstown Bulldogs"
+  ],
+  [
+   2005,
+   "Wests Tigers"
+  ],
+  [
+   2006,
+   "Brisbane Broncos"
+  ],
+  [
+   2007,
+   "Melbourne Storm",
+   "vacated"
+  ],
+  [
+   2008,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   2009,
+   "Melbourne Storm",
+   "vacated"
+  ],
+  [
+   2010,
+   "St. George Illawarra Dragons"
+  ],
+  [
+   2011,
+   "Manly-Warringah Sea Eagles"
+  ],
+  [
+   2012,
+   "Melbourne Storm"
+  ],
+  [
+   2013,
+   "Sydney Roosters"
+  ],
+  [
+   2014,
+   "South Sydney Rabbitohs"
+  ],
+  [
+   2015,
+   "North Queensland Cowboys"
+  ],
+  [
+   2016,
+   "Cronulla-Sutherland Sharks"
+  ],
+  [
+   2017,
+   "Melbourne Storm"
+  ],
+  [
+   2018,
+   "Sydney Roosters"
+  ],
+  [
+   2019,
+   "Sydney Roosters"
+  ],
+  [
+   2020,
+   "Melbourne Storm"
+  ],
+  [
+   2021,
+   "Penrith Panthers"
+  ],
+  [
+   2022,
+   "Penrith Panthers"
+  ],
+  [
+   2023,
+   "Penrith Panthers"
+  ],
+  [
+   2024,
+   "Penrith Panthers"
+  ],
+  [
+   2025,
+   "Brisbane Broncos"
+  ],
+  [
+   2026,
+   "Sydney Roosters"
+  ]
+ ]
+}

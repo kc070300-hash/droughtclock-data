@@ -28,16 +28,34 @@ export function applyTitles(db, titles, leagueKeys) {
   return { changes, never, unmatched };
 }
 
+
+// Find a team by a saved list's name. Colleges match by school; clubs (no school) match by their full name, or when one name holds the other ("Sydney Roosters" / "Roosters"), if only one club does.
+function teamFinder(L, aliases = {}) {
+  const teams = L.teams || [];
+  const bySchool = new Map(teams.filter(t => t.school).map(t => [norm(t.school), t]));
+  const clubs = teams.filter(t => !t.school);
+  const find = name => {
+    const k = norm(name);
+    if (!k) return null;
+    if (bySchool.has(k)) return bySchool.get(k);
+    const exact = clubs.find(t => norm(t.name) === k);
+    if (exact) return exact;
+    const part = clubs.filter(t => norm(t.name).includes(k) || (k.length > 5 && k.includes(norm(t.name))));
+    return part.length === 1 ? part[0] : null;
+  };
+  return name => find(name) || (aliases[name] || []).map(find).find(Boolean) || null;
+}
+
 // Seed a clock from a saved list [{school, y, at, vacated?, skip?}] (for example the national champions of men's college basketball).
 // Programs are matched by their school name (ESPN's "location": Michigan and Michigan State are different schools). A newer value already on a team always wins.
 export function applySeed(db, lk, entries, field, aliases = {}) {
   const L = db.leagues[lk], changes = [], unmatched = [];
   if (!L) return { changes, unmatched };
-  const bySchool = new Map((L.teams || []).filter(t => t.school).map(t => [norm(t.school), t]));
+  const find = teamFinder(L, aliases);
   const latest = new Map();
   for (const e of entries) { if (e.vacated) continue; const k = norm(e.school), cur = latest.get(k); if (!cur || e.at > cur.at) latest.set(k, e); }
   for (const [k, e] of latest) {
-    const t = bySchool.get(k) || (aliases[e.school] || []).map(n => bySchool.get(norm(n))).find(Boolean);
+    const t = find(e.school);
     if (!t) { if (!e.skip) unmatched.push(`${e.school} (${e.y})`); continue; }
     if (t[field] && t[field] >= e.at) continue;
     changes.push({ league: lk, team: t.name, before: t[field] || null, after: e.at, season: e.y });
@@ -72,9 +90,9 @@ export const lastYearSeed = json => json.schools.filter(r => r[3] > 0).map(([sch
 export function applyLastYear(db, lk, entries, field, aliases = {}, through = 9999, monthDay = '03-20') {
   const L = db.leagues[lk], changes = [], unmatched = [];
   if (!L) return { changes, unmatched };
-  const bySchool = new Map((L.teams || []).filter(t => t.school).map(t => [norm(t.school), t]));
+  const find = teamFinder(L, aliases);
   for (const e of entries) {
-    const t = [e.school, ...(aliases[e.school] || [])].map(n => bySchool.get(norm(n))).find(Boolean);
+    const t = find(e.school);
     if (!t) { unmatched.push(`${e.school} (${e.year})`); continue; }
     const curYear = t[field] ? new Date(t[field]).getUTCFullYear() : null;
     if (curYear === e.year || (curYear !== null && curYear > through)) continue;

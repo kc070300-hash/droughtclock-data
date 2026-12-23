@@ -252,3 +252,11 @@ Football also has a third clock, "Last Conference Title Game Win" (conference ch
 
 ### Version 23
 - Hockey (both): games ESPN files as "regular season" inside the NCAA tournament window now count (2015-2022 men's, 2016-2024 women's); labelled conference finals are still excluded.
+
+## NRL (version 25)
+
+The NRL (ESPN `rugby-league/3`) has two clocks: **Last NRL Premiership** and **Last Finals Appearance**. ESPN files the finals as ordinary-season games, but the season slug carries the word "final" (`2026-final-nrl`), so that decides what counts. The grand final is the last game of the year. Teams come from ESPN's standings (17 clubs).
+
+- Saved lists: `data/history/nrl-champions.json` (every premier since 1908; old clubs are shown under today's club; Melbourne's stripped 2007 and 2009 titles are marked vacated) and `data/history/nrl-appearances.json` (each club's most recent finals year). The ESPN audit replaces their estimated dates with real game times from 2015 on.
+- To start: run **Sync teams** for `nrl` (status unchanged), then **Audit/backfill** for `nrl` from 2015 with apply and allow estimates. The league stays "soon" (visible with `?showsoon=1`) until you flip it to live.
+- Seeding by name now also works for clubs (no school): the full name, or a nickname such as "Roosters", as long as it matches one club.
