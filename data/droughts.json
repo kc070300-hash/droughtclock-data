@@ -49866,6 +49866,279 @@
       "resetsDone": [
         "soccer-bracket-v21"
       ]
+    },
+    "nrl": {
+      "name": "National Rugby League",
+      "short": "NRL",
+      "group": "us-pro",
+      "layout": "cards",
+      "status": "soon",
+      "droughts": [
+        {
+          "key": "championship",
+          "field": "lastChampionship",
+          "icon": "🏆",
+          "label": "Last NRL Premiership",
+          "clockLabel": "Since Last NRL Premiership",
+          "thresholds": [
+            1095,
+            3652,
+            7305
+          ],
+          "featuredYears": 12
+        },
+        {
+          "key": "appearance",
+          "field": "lastAppearance",
+          "icon": "📅",
+          "label": "Last Finals Appearance",
+          "clockLabel": "Since Last Finals Appearance",
+          "thresholds": [
+            365,
+            1460,
+            null
+          ],
+          "featuredYears": 5,
+          "short": "Finals"
+        }
+      ],
+      "teams": [
+        {
+          "id": "nrl-pen",
+          "abbr": "pen",
+          "espnId": "289199",
+          "name": "Panthers",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289199.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2024-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-new",
+          "abbr": "new",
+          "espnId": "289201",
+          "name": "Warriors",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289201.png",
+          "division": "Round-Robin",
+          "lastChampionship": null,
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-dol",
+          "abbr": "dol",
+          "espnId": "289346",
+          "name": "Dolphins",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289346.png",
+          "division": "Round-Robin",
+          "lastChampionship": null,
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-syd",
+          "abbr": "syd",
+          "espnId": "289204",
+          "name": "Roosters",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289204.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2026-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-cro",
+          "abbr": "cro",
+          "espnId": "289203",
+          "name": "Sharks",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289203.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2016-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-sou",
+          "abbr": "sou",
+          "espnId": "289205",
+          "name": "Rabbitohs",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289205.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2014-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-new-289207",
+          "abbr": "new",
+          "espnId": "289207",
+          "name": "Knights",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289207.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2001-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-nor",
+          "abbr": "nor",
+          "espnId": "289202",
+          "name": "Cowboys",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289202.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2015-09-20T00:00:00Z",
+          "lastAppearance": "2026-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-man",
+          "abbr": "man",
+          "espnId": "289196",
+          "name": "Sea Eagles",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289196.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2011-09-20T00:00:00Z",
+          "lastAppearance": "2024-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-mel",
+          "abbr": "mel",
+          "espnId": "289208",
+          "name": "Storm",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289208.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2020-09-20T00:00:00Z",
+          "lastAppearance": "2025-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-can",
+          "abbr": "can",
+          "espnId": "289198",
+          "name": "Raiders",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289198.png",
+          "division": "Round-Robin",
+          "lastChampionship": "1994-09-20T00:00:00Z",
+          "lastAppearance": "2025-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-can-289197",
+          "abbr": "can",
+          "espnId": "289197",
+          "name": "Bulldogs",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289197.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2004-09-20T00:00:00Z",
+          "lastAppearance": "2025-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-par",
+          "abbr": "par",
+          "espnId": "289194",
+          "name": "Eels",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289194.png",
+          "division": "Round-Robin",
+          "lastChampionship": "1986-09-20T00:00:00Z",
+          "lastAppearance": "2022-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-bri",
+          "abbr": "bri",
+          "espnId": "289195",
+          "name": "Broncos",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289195.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2025-09-20T00:00:00Z",
+          "lastAppearance": "2025-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-wes",
+          "abbr": "wes",
+          "espnId": "289200",
+          "name": "Wests Tigers",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289200.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2005-09-20T00:00:00Z",
+          "lastAppearance": "2011-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-gol",
+          "abbr": "gol",
+          "espnId": "289206",
+          "name": "Titans",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289206.png",
+          "division": "Round-Robin",
+          "lastChampionship": null,
+          "lastAppearance": "2016-08-31T00:00:00Z",
+          "approx": [
+            "lastAppearance"
+          ]
+        },
+        {
+          "id": "nrl-st.",
+          "abbr": "st.",
+          "espnId": "289209",
+          "name": "Dragons",
+          "logo": "https://a.espncdn.com/i/teamlogos/rugby/teams/500/289209.png",
+          "division": "Round-Robin",
+          "lastChampionship": "2010-09-20T00:00:00Z",
+          "lastAppearance": "2018-08-31T00:00:00Z",
+          "approx": [
+            "lastChampionship",
+            "lastAppearance"
+          ]
+        }
+      ]
     }
   }
 }

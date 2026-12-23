@@ -1,26 +1,5 @@
-# Sync teams (code version 24)
+# Sync teams (code version 25)
 
-- ncaawv: 347 teams from ESPN (0 added, 0 updated), conferences found for 347; status is now "live"
-- ncaamh: 62 teams from ESPN (1 added, 0 updated), conferences found for 62; status is now "live"
-- ncaawh: 45 teams from ESPN (0 added, 0 updated), no conference info; status is now "live"
-- ncaams: 213 teams from ESPN (58 smaller-division programs left out) (0 added, 0 updated), conferences found for 213; status is now "live"
-- ncaaws: 348 teams from ESPN (70 smaller-division programs left out) (0 added, 0 updated), conferences found for 348; status is now "live"
-- ncaaw: 363 teams from ESPN (3 added, 0 updated), conferences found for 363; status is now "live"
-- ncaaws: 348 teams from ESPN (70 smaller-division programs left out) (0 added, 0 updated), conferences found for 348; status is now "live"
-- ncaams: 213 teams from ESPN (58 smaller-division programs left out) (0 added, 0 updated), conferences found for 213; status is now "live"
-- ncaawv: 0 program(s) updated from ncaawv-champions.json
-- ncaawv: 0 program(s) updated from ncaawv-appearances.json; NOT matched to a team (check the spelling): Lamar (2008), Sam Houston State (1996)
-- ncaamh: 0 program(s) updated from ncaamh-champions.json
-- ncaamh: 1 program(s) updated from ncaamh-appearances.json; NOT matched to a team (check the spelling): Miami (2015), Mercyhurst (2005), Alabama Huntsville (2010), Wayne State (2003)
-- ncaawh: 0 program(s) updated from ncaawh-champions.json
-- ncaawh: 0 program(s) updated from ncaawh-appearances.json; NOT matched to a team (check the spelling): North Dakota (2013), Niagara (2002), Long Island (2023)
-- ncaams: 0 program(s) updated from ncaams-champions.json
-- ncaams: 0 program(s) updated from ncaams-appearances.json
-- ncaaws: 0 program(s) updated from ncaaws-champions.json
-- ncaaws: 0 program(s) updated from ncaaws-appearances.json; NOT matched to a team (check the spelling): Hartford (2006), Colorado College (2013), Saint Francis (PA) (2017), Mississippi Valley State (2012), USC Upstate (2024)
-- ncaaw: 0 program(s) updated from ncaaw-champions.json
-- ncaaw: 3 program(s) updated from ncaaw-appearances.json; NOT matched to a team (check the spelling): Hartford (2011), Cheyney (1984)
-- ncaaws: 0 program(s) updated from ncaaws-champions.json
-- ncaaws: 0 program(s) updated from ncaaws-appearances.json; NOT matched to a team (check the spelling): Hartford (2006), Colorado College (2013), Saint Francis (PA) (2017), Mississippi Valley State (2012), USC Upstate (2024)
-- ncaams: 0 program(s) updated from ncaams-champions.json
-- ncaams: 0 program(s) updated from ncaams-appearances.json
+- nrl: created league, 17 teams from ESPN (17 added, 0 updated), conferences found for 17
+- nrl: 14 program(s) updated from nrl-champions.json
+- nrl: 17 program(s) updated from nrl-appearances.json
