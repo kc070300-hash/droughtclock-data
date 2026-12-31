@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T02:21:15Z",
+  "updatedAt": "2026-12-31T11:28:50.360Z",
   "leagues": {
     "nfl": {
       "name": "NFL",
@@ -10889,18 +10889,18 @@
           "division": "Atlantic Coast Conference",
           "school": "Miami",
           "lastChampionship": "2002-01-04T04:15:00Z",
-          "lastAppearance": "2026-12-20T05:09:00Z",
+          "lastAppearance": "2026-12-31T04:08:04Z",
           "approx": [
             "lastChampionship"
           ],
           "games": {
             "lastAppearance": [
-              "401874298",
-              "2026-12-19",
-              "MIA",
+              "401874299",
+              "2026-12-30",
+              "UTAH",
               35,
-              "TTU",
-              33
+              "MIA",
+              18
             ]
           },
           "lastConference": null
@@ -11898,7 +11898,7 @@
           "division": "Big 12 Conference",
           "school": "Utah",
           "lastChampionship": null,
-          "lastAppearance": null,
+          "lastAppearance": "2026-12-31T04:08:04Z",
           "lastConference": "2026-12-05T05:00:54Z",
           "games": {
             "lastConference": [
@@ -11908,6 +11908,14 @@
               34,
               "TTU",
               33
+            ],
+            "lastAppearance": [
+              "401874299",
+              "2026-12-30",
+              "UTAH",
+              35,
+              "MIA",
+              18
             ]
           }
         },

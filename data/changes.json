@@ -1,0 +1,26 @@
+[
+  {
+    "league": "ncaaf",
+    "teamId": "ncaaf-utah",
+    "team": "Utah Utes",
+    "field": "lastAppearance",
+    "from": null,
+    "to": "2026-12-31T04:08:04Z",
+    "gameId": "401874299",
+    "headline": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2026-12-31T11:28:50.360Z"
+  },
+  {
+    "league": "ncaaf",
+    "teamId": "ncaaf-mia",
+    "team": "Miami Hurricanes",
+    "field": "lastAppearance",
+    "from": "2026-12-20T05:09:00Z",
+    "to": "2026-12-31T04:08:04Z",
+    "gameId": "401874299",
+    "headline": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2026-12-31T11:28:50.360Z"
+  }
+]
