@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T11:28:50.360Z",
+  "updatedAt": "2027-01-01T21:44:34.819Z",
   "leagues": {
     "nfl": {
       "name": "NFL",
@@ -10506,18 +10506,18 @@
           "division": "Big Ten Conference",
           "school": "Iowa",
           "lastChampionship": "1958-12-01T00:00:00Z",
-          "lastAppearance": "2026-12-19T20:41:21Z",
+          "lastAppearance": "2027-01-01T20:39:28Z",
           "approx": [
             "lastChampionship"
           ],
           "games": {
             "lastAppearance": [
-              "401874296",
-              "2026-12-19",
-              "TENN",
-              24,
+              "401874320",
+              "2027-01-01",
+              "ND",
+              34,
               "IOWA",
-              25
+              21
             ]
           },
           "lastConference": null
@@ -11196,18 +11196,18 @@
           "division": "FBS Independents",
           "school": "Notre Dame",
           "lastChampionship": "1989-01-02T04:00:00Z",
-          "lastAppearance": "2025-01-21T04:07:32Z",
+          "lastAppearance": "2027-01-01T20:39:28Z",
           "approx": [
             "lastChampionship"
           ],
           "games": {
             "lastAppearance": [
-              "401677192",
-              "2025-01-20",
+              "401874320",
+              "2027-01-01",
               "ND",
-              23,
-              "OSU",
-              34
+              34,
+              "IOWA",
+              21
             ]
           },
           "lastConference": null

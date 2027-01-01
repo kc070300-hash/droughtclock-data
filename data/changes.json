@@ -1,6 +1,30 @@
 [
   {
     "league": "ncaaf",
+    "teamId": "ncaaf-nd",
+    "team": "Notre Dame Fighting Irish",
+    "field": "lastAppearance",
+    "from": "2025-01-21T04:07:32Z",
+    "to": "2027-01-01T20:39:28Z",
+    "gameId": "401874320",
+    "headline": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2027-01-01T21:44:34.819Z"
+  },
+  {
+    "league": "ncaaf",
+    "teamId": "ncaaf-iowa",
+    "team": "Iowa Hawkeyes",
+    "field": "lastAppearance",
+    "from": "2026-12-19T20:41:21Z",
+    "to": "2027-01-01T20:39:28Z",
+    "gameId": "401874320",
+    "headline": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2027-01-01T21:44:34.819Z"
+  },
+  {
+    "league": "ncaaf",
     "teamId": "ncaaf-utah",
     "team": "Utah Utes",
     "field": "lastAppearance",
