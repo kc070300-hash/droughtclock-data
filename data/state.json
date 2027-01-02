@@ -2,14 +2,15 @@
   "version": 1,
   "processed": [
     "ncaaf:401874299",
-    "ncaaf:401874320"
+    "ncaaf:401874320",
+    "ncaaf:401874342"
   ],
   "series": {},
   "membership": {
-    "epl": "2027-01-01",
-    "laliga": "2027-01-01",
-    "bundesliga": "2027-01-01",
-    "seriea": "2027-01-01",
-    "ligue1": "2027-01-01"
+    "epl": "2027-01-02",
+    "laliga": "2027-01-02",
+    "bundesliga": "2027-01-02",
+    "seriea": "2027-01-02",
+    "ligue1": "2027-01-02"
   }
 }

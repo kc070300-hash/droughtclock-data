@@ -1,6 +1,30 @@
 [
   {
     "league": "ncaaf",
+    "teamId": "ncaaf-uga",
+    "team": "Georgia Bulldogs",
+    "field": "lastAppearance",
+    "from": "2026-01-02T04:47:08Z",
+    "to": "2027-01-02T00:24:31Z",
+    "gameId": "401874342",
+    "headline": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2027-01-02T02:15:37.414Z"
+  },
+  {
+    "league": "ncaaf",
+    "teamId": "ncaaf-byu",
+    "team": "BYU Cougars",
+    "field": "lastAppearance",
+    "from": "2026-12-19T04:19:38Z",
+    "to": "2027-01-02T00:24:31Z",
+    "gameId": "401874342",
+    "headline": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
+    "endSource": "espn-wallclock",
+    "detectedAt": "2027-01-02T02:15:37.414Z"
+  },
+  {
+    "league": "ncaaf",
     "teamId": "ncaaf-nd",
     "team": "Notre Dame Fighting Irish",
     "field": "lastAppearance",

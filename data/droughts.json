@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T21:44:34.819Z",
+  "updatedAt": "2027-01-02T02:15:37.414Z",
   "leagues": {
     "nfl": {
       "name": "NFL",
@@ -9757,18 +9757,18 @@
           "division": "Big 12 Conference",
           "school": "BYU",
           "lastChampionship": "1985-01-02T04:00:00Z",
-          "lastAppearance": "2026-12-19T04:19:38Z",
+          "lastAppearance": "2027-01-02T00:24:31Z",
           "approx": [
             "lastChampionship"
           ],
           "games": {
             "lastAppearance": [
-              "401874295",
-              "2026-12-18",
-              "BYU",
+              "401874342",
+              "2027-01-01",
+              "UGA",
               31,
-              "IU",
-              21
+              "BYU",
+              15
             ]
           },
           "lastConference": null
@@ -10300,15 +10300,15 @@
           "division": "Southeastern Conference",
           "school": "Georgia",
           "lastChampionship": "2023-01-10T04:30:00Z",
-          "lastAppearance": "2026-01-02T04:47:08Z",
+          "lastAppearance": "2027-01-02T00:24:31Z",
           "games": {
             "lastAppearance": [
-              "401769073",
-              "2026-01-01",
+              "401874342",
+              "2027-01-01",
               "UGA",
-              34,
-              "MISS",
-              39
+              31,
+              "BYU",
+              15
             ],
             "lastChampionship": [
               "401442010",
